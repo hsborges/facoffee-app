@@ -36,7 +36,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
     <main>
       <section className="heroi" aria-labelledby="heroi-titulo">
         <div>
-          <p className="sobretitulo">O app da copa da FACOM</p>
+          <p className="sobretitulo">O app da copa da Faculdade de Computação (FACOM)</p>
           <h1 id="heroi-titulo">Apoiando a divisão de custos entre os servidores da FACOM.</h1>
           <p className="destaque">
             O FACOFFEE registra as cotas, os pagamentos e os gastos da copa: cada um sabe qual é a
@@ -49,7 +49,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
               data-testid="entrar"
               onClick={entrar}
             >
-              Entrar com o Passaporte UFMS
+              Entrar com o login da universidade
               <Icone nome="direita" />
             </button>
             <a href="#como-funciona">Como funciona</a>
@@ -115,7 +115,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
       <section className="chamada-final" aria-labelledby="chamada-titulo">
         <div>
           <h2 id="chamada-titulo">Já é da FACOM?</h2>
-          <p>Entre com o seu Passaporte UFMS e confira a sua situação.</p>
+          <p>Entre com o seu login da universidade e confira a sua situação.</p>
         </div>
         <button type="button" className="secundario" onClick={entrar}>
           Entrar
@@ -123,7 +123,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
       </section>
     </main>
     <footer className="inicial-rodape">
-      <p>FACOFFEE · Copa da FACOM · UFMS</p>
+      <p>FACOFFEE · Copa da Faculdade de Computação (FACOM)</p>
       <p>
         Projeto educativo da disciplina Técnicas Avançadas de Desenvolvimento de Software. Dúvidas?
         Fale com o gestor da copa.

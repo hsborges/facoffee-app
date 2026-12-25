@@ -15,7 +15,7 @@
         "userId": {
           "type": "string",
           "format": "uuid",
-          "description": "Identificador da pessoa no contexto Usuário (sub do Passaporte UFMS)."
+          "description": "Identificador da pessoa no contexto Usuário (sub do login da universidade)."
         }
       }
     }

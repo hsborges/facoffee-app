@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Escopo** | Divisão de custos da copa da FACOM |
+| **Escopo** | Divisão de custos da copa da Faculdade de Computação (FACOM) |
 | **Sistema** | FACOFFEE |
 | **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software |
 | **Versão** | 2.15 |
@@ -266,7 +266,7 @@ O FACOFFEE divide o domínio em três contextos de negócio e usa um contexto de
 |---|---|---|---|
 | **Participação** | Negócio | Quem participa, com qual tipo de cota, quanto vale cada tipo e quais cotas são devidas a cada mês. | Participante, Gestor, Tipo de cota, Valor da cota, Cota |
 | **Financeiro** | Negócio | O dinheiro: pagamentos, crédito, pendências, complementos, gastos, reembolsos e caixinha. | Pagamento, Comprovante, Crédito, Pendente, Complemento, Caixinha, Saldo da caixinha, Gasto, Tipo de gasto, Compra, Nota, Reembolso |
-| **Usuário** | Negócio | O acesso das pessoas ao FACOFFEE, autenticadas pelo Passaporte UFMS (Keycloak). | — |
+| **Usuário** | Negócio | O acesso das pessoas ao FACOFFEE, autenticadas pelo login da universidade (Keycloak). | — |
 | **Notificação** | Apoio | Os avisos aos participantes, por e-mail e WhatsApp. | — |
 
 ### Mapa de contextos
@@ -275,7 +275,7 @@ O FACOFFEE divide o domínio em três contextos de negócio e usa um contexto de
 %%{init: {"theme": "neutral"}}%%
 flowchart LR
 
-    PU["Passaporte UFMS (Keycloak)"] -- "autenticação (OIDC)" --> U["Usuário"]
+    LU["Login da universidade (Keycloak)"] -- "autenticação (OIDC)" --> U["Usuário"]
     U -- "Usuário desativado" --> P["Participação"]
     P -- "Participante entrou, Participante saiu, Cota devida" --> F["Financeiro"]
     P -- "Valor da cota definido" --> N["Notificação"]

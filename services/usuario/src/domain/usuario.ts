@@ -2,7 +2,7 @@ import type { Event } from './event.js';
 import { fail, ok, type Result } from './result.js';
 
 /**
- * Access profile in the FACOFFEE, from a realm role of the Passaporte UFMS. Only the gestor has
+ * Access profile in the FACOFFEE, from a realm role of the university login. Only the gestor has
  * one: having access does not make anyone a participante, which is Participação's to say.
  */
 export type Perfil = 'gestor';
@@ -19,7 +19,7 @@ const PERFIS: readonly Perfil[] = ['gestor'];
 
 /**
  * FACOFFEE profiles among the token roles.
- * The Passaporte UFMS also carries Keycloak defaults and roles of other systems, which are dropped.
+ * The university login also carries Keycloak defaults and roles of other systems, which are dropped.
  */
 export const perfisDos = (papeis: readonly string[]): readonly Perfil[] =>
   PERFIS.filter((perfil) => papeis.includes(perfil));

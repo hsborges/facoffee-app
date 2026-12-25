@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Escopo** | Divisão de custos da copa da FACOM |
+| **Escopo** | Divisão de custos da copa da Faculdade de Computação (FACOM) |
 | **Sistema** | FACOFFEE |
 | **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software |
 | **Versão** | 1.5 |
@@ -39,7 +39,7 @@ Isso gera:
 
 ### Gestor (persona principal)
 
-Andrew, responsável pela copa dos servidores da FACOM. Também é participante, com tipo de cota como os demais.
+Andrew, responsável pela copa dos servidores da Faculdade de Computação (FACOM). Também é participante, com tipo de cota como os demais.
 
 - **Perfil:** prático, objetivo, prefere processos rápidos e fáceis de conferir. Centraliza tudo porque isso lhe dá controle, mas a carga fica com ele.
 - **Ferramentas hoje:** principalmente o celular (WhatsApp); às vezes o computador. Anotações em arquivos e mensagens, sem um lugar só.

@@ -54,7 +54,7 @@ export const desativarAcesso =
 
 /**
  * Use case run on every access: registers the usuário (or refreshes nome, email and perfis from
- * the Passaporte UFMS) and tells whether the access is active.
+ * the university login) and tells whether the access is active.
  */
 export const registrarAcesso =
   (repository: Repository) =>

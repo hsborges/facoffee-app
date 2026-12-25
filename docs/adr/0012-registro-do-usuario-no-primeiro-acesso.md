@@ -9,7 +9,7 @@ O contexto Usuário só conhece quem está logado no momento, pelos headers do g
 
 Forças em jogo:
 
-- O FACOFFEE não consulta o Passaporte UFMS: o Keycloak é da universidade, e nome e e-mail só chegam pelo token.
+- O FACOFFEE não consulta o login da universidade: o Keycloak é dela, e nome e e-mail só chegam pelo token.
 - A pessoa pode entrar por qualquer rota, de qualquer contexto, não só por `GET /api/usuario/eu`.
 - O ADR 0008 tinha como ganho não guardar dados pessoais para saber quem está logado.
 - Ter acesso não faz de alguém um participante (glossário, termos a evitar).
@@ -18,7 +18,7 @@ Forças em jogo:
 
 Complementa os ADRs 0008 e 0011, sem substituí-los.
 
-**Registro**: o `GET /acesso` do serviço Usuário, chamado pelo ForwardAuth do gateway antes de toda requisição, passa também a registrar o usuário: grava id (`X-User-Id`, o `sub`), nome e e-mail na tabela `usuarios` no primeiro acesso e os atualiza quando mudam no Passaporte UFMS. Quando nada mudou, a linha não é reescrita. Ids que não são UUID não são registrados, como já não eram verificados no ADR 0011.
+**Registro**: o `GET /acesso` do serviço Usuário, chamado pelo ForwardAuth do gateway antes de toda requisição, passa também a registrar o usuário: grava id (`X-User-Id`, o `sub`), nome e e-mail na tabela `usuarios` no primeiro acesso e os atualiza quando mudam no login da universidade. Quando nada mudou, a linha não é reescrita. Ids que não são UUID não são registrados, como já não eram verificados no ADR 0011.
 
 **Listagem**: `GET /api/usuario`, só para o gestor (403 para os demais), lista id, nome, e-mail e se o acesso está desativado, em ordem de nome.
 
@@ -29,7 +29,7 @@ O registro não publica evento: nenhum outro contexto precisa saber que alguém 
 Ganhos:
 
 - Quem acessou qualquer parte do FACOFFEE aparece para o gestor, mesmo quem já está desativado.
-- Nome e e-mail ficam em dia sem tarefa de sincronização com o Passaporte UFMS.
+- Nome e e-mail ficam em dia sem tarefa de sincronização com o login da universidade.
 
 Custos:
 

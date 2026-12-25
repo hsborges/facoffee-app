@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O FACOFFEE divide os custos da copa da FACOM. O domínio já foi separado em contextos delimitados em [MODELOS.md §3](../dominio/MODELOS.md#3-contextos-delimitados), e a arquitetura foi desenhada em [arquitetura/visao-geral.png](../arquitetura/visao-geral.png). Falta registrar as decisões que esses documentos assumem.
+O FACOFFEE divide os custos da copa da Faculdade de Computação (FACOM). O domínio já foi separado em contextos delimitados em [MODELOS.md §3](../dominio/MODELOS.md#3-contextos-delimitados), e a arquitetura foi desenhada em [arquitetura/visao-geral.png](../arquitetura/visao-geral.png). Falta registrar as decisões que esses documentos assumem.
 
 Forças em jogo:
 
@@ -22,7 +22,7 @@ Adotar uma arquitetura baseada em serviços, com um serviço por contexto.
 
 | Serviço | Tipo | Responsabilidade |
 |---|---|---|
-| **Usuário** | Domínio | Acesso das pessoas, autenticadas pelo Passaporte UFMS (Keycloak, OIDC). |
+| **Usuário** | Domínio | Acesso das pessoas, autenticadas pelo login da universidade (Keycloak, OIDC). |
 | **Participação** | Domínio | Participante, Tipo de cota, Valor da cota e Cota. |
 | **Financeiro** | Domínio | Pagamento, Comprovante, Crédito, Complemento, Caixinha, Gasto, Nota e Reembolso. Guarda comprovantes e notas em armazenamento de arquivos. |
 | **Notificação** | Suporte | Avisos aos participantes por e-mail (Gmail) e WhatsApp. |

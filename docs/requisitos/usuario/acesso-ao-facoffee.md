@@ -8,8 +8,8 @@
 ```gherkin
 # language: pt
 Funcionalidade: RF-USU-01 Acesso ao FACOFFEE
-  Para entrar no FACOFFEE com o Passaporte UFMS,
-  como professor ou técnico da FACOM,
+  Para entrar no FACOFFEE com o login da universidade,
+  como professor ou técnico da Faculdade de Computação (FACOM),
   quero ser registrado no primeiro acesso,
   e o gestor desativa ou reativa o acesso de quem saiu.
 ```
@@ -103,7 +103,7 @@ Regra: RN-USU-05 O usuário é registrado no primeiro acesso, com nome, e-mail e
 
   Cenário: primeiro acesso
     Quando Ana acessa o FACOFFEE pela primeira vez
-    Então Ana fica registrada com o nome, o e-mail e os perfis do Passaporte UFMS
+    Então Ana fica registrada com o nome, o e-mail e os perfis do login da universidade
 
   Cenário: acesso seguinte com dados novos
     Dado que Ana está registrada

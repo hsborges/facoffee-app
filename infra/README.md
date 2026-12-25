@@ -1,6 +1,6 @@
 # Infra local
 
-docker compose com RabbitMQ, PostgreSQL (uma instância, um banco por serviço), Keycloak local (testes, mesmo protocolo OIDC do Passaporte UFMS), armazenamento de arquivos (SeaweedFS, S3) e servidor de e-mail de teste (Mailpit). Decisão em [ADR 0003](../docs/adr/0003-ambiente-local-docker-compose.md).
+docker compose com RabbitMQ, PostgreSQL (uma instância, um banco por serviço), Keycloak local (testes, mesmo protocolo OIDC do login da universidade), armazenamento de arquivos (SeaweedFS, S3) e servidor de e-mail de teste (Mailpit). Decisão em [ADR 0003](../docs/adr/0003-ambiente-local-docker-compose.md).
 
 [`docker-compose.dev.yml`](docker-compose.dev.yml) é só para desenvolvimento: as credenciais são fixas, no próprio arquivo, e o PostgreSQL aceita conexões sem senha (`POSTGRES_HOST_AUTH_METHOD=trust`), sem `.env` ([ADR 0038](../docs/adr/0038-compose-so-de-desenvolvimento.md)).
 

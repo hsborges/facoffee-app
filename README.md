@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/design/facoffee-logo.svg" alt="FACOFFEE" width="240"></p>
 
-Divisão de custos da copa da FACOM (UFMS).
+Divisão de custos da copa da Faculdade de Computação (FACOM) de uma universidade federal.
 
 > [!NOTE]
 > Aplicação educativa, desenvolvida na disciplina Técnicas Avançadas de Desenvolvimento de Software para aplicar as técnicas e ferramentas vistas em aula. O problema e as pessoas são reais, mas o FACOFFEE é antes de tudo um exercício de engenharia: Domain-Driven Design, arquitetura de serviços com eventos, TDD, ADRs, CI e teste ponta a ponta.
@@ -38,7 +38,7 @@ Os termos seguem o [glossário](docs/dominio/GLOSSARIO.md).
 - No início de cada mês, a cota de cada participante fica devida.
 - No início do ano, sem valor definido pelo gestor, repete-se o do ano anterior.
 
-O acesso é pelo Passaporte UFMS.
+O acesso é pelo login da universidade.
 
 ## Princípios
 
@@ -58,7 +58,7 @@ Em desenvolvimento. O backlog está nas [issues](../../issues), organizado nos [
 | Milestone | Conteúdo |
 |---|---|
 | M0 Fundação | Estrutura, ambiente local, contratos de eventos, template de serviço e CI |
-| M1 Usuário + Participação | Acesso pelo Passaporte UFMS, participação, tipo e valor da cota, agendador |
+| M1 Usuário + Participação | Acesso pelo login da universidade, participação, tipo e valor da cota, agendador |
 | M2 Financeiro | Pagamentos, crédito e pendentes, gastos, reembolsos, caixinha, complemento |
 | M3 Notificação + Web | Avisos, telas do participante e do gestor, teste ponta a ponta |
 

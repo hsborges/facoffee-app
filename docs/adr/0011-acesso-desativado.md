@@ -9,7 +9,7 @@ O acesso de uma pessoa ao FACOFFEE é desativado pelo gestor ou a pedido da pró
 
 Forças em jogo:
 
-- O Passaporte UFMS é o Keycloak da universidade, compartilhado com outros sistemas: o FACOFFEE não pode desativar a conta da pessoa nele, e o token continua válido.
+- O login da universidade é um Keycloak compartilhado com outros sistemas: o FACOFFEE não pode desativar a conta da pessoa nele, e o token continua válido.
 - Pelo [ADR 0007](0007-api-gateway.md), só o gateway barra requisições; os serviços confiam nos headers de identidade e não guardam quem está desativado, exceto o contexto Usuário.
 - Pelo [ADR 0008](0008-dados-do-usuario-logado.md), banco e outbox entram no serviço Usuário quando ele publicar *Usuário desativado*.
 
@@ -29,7 +29,7 @@ Ganhos:
 
 - O bloqueio vale para todas as rotas, de todos os contextos, sem que Participação e Financeiro guardem quem está desativado.
 - O efeito é imediato, sem esperar o token expirar.
-- A conta no Passaporte UFMS não é tocada.
+- A conta da pessoa na universidade não é tocada.
 
 Custos:
 

@@ -1,6 +1,6 @@
 # Usuário
 
-Contexto de negócio. Acesso das pessoas ao FACOFFEE, autenticadas pelo Passaporte UFMS (Keycloak, OIDC).
+Contexto de negócio. Acesso das pessoas ao FACOFFEE, autenticadas pelo login da universidade (Keycloak, OIDC).
 
 - **Publica:** Usuário desativado
 - **Consome:** —

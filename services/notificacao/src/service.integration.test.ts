@@ -52,7 +52,7 @@ const caixaDe = async (email: string) => {
 const contato = (nome: string): Contato => ({
   id: randomUUID(),
   nome,
-  email: `${nome.toLowerCase()}-${randomUUID().slice(0, 8)}@ufms.br`,
+  email: `${nome.toLowerCase()}-${randomUUID().slice(0, 8)}@facoffee.local`,
 });
 
 describe('envio', () => {
@@ -72,7 +72,7 @@ describe('envio', () => {
     const eventoId = randomUUID();
     await db
       .transaction(async (tx) => {
-        await guardar(tx, eventoId, [{ para: 'x@ufms.br', assunto: 'a', texto: 't' }]);
+        await guardar(tx, eventoId, [{ para: 'x@facoffee.local', assunto: 'a', texto: 't' }]);
         await tx
           .update(emails)
           .set({ proximaTentativaEm: t0 })
@@ -96,7 +96,7 @@ describe('envio', () => {
       expect(falha).toMatchObject({ eventoId, tentativas: 1, recusado: false });
       expect(await enviarProximo(tx, ok, depois(30))).toBeUndefined();
       expect(await enviarProximo(tx, ok, depois(60))).toMatchObject({ eventoId });
-      expect(enviados).toEqual(['x@ufms.br']);
+      expect(enviados).toEqual(['x@facoffee.local']);
       const [linha] = await tx.select().from(emails).where(eq(emails.eventoId, eventoId));
       expect(linha?.enviadoEm).toEqual(depois(60));
     }));

@@ -4,7 +4,7 @@ import { comandar, ler, mensagemDaFalha, obterUsuarioLogado } from './api';
 const usuario = {
   id: '11111111-1111-4111-8111-111111111111',
   nome: 'João',
-  email: 'joao@ufms.br',
+  email: 'joao@facoffee.local',
   perfis: [],
 };
 

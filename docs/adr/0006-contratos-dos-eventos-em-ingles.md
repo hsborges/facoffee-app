@@ -18,7 +18,7 @@ Forças em jogo:
 
 Substitui o ADR 0004. Tudo o que ele decidiu continua valendo, com os nomes em inglês:
 
-**Envelope**: `id` (UUID), `type` (`<context>.<event>`), `version` (major do contrato), `occurredAt` (ISO 8601 com fuso) e `payload`. Valores em dinheiro são inteiros em centavos (`amountInCents`). Pessoas são identificadas pelo mesmo identificador do contexto Usuário (sub do Passaporte UFMS).
+**Envelope**: `id` (UUID), `type` (`<context>.<event>`), `version` (major do contrato), `occurredAt` (ISO 8601 com fuso) e `payload`. Valores em dinheiro são inteiros em centavos (`amountInCents`). Pessoas são identificadas pelo mesmo identificador do contexto Usuário (sub do login da universidade).
 
 **Nomes**: campos, tipos, routing keys, exchange e filas em inglês; campos do payload em camelCase; tipos e routing keys em kebab-case. Títulos e descrições dos schemas continuam em português, na linguagem ubíqua.
 

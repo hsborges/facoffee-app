@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Escopo** | Divisão de custos da copa da FACOM |
+| **Escopo** | Divisão de custos da copa da Faculdade de Computação (FACOM) |
 | **Sistema** | FACOFFEE |
 | **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software |
 | **Versão** | 2.10 |
@@ -211,7 +211,7 @@ Dois termos aparecem em mais de um contexto:
 
 ### Participante
 
-**Definição:** Professor ou técnico administrativo da FACOM que, por vontade própria, participa da divisão dos custos com um tipo de cota.
+**Definição:** Professor ou técnico administrativo da Faculdade de Computação (FACOM) que, por vontade própria, participa da divisão dos custos com um tipo de cota.
 
 **Regras:**
 - [RN-PAR-07](../requisitos/participacao/sair-da-copa.md#rn-par-07-deixa-de-participar-quem-pede-a-saída) Deixa de participar quem pede a saída

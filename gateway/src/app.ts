@@ -42,7 +42,7 @@ export const createApp = ({ issuer, clientId, keys }: VerifierConfig) =>
             throw error;
           })
         : undefined;
-      // azp: the Passaporte UFMS issues tokens to other systems too.
+      // azp: the university login issues tokens to other systems too.
       if (!verified?.payload.sub || verified.payload.azp !== clientId) {
         c.header('WWW-Authenticate', 'Bearer');
         return c.json({ error: 'nao-autenticado' }, 401);

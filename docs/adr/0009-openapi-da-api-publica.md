@@ -41,4 +41,4 @@ Riscos:
 
 - Se a API crescer e a divergência aparecer, vale gerar o documento pelo código (ex.: `@hono/zod-openapi`), em novo ADR.
 - `/docs` publica a descrição da API sem autenticação; um detalhe interno descrito no documento fica exposto. A revisão de PR confere que só o contrato está lá.
-- As URLs de login no documento são as do Keycloak local; fora do ambiente local, precisam vir do ambiente (ex.: o Passaporte UFMS em produção) antes de publicar `/docs`.
+- As URLs de login no documento são as do Keycloak local; fora do ambiente local, precisam vir do ambiente (ex.: o login da universidade em produção) antes de publicar `/docs`.

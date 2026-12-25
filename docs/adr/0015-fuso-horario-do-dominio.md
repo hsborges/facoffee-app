@@ -9,7 +9,7 @@ Regras de Participação dependem do mês e do ano: a troca de tipo de cota só 
 
 Forças em jogo:
 
-- A copa fica na FACOM, em Campo Grande (MS), UTC-4, sem horário de verão desde 2019.
+- A copa fica na Faculdade de Computação (FACOM), em Campo Grande (MS), UTC-4, sem horário de verão desde 2019.
 - O agendador ([issue #17](https://github.com/hsborges/facoffee-app/issues/17)) e o Financeiro também vão falar de meses.
 
 ## Decisão

@@ -8,7 +8,7 @@
 # language: pt
 Funcionalidade: RF-PAR-01 Entrar na copa
   Para participar da divisão dos custos da copa,
-  como professor ou técnico da FACOM,
+  como professor ou técnico da Faculdade de Computação (FACOM),
   quero pedir a entrada escolhendo um tipo de cota,
   e o gestor sabe quem participa e com qual tipo.
 ```
@@ -65,7 +65,7 @@ Regra: RN-PAR-03 Retornar é entrar de novo
 ### RN-PAR-04 O gestor é um papel de participante
 
 - Termo: [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: [Modelos §1](../../dominio/MODELOS.md#decisões-de-modelagem)
-- Verificação: revisão. O papel vem do perfil `gestor` do Passaporte UFMS ([ADR 0008](../../adr/0008-dados-do-usuario-logado.md)); hoje é uma pessoa só, mas nada impede mais de uma ([ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)).
+- Verificação: revisão. O papel vem do perfil `gestor` do login da universidade ([ADR 0008](../../adr/0008-dados-do-usuario-logado.md)); hoje é uma pessoa só, mas nada impede mais de uma ([ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)).
 
 ```gherkin
 # language: pt

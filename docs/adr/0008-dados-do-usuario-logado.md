@@ -11,7 +11,7 @@ Forças em jogo:
 
 - Os serviços não devem lidar com OIDC (ADR 0007).
 - Valores de headers HTTP devem ser ASCII, e nomes têm acentos ("João").
-- O token traz papéis que não são do FACOFFEE: os padrões do Keycloak e, no Passaporte UFMS, os de outros sistemas.
+- O token traz papéis que não são do FACOFFEE: os padrões do Keycloak e, no login da universidade, os de outros sistemas.
 
 ## Decisão
 
@@ -32,8 +32,8 @@ Ganhos:
 Custos:
 
 - Quem lê `X-User-Name` e `X-User-Email` precisa decodificá-los.
-- Nome e e-mail seguem o que está no token: mudança no Passaporte UFMS só aparece no próximo login.
+- Nome e e-mail seguem o que está no token: mudança no cadastro da universidade só aparece no próximo login.
 
 Riscos:
 
-- No Passaporte UFMS, papéis do realm são compartilhados pela universidade; se `gestor` e `participante` precisarem ser papéis do client `facoffee-web`, o verificador terá de ler `resource_access`.
+- No login da universidade, papéis do realm são compartilhados com outros sistemas; se `gestor` e `participante` precisarem ser papéis do client `facoffee-web`, o verificador terá de ler `resource_access`.

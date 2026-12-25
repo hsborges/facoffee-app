@@ -6,13 +6,13 @@ import { avisar } from './avisos.js';
 const ana: Contato = {
   id: '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d',
   nome: 'Ana',
-  email: 'ana@ufms.br',
+  email: 'ana@facoffee.local',
 };
 const semContato = '2b3c4d5e-6f70-4a81-9b2c-3d4e5f6a7b8c';
 const gestor: Contato = {
   id: '9e8d7c6b-5a49-4382-a716-151413121110',
   nome: 'Gestor',
-  email: 'gestor@ufms.br',
+  email: 'gestor@facoffee.local',
 };
 
 const complemento: Event = {
@@ -63,7 +63,10 @@ describe('avisar', () => {
     expect(result).toEqual({ ok: true, value: { semContato: [semContato], semGestor: false } });
     expect(buscados).toEqual([ana.id, semContato]);
     expect(guardados).toEqual([
-      { eventoId: complemento.id, emails: [expect.objectContaining({ para: 'ana@ufms.br' })] },
+      {
+        eventoId: complemento.id,
+        emails: [expect.objectContaining({ para: 'ana@facoffee.local' })],
+      },
     ]);
   });
 
@@ -116,7 +119,7 @@ describe('avisar', () => {
         eventoId: enviado.id,
         emails: [
           expect.objectContaining({
-            para: 'gestor@ufms.br',
+            para: 'gestor@facoffee.local',
             texto: expect.stringContaining('Ana enviou'),
           }),
         ],

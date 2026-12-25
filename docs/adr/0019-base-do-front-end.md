@@ -9,7 +9,7 @@ O [ADR 0002](0002-stack.md) escolheu React com Vite (SPA) para o FACOFFEE web. A
 
 Forças em jogo:
 
-- O realm local já tem o client público `facoffee-web`, com Authorization Code + PKCE e redirect `http://localhost:5173/*` ([ADR 0003](0003-ambiente-local-docker-compose.md)). Em produção, o emissor é o Passaporte UFMS.
+- O realm local já tem o client público `facoffee-web`, com Authorization Code + PKCE e redirect `http://localhost:5173/*` ([ADR 0003](0003-ambiente-local-docker-compose.md)). Em produção, o emissor é o login da universidade.
 - O gateway não tem CORS ([ADR 0007](0007-api-gateway.md)): uma origem diferente da dele não chama a API.
 - Os perfis vêm de papéis do realm, mas só `GET /api/usuario/eu` filtra os do FACOFFEE, registra o usuário no primeiro acesso e responde 403 a quem foi desativado ([ADR 0008](0008-dados-do-usuario-logado.md), [ADR 0011](0011-acesso-desativado.md), [ADR 0012](0012-registro-do-usuario-no-primeiro-acesso.md)).
 - Algumas cores do Design System não têm contraste suficiente para texto ou contorno (WCAG 2.2 AA).
@@ -38,7 +38,7 @@ Forças em jogo:
 
 Ganhos:
 
-- Login, renovação e saída sem código próprio de OIDC; trocar o Keycloak local pelo Passaporte UFMS é configuração.
+- Login, renovação e saída sem código próprio de OIDC; trocar o Keycloak local pelo login da universidade é configuração.
 - Sem CORS no gateway enquanto o front-end estiver na mesma origem.
 - Os tokens ficam num só arquivo e o contraste deles é testado.
 
@@ -52,4 +52,4 @@ Riscos:
 
 - Em produção, o front-end precisa ser servido na mesma origem do gateway (por exemplo, uma rota do Traefik para os arquivos do build); isso ainda não está configurado.
 - O token no `sessionStorage` fica exposto a um eventual XSS na página.
-- O Passaporte UFMS precisa aceitar o redirect do FACOFFEE web no client.
+- O login da universidade precisa aceitar o redirect do FACOFFEE web no client.

@@ -20,7 +20,7 @@
         "participantId": {
           "type": "string",
           "format": "uuid",
-          "description": "Quem enviou: identificador da pessoa, o mesmo do contexto Usuário (sub do Passaporte UFMS)."
+          "description": "Quem enviou: identificador da pessoa, o mesmo do contexto Usuário (sub do login da universidade)."
         },
         "amountInCents": {
           "type": "integer",

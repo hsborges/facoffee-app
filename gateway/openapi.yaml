@@ -1836,7 +1836,7 @@ components:
       example:
         id: 4f1c2a9e-8b7d-4c3a-9e2f-1a2b3c4d5e6f
         nome: João Silva
-        email: joao.silva@ufms.br
+        email: joao.silva@facoffee.local
         perfis: []
     UsuarioRegistrado:
       type: object
@@ -1858,5 +1858,5 @@ components:
       example:
         id: 4f1c2a9e-8b7d-4c3a-9e2f-1a2b3c4d5e6f
         nome: João Silva
-        email: joao.silva@ufms.br
+        email: joao.silva@facoffee.local
         desativado: false

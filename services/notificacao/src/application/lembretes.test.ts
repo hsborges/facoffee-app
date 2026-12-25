@@ -6,7 +6,7 @@ import { lembrarPendentes, type Registrar } from './lembretes.js';
 const ana: Contato = {
   id: '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d',
   nome: 'Ana',
-  email: 'ana@ufms.br',
+  email: 'ana@facoffee.local',
 };
 const semContato = '2b3c4d5e-6f70-4a81-9b2c-3d4e5f6a7b8c';
 const pendentes: Pendente[] = [
@@ -40,7 +40,10 @@ describe('lembrarPendentes', () => {
           {
             participanteId: ana.id,
             tipo: 'lembrete',
-            email: expect.objectContaining({ para: 'ana@ufms.br', assunto: 'Lembrete da copa' }),
+            email: expect.objectContaining({
+              para: 'ana@facoffee.local',
+              assunto: 'Lembrete da copa',
+            }),
           },
           { participanteId: semContato, tipo: 'cota-devida', email: undefined },
           { participanteId: semContato, tipo: 'lembrete', email: undefined },

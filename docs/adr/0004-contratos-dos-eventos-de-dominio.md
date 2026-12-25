@@ -15,7 +15,7 @@ Forças em jogo:
 
 ## Decisão
 
-**Envelope**: todo evento tem `id` (UUID), `tipo` (`<contexto>.<evento>`), `versao` (major do contrato), `ocorridoEm` (ISO 8601 com fuso) e `payload`. Valores em dinheiro são inteiros em centavos. Pessoas são identificadas pelo mesmo identificador do contexto Usuário (sub do Passaporte UFMS).
+**Envelope**: todo evento tem `id` (UUID), `tipo` (`<contexto>.<evento>`), `versao` (major do contrato), `ocorridoEm` (ISO 8601 com fuso) e `payload`. Valores em dinheiro são inteiros em centavos. Pessoas são identificadas pelo mesmo identificador do contexto Usuário (sub do login da universidade).
 
 **Schemas**: JSON Schema draft-07, a versão padrão do AsyncAPI 3, um arquivo `<tipo>.v<versao>.json` por evento e versão major, com exemplo validado em teste.
 

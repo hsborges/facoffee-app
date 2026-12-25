@@ -31,7 +31,7 @@ const sign = (claims: JWTPayload = {}, key = privateKey, alg = 'RS256') =>
     azp: clientId,
     realm_access: { roles: ['gestor', 'participante'] },
     name: 'João Café',
-    email: 'joao@ufms.br',
+    email: 'joao@facoffee.local',
     ...claims,
   })
     .setProtectedHeader({ alg })
@@ -47,7 +47,7 @@ describe('GET /verify', () => {
     expect(response.headers.get('x-user-id')).toBe('user-1');
     expect(response.headers.get('x-user-roles')).toBe('gestor,participante');
     expect(response.headers.get('x-user-name')).toBe('Jo%C3%A3o%20Caf%C3%A9');
-    expect(response.headers.get('x-user-email')).toBe('joao%40ufms.br');
+    expect(response.headers.get('x-user-email')).toBe('joao%40facoffee.local');
   });
 
   it('empty roles, name and email when the token has none', async () => {

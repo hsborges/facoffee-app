@@ -6,18 +6,18 @@ import { ok } from './result.js';
 const ana: Contato = {
   id: '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d',
   nome: 'Ana',
-  email: 'ana@ufms.br',
+  email: 'ana@facoffee.local',
 };
 const bia: Contato = {
   id: '2b3c4d5e-6f70-4a81-9b2c-3d4e5f6a7b8c',
   nome: 'Bia',
-  email: 'bia@ufms.br',
+  email: 'bia@facoffee.local',
 };
 const contatos = [ana, bia];
 const gestor: Contato = {
   id: '9e8d7c6b-5a49-4382-a716-151413121110',
   nome: 'Gestor',
-  email: 'gestor@ufms.br',
+  email: 'gestor@facoffee.local',
 };
 
 const evento = (type: string, payload: unknown): Event => ({
@@ -69,7 +69,7 @@ describe('avisos', () => {
       contatos,
     );
     expect(pix.ok && pix.value.emails).toEqual([
-      expect.objectContaining({ para: 'ana@ufms.br', assunto: 'Pagamento recebido' }),
+      expect.objectContaining({ para: 'ana@facoffee.local', assunto: 'Pagamento recebido' }),
     ]);
     expect(reais(pix.ok ? (pix.value.emails[0]?.texto ?? '') : '')).toContain(
       'O gestor recebeu um pagamento de R$ 180,00 por PIX em seu nome.',
@@ -94,8 +94,8 @@ describe('avisos', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.value.emails.map((e) => [e.para, e.assunto])).toEqual([
-      ['ana@ufms.br', 'Complemento solicitado'],
-      ['bia@ufms.br', 'Complemento solicitado'],
+      ['ana@facoffee.local', 'Complemento solicitado'],
+      ['bia@facoffee.local', 'Complemento solicitado'],
     ]);
     expect(reais(result.value.emails[1]?.texto ?? '')).toContain(
       'o gestor solicitou um complemento de R$ 10,01, dividido entre os participantes ativos. A sua parte é de R$ 5,00.',
@@ -113,7 +113,7 @@ describe('avisos', () => {
       contatos,
     );
     expect(result.ok && result.value.emails).toEqual([
-      expect.objectContaining({ para: 'bia@ufms.br', assunto: 'Reembolso feito' }),
+      expect.objectContaining({ para: 'bia@facoffee.local', assunto: 'Reembolso feito' }),
     ]);
     expect(reais(result.ok ? (result.value.emails[0]?.texto ?? '') : '')).toContain(
       'O gestor fez o reembolso de R$ 45,90 do gasto que você pagou do próprio bolso.',
@@ -121,7 +121,7 @@ describe('avisos', () => {
   });
 
   it('RN-NOT-05: Comprovante enviado avisa cada gestor, com o nome de quem enviou e o valor', () => {
-    const outro = { ...bia, id: gestor.id.replace('9e', '8e'), email: 'outro@ufms.br' };
+    const outro = { ...bia, id: gestor.id.replace('9e', '8e'), email: 'outro@facoffee.local' };
     const enviado = evento('finance.receipt-sent', {
       receiptId: bia.id,
       participantId: ana.id,
@@ -129,8 +129,8 @@ describe('avisos', () => {
     });
     const result = avisos(enviado, contatos, [gestor, outro]);
     expect(result.ok && result.value.emails.map((e) => [e.para, e.assunto])).toEqual([
-      ['gestor@ufms.br', 'Comprovante enviado'],
-      ['outro@ufms.br', 'Comprovante enviado'],
+      ['gestor@facoffee.local', 'Comprovante enviado'],
+      ['outro@facoffee.local', 'Comprovante enviado'],
     ]);
     expect(reais(result.ok ? (result.value.emails[0]?.texto ?? '') : '')).toBe(
       'Olá, Gestor.\n\nAna enviou um comprovante de R$ 30,00 para você confirmar ou recusar no FACOFFEE.\n\nFACOFFEE\n',
@@ -162,7 +162,7 @@ describe('avisos', () => {
       contatos,
     );
     expect(result.ok && result.value.emails).toEqual([
-      expect.objectContaining({ para: 'ana@ufms.br', assunto: 'Comprovante recusado' }),
+      expect.objectContaining({ para: 'ana@facoffee.local', assunto: 'Comprovante recusado' }),
     ]);
     expect(reais(result.ok ? (result.value.emails[0]?.texto ?? '') : '')).toContain(
       'O gestor recusou o comprovante de R$ 30,00 que você enviou, e ele não conta como pagamento.\n\nMotivo: Não achei o PIX.',

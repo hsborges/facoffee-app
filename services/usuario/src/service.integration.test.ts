@@ -106,7 +106,7 @@ it('answers the contatos of the gestores ativos, with the perfis of their latest
       headers: {
         'x-user-id': id,
         'x-user-name': 'Gestora',
-        'x-user-email': 'gestora%40ufms.br',
+        'x-user-email': 'gestora%40facoffee.local',
         'x-user-roles': roles,
       },
     });
@@ -124,7 +124,11 @@ it('answers the contatos of the gestores ativos, with the perfis of their latest
   expect(desativou.status).toBe(204);
 
   const gestores = (await (await fetch(`${url}/contato/gestor`)).json()) as { id: string }[];
-  expect(gestores).toContainEqual({ id: gestora, nome: 'Gestora', email: 'gestora@ufms.br' });
+  expect(gestores).toContainEqual({
+    id: gestora,
+    nome: 'Gestora',
+    email: 'gestora@facoffee.local',
+  });
   expect(gestores.map((g) => g.id)).not.toContain(deixouDeSer);
   expect(gestores.map((g) => g.id)).not.toContain(desativada);
 });

@@ -9,7 +9,7 @@ A tela de login é a do Keycloak, com a identidade visual dele, não a do [Desig
 
 Forças em jogo:
 
-- Em produção, o login é o Passaporte UFMS, um Keycloak da universidade compartilhado com outros sistemas ([ADR 0011](0011-acesso-desativado.md)): o FACOFFEE não instala tema nele.
+- Em produção, o login é o da universidade, um Keycloak compartilhado com outros sistemas ([ADR 0011](0011-acesso-desativado.md)): o FACOFFEE não instala tema nele.
 - Fontes de terceiros (ex.: Google Fonts) numa tela de login enviam o IP de cada acesso para fora.
 - O Design System pede contorno de input em Light Sand (`#E8E0D5`), com contraste de cerca de 1,3:1 sobre branco; o WCAG 1.4.11 pede 3:1 para contornos de campos.
 
@@ -30,7 +30,7 @@ Ganhos:
 
 Custos:
 
-- Em produção, a tela continua a do Passaporte UFMS, a menos que a universidade instale o tema.
+- Em produção, a tela continua a do login da universidade, a menos que ela instale o tema.
 - Cerca de 90 KB de fontes versionados; o logo do tema é uma cópia de `docs/design/facoffee-logo.svg` e precisa acompanhar mudanças nele.
 
 Riscos:

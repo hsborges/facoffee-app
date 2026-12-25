@@ -8,7 +8,7 @@ Um serviço por contexto delimitado, cada um com o próprio banco ([ADR 0001](do
 
 | Pasta | Conteúdo |
 |---|---|
-| `services/usuario/` | Contexto Usuário: acesso pelo Passaporte UFMS (Keycloak) |
+| `services/usuario/` | Contexto Usuário: acesso pelo login da universidade (Keycloak) |
 | `services/participacao/` | Contexto Participação: Participante, Tipo de cota, Cota |
 | `services/financeiro/` | Contexto Financeiro: Pagamento, Gasto, Caixinha, Complemento |
 | `services/notificacao/` | Avisos por e-mail |
