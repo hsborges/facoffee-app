@@ -125,8 +125,8 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
     <footer className="inicial-rodape">
       <p>FACOFFEE · Copa da FACOM · UFMS</p>
       <p>
-        Projeto educativo da disciplina Técnicas Avançadas de Desenvolvimento de Software (2026/2).
-        Dúvidas? Fale com o gestor da copa.
+        Projeto educativo da disciplina Técnicas Avançadas de Desenvolvimento de Software. Dúvidas?
+        Fale com o gestor da copa.
       </p>
     </footer>
   </div>

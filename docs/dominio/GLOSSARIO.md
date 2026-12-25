@@ -4,7 +4,7 @@
 |---|---|
 | **Escopo** | Divisão de custos da copa da FACOM |
 | **Sistema** | FACOFFEE |
-| **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software (2026/2) |
+| **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software |
 | **Versão** | 2.10 |
 | **Data** | 2026-10-26 |
 | **Status** | Aprovado |
