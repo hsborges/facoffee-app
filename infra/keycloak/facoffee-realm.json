@@ -4,11 +4,11 @@
   "displayName": "FACOFFEE",
   "displayNameHtml": "<div class=\"kc-logo-text\"><span>FACOFFEE</span></div>",
   "loginTheme": "facoffee",
+  "internationalizationEnabled": true,
+  "supportedLocales": ["pt-BR"],
+  "defaultLocale": "pt-BR",
   "roles": {
-    "realm": [
-      { "name": "gestor", "description": "Organiza a divisão dos custos da copa" },
-      { "name": "participante", "description": "Participa da divisão dos custos da copa" }
-    ]
+    "realm": [{ "name": "gestor", "description": "Organiza a divisão dos custos da copa" }]
   },
   "clients": [
     {
@@ -42,6 +42,7 @@
   ],
   "users": [
     {
+      "id": "bc55596e-ef8c-487f-81e1-46d740e9ffa6",
       "username": "gestor",
       "email": "gestor@facoffee.local",
       "firstName": "Gestor",
@@ -49,9 +50,10 @@
       "enabled": true,
       "emailVerified": true,
       "credentials": [{ "type": "password", "value": "gestor", "temporary": false }],
-      "realmRoles": ["gestor", "participante", "default-roles-facoffee"]
+      "realmRoles": ["gestor", "default-roles-facoffee"]
     },
     {
+      "id": "4b8af3d7-92c6-4ca3-b904-d2c4e07c8d92",
       "username": "participante",
       "email": "participante@facoffee.local",
       "firstName": "Participante",
@@ -59,7 +61,7 @@
       "enabled": true,
       "emailVerified": true,
       "credentials": [{ "type": "password", "value": "participante", "temporary": false }],
-      "realmRoles": ["participante", "default-roles-facoffee"]
+      "realmRoles": ["default-roles-facoffee"]
     }
   ]
 }
