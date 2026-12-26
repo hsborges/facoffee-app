@@ -30,10 +30,11 @@ jobs:
         run: pnpm --filter @facoffee/contracts test
       - name: Testes dos scripts da raiz
         run: pnpm exec vitest run scripts
-      # Workspaces mudados desde main e os que dependem deles; mudança na configuração da raiz afeta todos.
+      # Workspaces mudados desde main e os que dependem deles. Afetam todos: a configuração da raiz e os
+      # contratos, que os testes dos serviços leem sem declarar dependência.
       - name: Workspaces afetados
         run: |
-          if git diff --quiet origin/main... -- package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json; then
+          if git diff --quiet origin/main... -- package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json contracts; then
             echo "AFETADOS=...[origin/main]" >> "$GITHUB_ENV"
           else
             echo "AFETADOS=*" >> "$GITHUB_ENV"
