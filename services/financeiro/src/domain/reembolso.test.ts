@@ -10,7 +10,7 @@ const contrato = JSON.parse(
   ),
 ).examples[0];
 
-const gestor = { perfis: ['participante', 'gestor'] };
+const gestor = { perfis: ['gestor'] };
 const contexto = {
   reembolsoId: contrato.payload.reimbursementId,
   eventId: contrato.id,
@@ -23,7 +23,7 @@ const doBolso: Gasto = {
   origem: 'proprio-bolso',
   tipo: 'conserto-e-manutencao',
   notaId: '11111111-1111-4111-8111-111111111111',
-  feitoEm: new Date('2026-10-30T12:00:00Z'),
+  registradoEm: new Date('2026-10-30T12:00:00Z'),
 };
 
 describe('reembolsar', () => {
@@ -45,7 +45,7 @@ describe('reembolsar', () => {
   });
 
   it('RN-FIN-25: only the gestor reembolsa', () => {
-    expect(reembolsar({ perfis: ['participante'] }, doBolso, contexto)).toEqual({
+    expect(reembolsar({ perfis: [] }, doBolso, contexto)).toEqual({
       ok: false,
       error: 'sem-permissao',
     });

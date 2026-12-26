@@ -10,6 +10,10 @@ const CENARIO = /^\s*Cenário:/;
 const LINHA_DO_INDICE = /^\| \[(RF-[A-Z]+-\d+)\]\(([^)]+)\) \|/;
 // The acceptance test of each funcionalidade (ADR 0033).
 const SPEC_E2E = /^e2e\/.+\.spec\.ts$/;
+// The name (group 2) of each `it`, `test` or `describe` that starts a line and runs.
+// shortcut: a regex, so a test inside a `describe.skip` still counts; use a parser if that matters.
+const TESTE =
+  /^[ \t]*(?:it|test|describe)(?:\.(?!skip|todo|fixme|step)\w+)*(?:\.(?:each|for)(?:\([\s\S]*?\)|`[^`]*`))?\(\s*(['"`])((?:\\[\s\S]|(?!\1)[^\\])*)\1/gm;
 
 /** A requisito (RF, RN or RNF) defined by a heading `# ID Título` in docs/requisitos/ (ADR 0032). */
 export type Requisito = {
@@ -23,7 +27,7 @@ export type Requisito = {
   readonly comCenario: boolean;
 };
 
-/** An ID cited in a test file. */
+/** An ID cited in the name of a test. */
 export type Citacao = { readonly id: string; readonly arquivo: string; readonly linha: number };
 
 /** Requisitos defined in a Markdown file, in order. */
@@ -45,11 +49,16 @@ export const requisitosDe = (arquivo: string, texto: string): readonly Requisito
   });
 };
 
-/** IDs cited anywhere in a test file, with their line. */
+/** IDs cited in the names of the tests of a file, with their line. */
 export const citacoesDe = (arquivo: string, texto: string): readonly Citacao[] =>
-  texto
-    .split('\n')
-    .flatMap((line, i) => (line.match(ID) ?? []).map((id) => ({ id, arquivo, linha: i + 1 })));
+  [...texto.matchAll(TESTE)].flatMap(({ index, 0: chamada, 2: nome = '' }) => {
+    const inicio = index + chamada.length - nome.length - 1;
+    return [...nome.matchAll(ID)].map((id) => ({
+      id: id[0],
+      arquivo,
+      linha: texto.slice(0, inicio + id.index).split('\n').length,
+    }));
+  });
 
 const onde = (r: { arquivo: string; linha: number }) => `${r.arquivo}:${r.linha}`;
 // The mirrored path: docs/requisitos/x/y.md → e2e/x/y.spec.ts.

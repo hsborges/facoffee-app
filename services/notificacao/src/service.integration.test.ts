@@ -187,7 +187,7 @@ describe('service', () => {
     expect((await caixaDe(ana.email)).map((m) => m.Subject)).toEqual(['Pagamento recebido']);
   });
 
-  it('avisa o gestor do comprovante enviado e o participante da recusa', async () => {
+  it('RN-NOT-05, RN-NOT-06: avisa o gestor do comprovante enviado e o participante da recusa', async () => {
     const comprovante = (type: string, payload: Record<string, unknown>) => ({
       id: randomUUID(),
       type,
@@ -206,7 +206,7 @@ describe('service', () => {
     expect((await caixaDe(gestor.email)).map((m) => m.Subject)).toEqual(['Comprovante enviado']);
   });
 
-  it('avisa a cota devida uma vez só, mesmo com disparos simultâneos do agendador', async () => {
+  it('RN-NOT-07, RN-NOT-08, RNF-05: avisa a cota devida uma vez só, mesmo com disparos simultâneos do agendador', async () => {
     const lembrar = () =>
       fetch(`http://127.0.0.1:${running.port}/lembrar-pendentes`, { method: 'POST' }).then((r) =>
         r.json(),

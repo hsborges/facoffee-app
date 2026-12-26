@@ -81,7 +81,12 @@ const cotaDevida = (participantId: string, month: string, amountInCents = 3000) 
   });
 
 it('keeps who entered and has not left in Participantes ativos, even with repeated events', async () => {
-  const [ativo, saiuDepois, voltou] = [randomUUID(), randomUUID(), randomUUID()];
+  const [ativo, saiuDepois, voltou, ultimo] = [
+    randomUUID(),
+    randomUUID(),
+    randomUUID(),
+    randomUUID(),
+  ];
   const entrada = entrou(ativo);
   for (const event of [
     entrada,
@@ -92,19 +97,19 @@ it('keeps who entered and has not left in Participantes ativos, even with repeat
     entrou(voltou),
     saiu(voltou),
     entrou(voltou),
+    entrou(ultimo),
   ]) {
     publicar(event);
   }
 
-  const esperados = [ativo, voltou].sort();
-  const ativos = async () =>
-    (await repository.ativos()).filter((id) => [ativo, saiuDepois, voltou].includes(id));
-  expect(await eventually(async () => (await ativos()).length === 2)).toBe(true);
-  await sleep(1000);
-  expect(await ativos()).toEqual(esperados);
+  // Events are handled one at a time, in order: once the last one is, so are the others.
+  expect(await eventually(async () => (await repository.buscar(ultimo)) !== undefined)).toBe(true);
+  expect(
+    (await repository.ativos()).filter((id) => [ativo, saiuDepois, voltou].some((p) => p === id)),
+  ).toEqual([ativo, voltou].sort());
 });
 
-it('records each Cota devida once per month, even with repeated events', async () => {
+it('RN-PAR-12: records each Cota devida once per month, even with repeated events', async () => {
   const id = randomUUID();
   const novembro = cotaDevida(id, '2026-11');
   for (const event of [
@@ -159,7 +164,7 @@ it('does not undo a saída handled while a Cota devida was in progress', async (
   expect(await repository.buscar(id)).toMatchObject({ ativo: false, cotas: [{ mes: '2026-11' }] });
 });
 
-it('guarda a comprovante in S3 and serves it only to its participante and the gestor', async () => {
+it('RN-FIN-04, RN-FIN-06: guarda a comprovante in S3 and serves it only to its participante and the gestor', async () => {
   const participante = randomUUID();
   const gestor = { 'x-user-id': randomUUID(), 'x-user-roles': 'gestor' };
   const pdf = new TextEncoder().encode('%PDF-1.7 comprovante');
@@ -187,7 +192,7 @@ it('guarda a comprovante in S3 and serves it only to its participante and the ge
   expect((await fetch(`${url}/nota/${id}`, { headers: gestor })).status).toBe(404);
 });
 
-it('receives a pagamento por PIX and publishes Pagamento recebido, once per comprovante', async () => {
+it('RN-FIN-02, RN-FIN-05: receives a pagamento por PIX and publishes Pagamento recebido, once per comprovante', async () => {
   const { queue } = await channel.assertQueue('', { exclusive: true });
   await channel.bindQueue(queue, EXCHANGE, 'finance.payment-received.v1');
   const publicados: Event[] = [];
@@ -241,7 +246,7 @@ it('receives a pagamento por PIX and publishes Pagamento recebido, once per comp
   ]);
 });
 
-it('receives repeated pagamentos em dinheiro, only from a participante Financeiro knows', async () => {
+it('RN-FIN-02: receives repeated pagamentos em dinheiro, only from a participante Financeiro knows', async () => {
   const participante = randomUUID();
   publicar(entrou(participante));
   expect(await eventually(async () => (await repository.buscar(participante)) !== undefined)).toBe(
@@ -266,7 +271,7 @@ it('receives repeated pagamentos em dinheiro, only from a participante Financeir
   expect(await desconhecido.json()).toEqual({ error: 'participante-nao-encontrado' });
 });
 
-it('turns a pagamento adiantado into crédito, abatido by the next cotas, across saída e retorno', async () => {
+it('RN-FIN-15, RN-FIN-16, RN-FIN-18, RN-FIN-19: turns a pagamento adiantado into crédito, abatido by the next cotas, across saída e retorno', async () => {
   const participante = randomUUID();
   const url = `http://localhost:${running.port}`;
   const gestor = { 'x-user-id': randomUUID(), 'x-user-roles': 'gestor' };
@@ -322,7 +327,7 @@ it('turns a pagamento adiantado into crédito, abatido by the next cotas, across
   ).toBe(403);
 });
 
-it('registers a gasto do próprio bolso with its own nota, once per nota, by a known participante', async () => {
+it('RN-FIN-22, RN-FIN-23, RN-FIN-26: registers a gasto do próprio bolso with its own nota, once per nota, by a known participante', async () => {
   const participante = randomUUID();
   publicar(entrou(participante));
   expect(await eventually(async () => (await repository.buscar(participante)) !== undefined)).toBe(
@@ -379,7 +384,7 @@ it('registers a gasto do próprio bolso with its own nota, once per nota, by a k
   ]);
 });
 
-it('reembolsa a gasto do próprio bolso once and publishes Reembolso feito', async () => {
+it('RN-FIN-24, RN-FIN-25: reembolsa a gasto do próprio bolso once and publishes Reembolso feito', async () => {
   const { queue } = await channel.assertQueue('', { exclusive: true });
   await channel.bindQueue(queue, EXCHANGE, 'finance.reimbursement-made.v1');
   const publicados: Event[] = [];
@@ -450,7 +455,7 @@ it('reembolsa a gasto do próprio bolso once and publishes Reembolso feito', asy
   ]);
 });
 
-it('keeps Saldo da caixinha and Gastos do ano anterior, with gastos pela caixinha and do próprio bolso', async () => {
+it('RN-FIN-24, RN-FIN-30, RN-FIN-33, RNF-03: keeps Saldo da caixinha and Gastos do ano anterior, with gastos pela caixinha and do próprio bolso', async () => {
   const participante = randomUUID();
   publicar(entrou(participante));
   expect(await eventually(async () => (await repository.buscar(participante)) !== undefined)).toBe(
@@ -530,7 +535,7 @@ it('keeps Saldo da caixinha and Gastos do ano anterior, with gastos pela caixinh
   expect(porTipo('reposicao')).toBe(50);
 });
 
-it('sums the Caixinha do ano per tipo de gasto, matching the Saldo da caixinha', async () => {
+it('RN-FIN-24, RN-FIN-31, RN-FIN-32, RNF-03: sums the Caixinha do ano per tipo de gasto, matching the Saldo da caixinha', async () => {
   const participante = randomUUID();
   publicar(entrou(participante));
   expect(await eventually(async () => (await repository.buscar(participante)) !== undefined)).toBe(
@@ -605,7 +610,7 @@ it('sums the Caixinha do ano per tipo de gasto, matching the Saldo da caixinha',
   );
 });
 
-it('divides a complemento among the participantes ativos and abate the crédito of each one', async () => {
+it('RN-FIN-16, RN-FIN-17, RN-FIN-28, RN-FIN-29: divides a complemento among the participantes ativos and abate the crédito of each one', async () => {
   const { queue } = await channel.assertQueue('', { exclusive: true });
   await channel.bindQueue(queue, EXCHANGE, 'finance.top-up-requested.v1');
   const publicados: Event[] = [];
@@ -693,7 +698,7 @@ it('divides a complemento among the participantes ativos and abate the crédito 
   expect(await situacao(saiuAntes)).toMatchObject({ pendenciaEmCentavos: 0 });
 });
 
-it('counts a comprovante enviado as pagamento only once confirmado, for the valor confirmado', async () => {
+it('RN-FIN-07, RN-FIN-08, RN-FIN-09, RN-FIN-10, RN-FIN-11: counts a comprovante enviado as pagamento only once confirmado, for the valor confirmado', async () => {
   const { queue } = await channel.assertQueue('', { exclusive: true });
   for (const rk of [
     'finance.payment-received.v1',
@@ -723,7 +728,7 @@ it('counts a comprovante enviado as pagamento only once confirmado, for the valo
     fetch(`${url}${caminho}`, {
       method: 'POST',
       headers: { ...headers, 'content-type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? null : JSON.stringify(body),
     });
   const enviarComprovante = async (valorEmCentavos: number) => {
     const form = new FormData();
@@ -846,7 +851,7 @@ it('counts a comprovante enviado as pagamento only once confirmado, for the valo
   ]);
 });
 
-it('keeps a comprovante enviado to an arquivo no pagamento used and to the version the gestor saw', async () => {
+it('RN-FIN-05, RN-FIN-12: keeps a comprovante enviado to an arquivo no pagamento used and to the version the gestor saw', async () => {
   const participante = randomUUID();
   publicar(entrou(participante));
   expect(await eventually(async () => (await repository.buscar(participante)) !== undefined)).toBe(

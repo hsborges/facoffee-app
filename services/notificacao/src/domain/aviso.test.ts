@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { avisosDoEvento, type Contato, enderecar, proximaTentativa } from './aviso.js';
 import type { Event } from './event.js';
@@ -20,12 +21,20 @@ const gestor: Contato = {
   email: 'gestor@facoffee.local',
 };
 
-const evento = (type: string, payload: unknown): Event => ({
-  id: '0b6f2f0e-6a1c-4c55-9a43-6f1f1b0c9e14',
-  type,
-  version: 1,
-  occurredAt: '2026-11-01T03:00:00Z',
-  payload,
+// The examples of the contracts, so the avisos follow what Participação and Financeiro publish.
+const exemplo = (contrato: string): Event =>
+  JSON.parse(
+    readFileSync(new URL(`../../../../contracts/events/${contrato}`, import.meta.url), 'utf8'),
+  ).examples[0];
+const valorDefinido = exemplo('participation.contribution-amount-set.v1.json');
+const pagamento = exemplo('finance.payment-received.v1.json');
+const complemento = exemplo('finance.top-up-requested.v1.json');
+const reembolso = exemplo('finance.reimbursement-made.v1.json');
+const enviado = exemplo('finance.receipt-sent.v1.json');
+const recusado = exemplo('finance.receipt-rejected.v1.json');
+const comPayload = (event: Event, payload: Record<string, unknown>): Event => ({
+  ...event,
+  payload: { ...(event.payload as object), ...payload },
 });
 
 const avisos = (event: Event, lista: readonly Contato[], gestores = [gestor]) => {
@@ -38,36 +47,20 @@ const reais = (texto: string) => texto.replaceAll('\u00a0', ' ');
 
 describe('avisos', () => {
   it('Valor da cota definido ainda não avisa ninguém', () => {
-    const event = evento('participation.contribution-amount-set', {
-      contributionType: 'coffee-only',
-      year: 2027,
-      amountInCents: 2500,
-    });
-    expect(avisos(event, contatos)).toEqual({
+    expect(avisos(valorDefinido, contatos)).toEqual({
       ok: true,
       value: { emails: [], semContato: [], semGestor: false },
     });
   });
 
   it('cumprimenta o participante pelo nome', () => {
-    const result = avisos(
-      evento('finance.payment-received', {
-        participantId: ana.id,
-        amountInCents: 1,
-        method: 'pix',
-      }),
-      contatos,
-    );
+    const result = avisos(pagamento, contatos);
     expect(result.ok && result.value.emails[0]?.texto).toMatch(/^Olá, Ana\./);
   });
 
   it('RN-NOT-02: Pagamento recebido avisa o participante, com a forma do pagamento', () => {
-    const payload = { paymentId: bia.id, participantId: ana.id, amountInCents: 18000 };
-    const pix = avisos(evento('finance.payment-received', { ...payload, method: 'pix' }), contatos);
-    const cash = avisos(
-      evento('finance.payment-received', { ...payload, method: 'cash' }),
-      contatos,
-    );
+    const pix = avisos(pagamento, contatos);
+    const cash = avisos(comPayload(pagamento, { method: 'cash' }), contatos);
     expect(pix.ok && pix.value.emails).toEqual([
       expect.objectContaining({ para: 'ana@facoffee.local', assunto: 'Pagamento recebido' }),
     ]);
@@ -79,39 +72,26 @@ describe('avisos', () => {
     );
   });
 
-  it('RN-NOT-03: Complemento solicitado avisa cada participante da sua parte', () => {
-    const result = avisos(
-      evento('finance.top-up-requested', {
-        topUpId: ana.id,
-        totalAmountInCents: 1001,
-        shares: [
-          { participantId: ana.id, amountInCents: 501 },
-          { participantId: bia.id, amountInCents: 500 },
-        ],
-      }),
-      contatos,
-    );
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.value.emails.map((e) => [e.para, e.assunto])).toEqual([
-      ['ana@facoffee.local', 'Complemento solicitado'],
-      ['bia@facoffee.local', 'Complemento solicitado'],
+  it('RN-NOT-03: Complemento solicitado avisa cada participante só da sua parte', () => {
+    const result = avisos(complemento, contatos);
+    const texto = (nome: string, parte: string) =>
+      `Olá, ${nome}.\n\nO saldo da caixinha não é suficiente para os gastos, e o gestor solicitou um complemento de R$ 10,01, dividido entre os participantes ativos. A sua parte é de ${parte}.\n\nFACOFFEE\n`;
+    expect(result.ok && result.value.emails.map((e) => ({ ...e, texto: reais(e.texto) }))).toEqual([
+      {
+        para: 'ana@facoffee.local',
+        assunto: 'Complemento solicitado',
+        texto: texto('Ana', 'R$ 5,01'),
+      },
+      {
+        para: 'bia@facoffee.local',
+        assunto: 'Complemento solicitado',
+        texto: texto('Bia', 'R$ 5,00'),
+      },
     ]);
-    expect(reais(result.value.emails[1]?.texto ?? '')).toContain(
-      'o gestor solicitou um complemento de R$ 10,01, dividido entre os participantes ativos. A sua parte é de R$ 5,00.',
-    );
   });
 
   it('RN-NOT-04: Reembolso feito avisa quem pagou o gasto do próprio bolso', () => {
-    const result = avisos(
-      evento('finance.reimbursement-made', {
-        reimbursementId: ana.id,
-        expenseId: bia.id,
-        participantId: bia.id,
-        amountInCents: 4590,
-      }),
-      contatos,
-    );
+    const result = avisos(reembolso, contatos);
     expect(result.ok && result.value.emails).toEqual([
       expect.objectContaining({ para: 'bia@facoffee.local', assunto: 'Reembolso feito' }),
     ]);
@@ -121,30 +101,20 @@ describe('avisos', () => {
   });
 
   it('RN-NOT-05: Comprovante enviado avisa cada gestor, com o nome de quem enviou e o valor', () => {
-    const outro = { ...bia, id: gestor.id.replace('9e', '8e'), email: 'outro@facoffee.local' };
-    const enviado = evento('finance.receipt-sent', {
-      receiptId: bia.id,
-      participantId: ana.id,
-      amountInCents: 3000,
-    });
+    const outro = { ...ana, id: gestor.id.replace('9e', '8e'), email: 'outro@facoffee.local' };
     const result = avisos(enviado, contatos, [gestor, outro]);
     expect(result.ok && result.value.emails.map((e) => [e.para, e.assunto])).toEqual([
       ['gestor@facoffee.local', 'Comprovante enviado'],
       ['outro@facoffee.local', 'Comprovante enviado'],
     ]);
     expect(reais(result.ok ? (result.value.emails[0]?.texto ?? '') : '')).toBe(
-      'Olá, Gestor.\n\nAna enviou um comprovante de R$ 30,00 para você confirmar ou recusar no FACOFFEE.\n\nFACOFFEE\n',
+      'Olá, Gestor.\n\nBia enviou um comprovante de R$ 30,00 para você confirmar ou recusar no FACOFFEE.\n\nFACOFFEE\n',
     );
     const semNome = avisos(enviado, []);
     expect(semNome.ok && semNome.value.emails[0]?.texto).toContain('Um participante enviou');
   });
 
   it('RN-NOT-05: Comprovante enviado sem gestor conhecido não envia e-mail e avisa a falta', () => {
-    const enviado = evento('finance.receipt-sent', {
-      receiptId: bia.id,
-      participantId: ana.id,
-      amountInCents: 3000,
-    });
     expect(avisos(enviado, contatos, [])).toEqual({
       ok: true,
       value: { emails: [], semContato: [], semGestor: true },
@@ -152,91 +122,38 @@ describe('avisos', () => {
   });
 
   it('RN-NOT-06: Comprovante recusado avisa o participante do valor e do motivo', () => {
-    const result = avisos(
-      evento('finance.receipt-rejected', {
-        receiptId: bia.id,
-        participantId: ana.id,
-        amountInCents: 3000,
-        reason: 'Não achei o PIX.',
-      }),
-      contatos,
-    );
+    const result = avisos(recusado, contatos);
     expect(result.ok && result.value.emails).toEqual([
-      expect.objectContaining({ para: 'ana@facoffee.local', assunto: 'Comprovante recusado' }),
+      expect.objectContaining({ para: 'bia@facoffee.local', assunto: 'Comprovante recusado' }),
     ]);
     expect(reais(result.ok ? (result.value.emails[0]?.texto ?? '') : '')).toContain(
-      'O gestor recusou o comprovante de R$ 30,00 que você enviou, e ele não conta como pagamento.\n\nMotivo: Não achei o PIX.',
+      'O gestor recusou o comprovante de R$ 30,00 que você enviou, e ele não conta como pagamento.\n\nMotivo: Não achei o PIX na conta.',
     );
   });
 
   it('separa quem não tem contato, sem e-mail', () => {
-    const semCadastro = '4d5e6f70-8192-4a3b-9d4e-5f6a7b8c9d0e';
-    const result = avisos(
-      evento('finance.reimbursement-made', {
-        reimbursementId: ana.id,
-        expenseId: bia.id,
-        participantId: semCadastro,
-        amountInCents: 4590,
-      }),
-      contatos,
-    );
-    expect(result).toEqual({
+    expect(avisos(reembolso, [ana])).toEqual({
       ok: true,
-      value: { emails: [], semContato: [semCadastro], semGestor: false },
+      value: { emails: [], semContato: [bia.id], semGestor: false },
     });
   });
 
   it('cumprimenta sem nome quando o contato não tem nome', () => {
-    const result = avisos(
-      evento('finance.payment-received', {
-        paymentId: ana.id,
-        participantId: ana.id,
-        amountInCents: 100,
-        method: 'pix',
-      }),
-      [{ ...ana, nome: '' }],
-    );
+    const result = avisos(pagamento, [{ ...ana, nome: '' }]);
     expect(result.ok && result.value.emails[0]?.texto).toMatch(/^Olá\./);
   });
 
   it.each([
-    [
-      'valor zero',
-      'finance.payment-received',
-      { participantId: ana.id, amountInCents: 0, method: 'pix' },
-    ],
-    [
-      'forma desconhecida',
-      'finance.payment-received',
-      { participantId: ana.id, amountInCents: 1, method: 'boleto' },
-    ],
-    [
-      'participante sem uuid',
-      'finance.reimbursement-made',
-      { participantId: '1', amountInCents: 1 },
-    ],
-    ['complemento sem partes', 'finance.top-up-requested', { totalAmountInCents: 1, shares: [] }],
-    [
-      'parte inválida',
-      'finance.top-up-requested',
-      { totalAmountInCents: 1, shares: [{ participantId: ana.id }] },
-    ],
-    [
-      'comprovante enviado sem valor',
-      'finance.receipt-sent',
-      { receiptId: ana.id, participantId: ana.id, amountInCents: 0 },
-    ],
-    [
-      'recusa sem motivo',
-      'finance.receipt-rejected',
-      { receiptId: ana.id, participantId: ana.id, amountInCents: 1, reason: '  ' },
-    ],
-    ['evento desconhecido', 'finance.unknown', {}],
-  ])('recusa payload inválido: %s', (_, type, payload) => {
-    expect(avisos(evento(type, payload), contatos)).toEqual({
-      ok: false,
-      error: 'payload-invalido',
-    });
+    ['valor zero', comPayload(pagamento, { amountInCents: 0 })],
+    ['forma desconhecida', comPayload(pagamento, { method: 'boleto' })],
+    ['participante sem uuid', comPayload(reembolso, { participantId: '1' })],
+    ['complemento sem partes', comPayload(complemento, { shares: [] })],
+    ['parte inválida', comPayload(complemento, { shares: [{ participantId: ana.id }] })],
+    ['comprovante enviado sem valor', comPayload(enviado, { amountInCents: 0 })],
+    ['recusa sem motivo', comPayload(recusado, { reason: '  ' })],
+    ['evento desconhecido', { ...pagamento, type: 'finance.unknown' }],
+  ])('recusa payload inválido: %s', (_, event) => {
+    expect(avisos(event, contatos)).toEqual({ ok: false, error: 'payload-invalido' });
   });
 });
 

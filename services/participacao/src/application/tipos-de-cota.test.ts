@@ -69,7 +69,7 @@ describe('definirValor', () => {
 
   it('RN-PAR-13: refuses and saves nothing for a participante who is not the gestor', async () => {
     const { salvos, definir } = inMemory();
-    expect(await definir({ perfis: ['participante'] }, valor)).toEqual({
+    expect(await definir({ perfis: [] }, valor)).toEqual({
       ok: false,
       error: 'sem-permissao',
     });

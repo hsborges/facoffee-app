@@ -31,15 +31,15 @@ import { reembolsarGasto } from '../application/reembolsos.js';
 import { TAMANHO_MAXIMO } from '../domain/arquivo.js';
 import type { ComprovanteEnviado } from '../domain/comprovante-enviado.js';
 import type { Gasto } from '../domain/gasto.js';
-import { fail, ok } from '../domain/result.js';
+import { fail, ok, type Result } from '../domain/result.js';
 import { createLogger } from '../infra/logger.js';
 import { type ApiDependencies, createApp } from './app.js';
 
 const participante = '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d';
 const outro = '11111111-1111-4111-8111-111111111111';
 const gestor = { 'x-user-id': '22222222-2222-4222-8222-222222222222', 'x-user-roles': 'gestor' };
-const doParticipante = { 'x-user-id': participante, 'x-user-roles': 'participante' };
-const doOutro = { 'x-user-id': outro, 'x-user-roles': 'participante' };
+const doParticipante = { 'x-user-id': participante, 'x-user-roles': 'default-roles-facoffee' };
+const doOutro = { 'x-user-id': outro, 'x-user-roles': 'default-roles-facoffee' };
 
 const totais = [{ id: participante, ativo: true, devidoEmCentavos: 3000, pagoEmCentavos: 9000 }];
 const buscarTotais = async (id?: string) => totais.filter((t) => id === undefined || t.id === id);
@@ -79,7 +79,9 @@ const app = (deps: Partial<ApiDependencies> = {}) => {
   const newId = () => `0000000${++ids}-0000-4000-8000-000000000000`;
   const reembolsados = new Set<string>();
   const enviados = new Map<string, ComprovanteEnviado>();
-  const seAConfirmar = async (c: ComprovanteEnviado) => {
+  const seAConfirmar = async (
+    c: ComprovanteEnviado,
+  ): Promise<Result<void, 'comprovante-ja-analisado'>> => {
     if (enviados.get(c.id)?.situacao !== 'a-confirmar') return fail('comprovante-ja-analisado');
     enviados.set(c.id, c);
     return ok(undefined);
@@ -336,7 +338,7 @@ describe('POST /receber-pagamento', () => {
     );
   const emDinheiro = { participanteId: participante, valorEmCentavos: 3000, forma: 'dinheiro' };
 
-  it('RN-FIN-05: 204 for a pagamento por PIX, referencing its comprovante', async () => {
+  it('204 for a pagamento por PIX, referencing its comprovante', async () => {
     const api = app();
     const form = formulario({ arquivo: PNG, participanteId: participante });
     const comprovante = await enviar(api, '/guardar-comprovante', gestor, form);
@@ -651,6 +653,13 @@ describe('POST /registrar-gasto', () => {
     expect(await response.json()).toEqual({ error: 'nunca-participou' });
   });
 
+  it('RN-FIN-22: 400 for a gasto without tipo de gasto', async () => {
+    const semTipo = { valorEmCentavos: 4590, origem: 'caixinha', notaId: outro };
+    const response = await registrar(app(), doParticipante, semTipo);
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'pedido-invalido' });
+  });
+
   it('400 for an invalid pedido and 401 without the logged-in person', async () => {
     const valido = { valorEmCentavos: 4590, origem: 'caixinha', tipo: 'cafe', notaId: outro };
     for (const body of [
@@ -658,7 +667,6 @@ describe('POST /registrar-gasto', () => {
       { ...valido, valorEmCentavos: 10.5 },
       { ...valido, origem: 'cartao' },
       { ...valido, tipo: 'bolacha' },
-      { valorEmCentavos: 4590, origem: 'caixinha', notaId: outro },
       { ...valido, notaId: 'abc' },
       { valorEmCentavos: 4590, origem: 'caixinha', tipo: 'cafe' },
       'nao-e-objeto',
@@ -834,7 +842,9 @@ describe('Crédito e pendentes', () => {
   });
 
   it('GET /pendente is internal: gives Notificação the pendentes, without identity', async () => {
-    const pendentes = [{ id: participante, pendenciaEmCentavos: 3000, cota: devido.cotas[0] }];
+    const pendentes = [
+      { id: participante, pendenciaEmCentavos: 3000, cota: devido.cotas[0] ?? null },
+    ];
     const response = await app({ listarPendentes: async () => pendentes }).request('/pendente');
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual(pendentes);

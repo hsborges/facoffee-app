@@ -43,19 +43,15 @@ describe('comprovante', () => {
   const participanteId = 'participante-1';
 
   it('RN-FIN-13: is guardado by the gestor for anyone, and by the participante only for themself', () => {
-    const gestor = { id: 'gestor-1', perfis: ['participante', 'gestor'] };
+    const gestor = { id: 'gestor-1', perfis: ['gestor'] };
     expect(podeGuardarComprovante(gestor, participanteId)).toBe(true);
     expect(podeGuardarComprovante({ id: participanteId, perfis: [] }, participanteId)).toBe(true);
-    expect(podeGuardarComprovante({ id: 'outro', perfis: ['participante'] }, participanteId)).toBe(
-      false,
-    );
+    expect(podeGuardarComprovante({ id: 'outro', perfis: [] }, participanteId)).toBe(false);
   });
 
   it('RN-FIN-04: is seen by its participante and by the gestor only', () => {
     expect(podeVerComprovante({ id: participanteId, perfis: [] }, participanteId)).toBe(true);
     expect(podeVerComprovante({ id: 'gestor-1', perfis: ['gestor'] }, participanteId)).toBe(true);
-    expect(podeVerComprovante({ id: 'outro', perfis: ['participante'] }, participanteId)).toBe(
-      false,
-    );
+    expect(podeVerComprovante({ id: 'outro', perfis: [] }, participanteId)).toBe(false);
   });
 });

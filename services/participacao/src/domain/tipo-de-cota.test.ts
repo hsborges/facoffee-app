@@ -3,7 +3,7 @@ import { definirValorDaCota, repetirValorDoAnoAnterior, type ValorDaCota } from 
 
 const agora = new Date('2027-01-02T12:00:00Z');
 const contexto = { eventId: '0b6f2f0e-6a1c-4c55-9a43-6f1f1b0c9e14', agora };
-const gestor = { perfis: ['participante', 'gestor'] };
+const gestor = { perfis: ['gestor'] };
 const valor: ValorDaCota = { tipoDeCota: 'so-cafe', ano: 2027, valorEmCentavos: 2500 };
 
 describe('definirValorDaCota', () => {
@@ -30,7 +30,7 @@ describe('definirValorDaCota', () => {
   });
 
   it('RN-PAR-13: a participante who is not the gestor cannot define it', () => {
-    expect(definirValorDaCota(undefined, { perfis: ['participante'] }, valor, contexto)).toEqual({
+    expect(definirValorDaCota(undefined, { perfis: [] }, valor, contexto)).toEqual({
       ok: false,
       error: 'sem-permissao',
     });

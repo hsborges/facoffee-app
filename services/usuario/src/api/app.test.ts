@@ -83,13 +83,16 @@ describe('POST /:id/desativar', () => {
   });
 
   it('204 when the usuário deactivates their own access', async () => {
-    expect((await post(ativo, { 'x-user-id': ativo, 'x-user-roles': 'participante' })).status).toBe(
-      204,
-    );
+    expect(
+      (await post(ativo, { 'x-user-id': ativo, 'x-user-roles': 'default-roles-facoffee' })).status,
+    ).toBe(204);
   });
 
   it('403 when someone who is not gestor deactivates someone else', async () => {
-    const response = await post(ativo, { 'x-user-id': 'user-2', 'x-user-roles': 'participante' });
+    const response = await post(ativo, {
+      'x-user-id': 'user-2',
+      'x-user-roles': 'default-roles-facoffee',
+    });
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error: 'sem-permissao' });
   });
@@ -158,7 +161,7 @@ describe('GET /', () => {
 
   it('403 for someone who is not gestor and 401 without the gateway identity', async () => {
     const response = await app().request('/', {
-      headers: { 'x-user-id': 'user-2', 'x-user-roles': 'participante' },
+      headers: { 'x-user-id': 'user-2', 'x-user-roles': 'default-roles-facoffee' },
     });
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error: 'sem-permissao' });
@@ -219,7 +222,7 @@ describe('POST /:id/reativar', () => {
   it('403 when someone who is not gestor reactivates', async () => {
     const response = await post(desativado, {
       'x-user-id': 'user-2',
-      'x-user-roles': 'participante',
+      'x-user-roles': 'default-roles-facoffee',
     });
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error: 'sem-permissao' });

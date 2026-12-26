@@ -9,7 +9,7 @@ const contrato = JSON.parse(
   ),
 ).examples[0];
 
-const gestor = { perfis: ['participante', 'gestor'] };
+const gestor = { perfis: ['gestor'] };
 const contexto = {
   complementoId: contrato.payload.topUpId,
   eventId: contrato.id,
@@ -42,7 +42,7 @@ describe('dividir', () => {
 });
 
 describe('solicitar', () => {
-  it('RN-FIN-28, RN-FIN-29: divides among the participantes ativos and produces Complemento solicitado as in the contract', () => {
+  it('RN-FIN-28: divides among the participantes ativos and produces Complemento solicitado as in the contract', () => {
     expect(solicitar(gestor, contrato.payload.totalAmountInCents, ativos, contexto)).toEqual({
       ok: true,
       value: {
@@ -61,7 +61,7 @@ describe('solicitar', () => {
   });
 
   it('RN-FIN-27: only the gestor solicita', () => {
-    expect(solicitar({ perfis: ['participante'] }, 1001, ativos, contexto)).toEqual({
+    expect(solicitar({ perfis: [] }, 1001, ativos, contexto)).toEqual({
       ok: false,
       error: 'sem-permissao',
     });
