@@ -126,8 +126,8 @@ describe('service', () => {
       }).fetch,
     port: 0,
   });
-  // 10 de novembro, 9h em Campo Grande: the cota devida of the month and the lembrete are due.
-  const agora = new Date('2026-11-10T13:00:00Z');
+  // 10 de novembro, 9h em Brasília: the cota devida of the month and the lembrete are due.
+  const agora = new Date('2026-11-10T12:00:00Z');
   const cota = { mes: '2026-11', valorEmCentavos: 3000 };
   const financeiro = serve({
     fetch: new Hono().get('/pendente', (c) =>

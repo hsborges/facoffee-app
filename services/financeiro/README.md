@@ -125,8 +125,8 @@ O valor é dividido em partes iguais entre os participantes ativos no momento, i
 | `GET /api/financeiro/caixinha/<ano>` | `{ ano, saldoNoInicioEmCentavos, recebidoEmCentavos, gastosPorTipoEmCentavos: { cafe, outros-itens, conserto-e-manutencao, reposicao }, saldoNoFimEmCentavos }`, a leitura *Caixinha do ano*, para qualquer usuário logado: 200, ou 400 se o ano não está em `AAAA` |
 
 - *Saldo da caixinha*: pagamentos recebidos − gastos pagos pela caixinha − reembolsos. O gasto do próprio bolso só sai no reembolso. Fica negativo quando os gastos passam do que entrou.
-- *Gastos do ano anterior*: soma de todos os gastos, de qualquer origem, feitos no ano anterior pelo horário de Campo Grande ([ADR 0015](../../docs/adr/0015-fuso-horario-do-dominio.md)), no total e por tipo de gasto. Só totais: não mostra a situação de ninguém.
-- *Caixinha do ano*: o que saiu por tipo são os gastos pagos pela caixinha e os reembolsos feitos no ano, cada um pelo tipo do seu gasto; assim saldo no fim = saldo no início + recebido − gastos, e no ano atual é o saldo da caixinha. O ano vira pelo horário de Campo Grande. Só totais: não mostra a situação de ninguém.
+- *Gastos do ano anterior*: soma de todos os gastos, de qualquer origem, feitos no ano anterior pelo horário de Brasília ([ADR 0039](../../docs/adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)), no total e por tipo de gasto. Só totais: não mostra a situação de ninguém.
+- *Caixinha do ano*: o que saiu por tipo são os gastos pagos pela caixinha e os reembolsos feitos no ano, cada um pelo tipo do seu gasto; assim saldo no fim = saldo no início + recebido − gastos, e no ano atual é o saldo da caixinha. O ano vira pelo horário de Brasília. Só totais: não mostra a situação de ninguém.
 
 ### Crédito e pendentes
 

@@ -522,9 +522,10 @@ it('RN-FIN-24, RN-FIN-30, RN-FIN-33, RNF-03: keeps Saldo da caixinha and Gastos 
     registradoEm: new Date(registradoEm),
   });
   await database.db.insert(gastos).values([
-    gasto(700, 'caixinha', `${ano + 1}-01-01T03:59:00Z`), // 31/12 23:59 in Campo Grande
+    gasto(700, 'caixinha', `${ano + 1}-01-01T02:59:00Z`), // 31/12 23:59 in Brasília
     gasto(50, 'proprio-bolso', `${ano}-06-15T12:00:00Z`, 'reposicao'),
-    gasto(9, 'caixinha', `${ano}-01-01T03:59:00Z`), // still the year before, in Campo Grande
+    gasto(9, 'caixinha', `${ano}-01-01T02:59:00Z`), // still the year before, in Brasília
+    gasto(11, 'caixinha', `${ano + 1}-01-01T03:00:00Z`, 'reposicao'), // 1/1 00:00 in Brasília
   ]);
   const doAno = await caixinha();
   expect(doAno.gastosDoAnoAnteriorEmCentavos - antes.gastosDoAnoAnteriorEmCentavos).toBe(750);
@@ -582,7 +583,7 @@ it('RN-FIN-24, RN-FIN-31, RN-FIN-32, RNF-03: sums the Caixinha do ano per tipo d
     antes.gastosPorTipoEmCentavos.reposicao,
   );
   await fetch(`${url}/gasto/${doBolso}/reembolsar`, { method: 'POST', headers: gestor });
-  // 23:59 of 31 December the year before, in Campo Grande: it only changes the saldo no início.
+  // 23:59 of 31 December the year before, in Brasília: it only changes the saldo no início.
   await database.db.insert(gastos).values({
     id: randomUUID(),
     participanteId: participante,
@@ -590,7 +591,7 @@ it('RN-FIN-24, RN-FIN-31, RN-FIN-32, RNF-03: sums the Caixinha do ano per tipo d
     origem: 'caixinha',
     tipo: 'cafe',
     notaId: randomUUID(),
-    registradoEm: new Date(`${ano}-01-01T03:59:00Z`),
+    registradoEm: new Date(`${ano}-01-01T02:59:00Z`),
   });
 
   const depois = await doAno();

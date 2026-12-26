@@ -13,11 +13,11 @@ import type { Clock } from './pagamentos.js';
 /** Sums of the caixinha in persistence. */
 export type BuscarCaixinha = {
   readonly totais: () => Promise<TotaisDaCaixinha>;
-  /** The gastos feitos in `ano`, Campo Grande time, de qualquer origem, summed per tipo de gasto. */
+  /** The gastos feitos in `ano`, Brasília time, de qualquer origem, summed per tipo de gasto. */
   readonly gastosDoAno: (
     ano: number,
   ) => Promise<readonly Pick<Gasto, 'tipo' | 'valorEmCentavos'>[]>;
-  /** The movimento `antes` the year `ano` began, or `no-ano`, Campo Grande time. */
+  /** The movimento `antes` the year `ano` began, or `no-ano`, Brasília time. */
   readonly movimento: (ano: number, periodo: 'antes' | 'no-ano') => Promise<Movimento>;
 };
 

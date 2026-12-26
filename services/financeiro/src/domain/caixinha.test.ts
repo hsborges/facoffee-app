@@ -78,8 +78,8 @@ describe('caixinhaDoAno', () => {
 });
 
 describe('anoAnterior', () => {
-  it('RNF-03: turns the year at midnight in Campo Grande, not in UTC', () => {
-    expect(anoAnterior(new Date('2027-01-01T03:59:59Z'))).toBe(2025);
-    expect(anoAnterior(new Date('2027-01-01T04:00:00Z'))).toBe(2026);
+  it('RNF-03: turns the year at midnight in Brasília, not in UTC', () => {
+    expect(anoAnterior(new Date('2027-01-01T02:59:59Z'))).toBe(2025);
+    expect(anoAnterior(new Date('2027-01-01T03:00:00Z'))).toBe(2026);
   });
 });

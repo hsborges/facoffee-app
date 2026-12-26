@@ -86,10 +86,10 @@ export const caixinhaDoAno = (ano: number, antes: Movimento, noAno: Movimento): 
   };
 };
 
-/** The copa is in Campo Grande: years turn at midnight there (ADR 0015). */
-export const FUSO = 'America/Campo_Grande';
+/** Years turn at midnight in Brasília (ADR 0039). */
+export const FUSO = 'America/Sao_Paulo';
 
 const formatoDoAno = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO, year: 'numeric' });
 
-/** The year before the one of `agora`, in Campo Grande time. */
+/** The year before the one of `agora`, in Brasília time. */
 export const anoAnterior = (agora: Date): number => Number(formatoDoAno.format(agora)) - 1;

@@ -27,16 +27,16 @@ Cenário: RNF-02 contraste dos pares de cor
   Então cada par alcança o contraste mínimo do WCAG AA
 ```
 
-### RNF-03 Meses e anos viram à meia-noite de Campo Grande
+### RNF-03 Meses e anos viram à meia-noite de Brasília
 
-- Origem: [ADR 0015](../adr/0015-fuso-horario-do-dominio.md)
+- Origem: [ADR 0039](../adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)
 
-Instantes ficam em UTC; só a conversão para mês e ano usa `America/Campo_Grande`, em todo contexto que fala de meses.
+Instantes ficam em UTC; só a conversão para mês e ano usa `America/Sao_Paulo`, em todo contexto que fala de meses. As datas nas telas seguem o fuso do navegador (RNF-13).
 
 ```gherkin
 # language: pt
 Cenário: RNF-03 virada do mês
-  Dado que são 22h de 31 de outubro em Campo Grande
+  Dado que são 22h de 31 de outubro em Brasília
   Quando Ana troca de tipo de cota
   Então a troca é de outubro e vale a partir de novembro
 ```
@@ -116,4 +116,20 @@ Cenário: RNF-12 voltar da confirmação
   Dado que Ana participa da copa
   Quando Ana pede a saída e volta, por Voltar ou por Esc
   Então Ana continua participando
+```
+
+### RNF-13 As telas mostram as datas no fuso do navegador
+
+- Origem: [ADR 0039](../adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)
+
+Vale para o dia de um acontecimento: comprovante enviado, gasto registrado, complemento solicitado. O mês e o ano que vêm de uma regra, como os da cota, são os de Brasília para todos (RNF-03).
+
+```gherkin
+# language: pt
+Cenário: RNF-13 a mesma data vista de outro fuso
+  Dado que Ana enviou um comprovante às 23h de 20 de novembro em Brasília
+  Quando Ana abre Minha situação num navegador no fuso de Brasília
+  Então vê o comprovante enviado em 20/11
+  Quando Ana abre Minha situação num navegador no fuso de Lisboa
+  Então vê o comprovante enviado em 21/11
 ```

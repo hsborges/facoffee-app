@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diaEmCampoGrande, lembretesDevidos, type Pendente, pendentesDe } from './lembrete.js';
+import { diaEmBrasilia, lembretesDevidos, type Pendente, pendentesDe } from './lembrete.js';
 
 const ana = '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d';
 const bia = '2b3c4d5e-6f70-4a81-9b2c-3d4e5f6a7b8c';
@@ -17,17 +17,17 @@ const deAntes: Pendente = {
 
 // Intl puts a non-breaking space after R$.
 const reais = (texto: string | undefined) => texto?.replaceAll('\u00a0', ' ');
-// The dia of November 2026, at 9h in Campo Grande unless said.
+// The dia of November 2026, at 9h in Brasília unless said.
 const em = (dia: number, hora = 9) => ({ mes: '2026-11', dia, hora });
 
-describe('diaEmCampoGrande', () => {
-  it('RNF-03: vira o mês à meia-noite de Campo Grande, não de UTC', () => {
-    expect(diaEmCampoGrande(new Date('2026-11-01T03:59:00Z'))).toEqual({
+describe('diaEmBrasilia', () => {
+  it('RNF-03: vira o mês à meia-noite de Brasília, não de UTC', () => {
+    expect(diaEmBrasilia(new Date('2026-11-01T02:59:00Z'))).toEqual({
       mes: '2026-10',
       dia: 31,
       hora: 23,
     });
-    expect(diaEmCampoGrande(new Date('2026-11-01T04:00:00Z'))).toEqual({
+    expect(diaEmBrasilia(new Date('2026-11-01T03:00:00Z'))).toEqual({
       mes: '2026-11',
       dia: 1,
       hora: 0,
@@ -86,7 +86,7 @@ describe('lembretesDevidos', () => {
     ]);
   });
 
-  it('RN-NOT-10: não manda nada de madrugada: espera as 8h de Campo Grande', () => {
+  it('RN-NOT-10: não manda nada de madrugada: espera as 8h de Brasília', () => {
     expect(lembretesDevidos([comCotaDoMes, deAntes], em(10, 7), [])).toEqual([]);
     expect(lembretesDevidos([comCotaDoMes, deAntes], em(10, 8), [])).toHaveLength(3);
   });

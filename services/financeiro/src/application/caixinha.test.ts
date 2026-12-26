@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { consultarCaixinha, consultarCaixinhaDoAno } from './caixinha.js';
 
 describe('consultarCaixinha', () => {
-  it('gives the saldo and the gastos of the year before the current one in Campo Grande', async () => {
+  it('gives the saldo and the gastos of the year before the current one in Brasília', async () => {
     const anos: number[] = [];
     const consultar = consultarCaixinha(
       {
@@ -23,7 +23,7 @@ describe('consultarCaixinha', () => {
         },
         movimento: async () => ({ recebidoEmCentavos: 0, saidas: [] }),
       },
-      { now: () => new Date('2027-01-01T03:00:00Z') },
+      { now: () => new Date('2027-01-01T02:00:00Z') },
     );
     expect(await consultar()).toEqual({
       saldoEmCentavos: 2410,

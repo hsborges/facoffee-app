@@ -28,4 +28,4 @@ Fonte única dos requisitos e das regras de negócio do FACOFFEE, especificados 
 | [RF-NOT-02](notificacao/lembrar-os-pendentes.md) | Lembrar os pendentes | Notificação | RN-NOT-07, RN-NOT-08, RN-NOT-09, RN-NOT-10 |
 | [RF-WEB-01](web/escolher-a-visao.md) | Escolher a visão | Web | RN-WEB-01, RN-WEB-02, RN-WEB-03, RN-WEB-04 |
 
-Não funcionais: [RNF-01 a RNF-12](nao-funcionais.md).
+Não funcionais: [RNF-01 a RNF-13](nao-funcionais.md).

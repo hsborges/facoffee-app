@@ -16,11 +16,11 @@ import {
   type ValorDaCota as ValorDaCotaLido,
 } from './api';
 import {
-  dataEmCampoGrande,
+  dataLocal,
   emCentavos,
   emReais,
   iniciais,
-  mesEmCampoGrande,
+  mesEmBrasilia,
   mesPorExtenso,
   NOME_DO_TIPO_DE_COTA,
   NOME_DO_TIPO_DE_GASTO,
@@ -553,7 +553,7 @@ const Conferencia = ({
       <div className="pilha">
         <Previa token={token} comprovanteId={comprovante.comprovanteId} />
         <p className="nota linha">
-          Enviado em {dataEmCampoGrande(comprovante.enviadoEm)}
+          Enviado em {dataLocal(comprovante.enviadoEm)}
           <button type="button" className="link" data-testid="ver-comprovante" onClick={abrir}>
             Abrir em nova aba
           </button>
@@ -763,7 +763,7 @@ export const ConferirComprovante = ({ token }: { token: string }) => {
                 <Link className="linha" to={`?id=${comprovante.id}`} data-testid="conferir">
                   <span>
                     <strong>{nomeDoComprovante(comprovante)}</strong>
-                    <small>Enviado em {dataEmCampoGrande(comprovante.enviadoEm)}</small>
+                    <small>Enviado em {dataLocal(comprovante.enviadoEm)}</small>
                   </span>
                   <span className="valor">{emReais(comprovante.valorEmCentavos)}</span>
                 </Link>
@@ -973,7 +973,7 @@ export const Gastos = ({ token }: { token: string }) => {
     Promise.all([recarregarGastos(), recarregarUsuarios(), recarregarCaixinha()]);
   const { enviando, fazer, avisos } = useComando(recarregar);
   const { confirmar, confirmacao } = useConfirmacao();
-  const [mes, setMes] = useState(() => mesEmCampoGrande(new Date()));
+  const [mes, setMes] = useState(() => mesEmBrasilia(new Date()));
   const [falhaAoAbrir, setFalhaAoAbrir] = useState(false);
 
   if (!gastos || !usuarios || !caixinha) return <Carregando />;
@@ -990,8 +990,7 @@ export const Gastos = ({ token }: { token: string }) => {
   const pendentes = aReembolsar(gastos.valor);
   const aReembolsarIds = new Set(pendentes.map((gasto) => gasto.id));
   const doMes = gastos.valor.filter(
-    (gasto) =>
-      !aReembolsarIds.has(gasto.id) && mesEmCampoGrande(new Date(gasto.registradoEm)) === mes,
+    (gasto) => !aReembolsarIds.has(gasto.id) && mesEmBrasilia(new Date(gasto.registradoEm)) === mes,
   );
   const verNota = async (gasto: Gasto) =>
     setFalhaAoAbrir(!(await abrirArquivo(token, `/api/financeiro/nota/${gasto.notaId}`)));
@@ -1054,8 +1053,8 @@ export const Gastos = ({ token }: { token: string }) => {
                       {emReais(gasto.valorEmCentavos)}
                     </strong>
                     <small>
-                      Do próprio bolso · {dataEmCampoGrande(gasto.registradoEm)}. Sai da caixinha só
-                      quando você reembolsar.
+                      Do próprio bolso · {dataLocal(gasto.registradoEm)}. Sai da caixinha só quando
+                      você reembolsar.
                     </small>
                   </p>
                   <div className="acoes">
@@ -1106,7 +1105,7 @@ export const Gastos = ({ token }: { token: string }) => {
               <tbody>
                 {doMes.map((gasto) => (
                   <tr key={gasto.id} {...dadosDe(gasto)}>
-                    <td data-rotulo="Data">{dataEmCampoGrande(gasto.registradoEm)}</td>
+                    <td data-rotulo="Data">{dataLocal(gasto.registradoEm)}</td>
                     <td data-rotulo="Tipo de gasto">
                       <strong>{NOME_DO_TIPO_DE_GASTO[gasto.tipo]}</strong>
                     </td>

@@ -98,7 +98,7 @@ describe('iniciarAno', () => {
 });
 
 describe('consultarValoresDaCota', () => {
-  it('RN-PAR-16: gives the valor of each tipo de cota defined for the current year, in Campo Grande', async () => {
+  it('RN-PAR-16: gives the valor of each tipo de cota defined for the current year, in Brasília', async () => {
     const { salvos, consultar } = inMemory();
     expect(await consultar()).toEqual([]);
     salvos.push(

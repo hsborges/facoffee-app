@@ -172,7 +172,7 @@ paths:
       summary: Trocar tipo de cota
       description: |
         Troca o tipo de cota do usuário logado. A troca só vale a partir do mês seguinte (horário
-        de Campo Grande): a cota do mês atual não muda. Uma nova troca no mesmo mês substitui a
+        de Brasília): a cota do mês atual não muda. Uma nova troca no mesmo mês substitui a
         anterior, e pedir o tipo de cota atual cancela a troca.
       requestBody:
         required: true
@@ -229,7 +229,7 @@ paths:
       summary: Minha participação
       description: |
         Se o usuário logado está participando, o tipo de cota que vale no mês atual (horário de
-        Campo Grande) e, enquanto participa, a troca de tipo de cota que ainda espera o mês
+        Brasília) e, enquanto participa, a troca de tipo de cota que ainda espera o mês
         seguinte, se houver.
       responses:
         '200':
@@ -259,7 +259,7 @@ paths:
       summary: Participantes
       description: |
         Quem já participou da copa, inclusive quem saiu, com o tipo de cota que vale no mês atual
-        (horário de Campo Grande) e a troca que ainda espera o mês seguinte, se houver. Só o gestor
+        (horário de Brasília) e a troca que ainda espera o mês seguinte, se houver. Só o gestor
         lista os participantes; cada um vê a própria participação em `participante/eu`.
       responses:
         '200':
@@ -282,7 +282,7 @@ paths:
       operationId: listarValoresDaCota
       summary: Valores da cota
       description: |
-        O valor mensal de cada tipo de cota no ano atual (horário de Campo Grande), ou no ano
+        O valor mensal de cada tipo de cota no ano atual (horário de Brasília), ou no ano
         pedido. Qualquer usuário logado consulta; mostra só os valores, sem a situação de ninguém.
         Um tipo de cota sem valor definido para o ano não aparece.
       parameters:
@@ -1046,8 +1046,8 @@ paths:
                     minimum: 0
                     description: |
                       Soma dos gastos registrados no ano anterior, pagos pela caixinha ou do
-                      próprio bolso, em centavos de real; o ano vira à meia-noite de Campo Grande
-                      (MS). É a base para o valor da cota.
+                      próprio bolso, em centavos de real; o ano vira à meia-noite de Brasília. É a
+                      base para o valor da cota.
                   gastosDoAnoAnteriorPorTipoEmCentavos:
                     $ref: '#/components/schemas/PorTipoDeGasto'
                     description: Os mesmos gastos do ano anterior, por tipo de gasto, em centavos de real.
@@ -1073,7 +1073,7 @@ paths:
       description: |
         O que entrou na caixinha no ano, o que saiu por tipo de gasto e quanto sobrou. Qualquer
         usuário logado consulta; mostra só os totais, sem a situação de ninguém. O ano vira à
-        meia-noite de Campo Grande (MS). Saldo no fim = saldo no início + recebido − gastos de todos
+        meia-noite de Brasília. Saldo no fim = saldo no início + recebido − gastos de todos
         os tipos; no ano atual, é o saldo da caixinha.
       parameters:
         - name: ano

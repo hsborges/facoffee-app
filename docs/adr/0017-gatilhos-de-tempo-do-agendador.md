@@ -16,7 +16,7 @@ Forças em jogo:
 
 ## Decisão
 
-**Gatilhos em Participação**: duas rotas internas, sem identidade, que usam o relógio de Participação no fuso de Campo Grande ([ADR 0015](0015-fuso-horario-do-dominio.md)):
+**Gatilhos em Participação**: duas rotas internas, sem identidade, que usam o relógio de Participação no fuso do domínio ([ADR 0015](0015-fuso-horario-do-dominio.md), substituído pelo [ADR 0039](0039-horario-de-brasilia-e-fuso-do-navegador.md)):
 
 - `POST /iniciar-ano`: cada tipo de cota sem valor para o ano atual repete o valor do ano anterior e publica *Valor da cota definido*. Se o gestor já definiu, nada muda. Responde `{ valoresRepetidos }`.
 - `POST /iniciar-mes`: cada participante ativo que ainda não deve a cota do mês passa a devê-la, e *Cota devida* é publicada com o valor do seu tipo de cota naquele mês. Responde `{ cotasDevidas, semValorDaCota }`.

@@ -6,8 +6,8 @@ import type { ValorDaCota } from '../domain/tipo-de-cota.js';
 import { type Cotas, iniciarMes } from './cotas.js';
 import type { ValoresDaCota } from './tipos-de-cota.js';
 
-// 2026-11-01 00:30 in Campo Grande.
-const clock = { now: () => new Date('2026-11-01T04:30:00Z'), newId: () => 'id-1' };
+// 2026-11-01 00:30 in Brasília.
+const clock = { now: () => new Date('2026-11-01T03:30:00Z'), newId: () => 'id-1' };
 const p1 = '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d';
 const p2 = '11111111-1111-4111-8111-111111111111';
 

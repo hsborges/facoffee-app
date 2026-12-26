@@ -26,12 +26,12 @@ import {
   type ValorDaCota,
 } from './api';
 import {
-  dataEmCampoGrande,
+  dataLocal,
   emCentavos,
   emReais,
   ITENS_DO_TIPO_DE_COTA,
   mascaraDeReais,
-  mesEmCampoGrande,
+  mesEmBrasilia,
   mesPorExtenso,
   NOME_DO_TIPO_DE_COTA,
   NOME_DO_TIPO_DE_GASTO,
@@ -393,7 +393,7 @@ export const MesNavegavel = ({ mes, mudar }: { mes: string; mudar: (mes: string)
       type="button"
       className="fantasma quadrado"
       aria-label="Mês seguinte"
-      disabled={mes >= mesEmCampoGrande(new Date())}
+      disabled={mes >= mesEmBrasilia(new Date())}
       onClick={() => mudar(outroMes(mes, 1))}
     >
       <Icone nome="direita" />
@@ -453,8 +453,8 @@ export const PorTipoDeGasto = ({
   );
 };
 
-/** The year now, in Campo Grande (ADR 0015). */
-export const anoAtual = () => Number(mesEmCampoGrande(new Date()).slice(0, 4));
+/** The year now, in Brasília (ADR 0039). */
+export const anoAtual = () => Number(mesEmBrasilia(new Date()).slice(0, 4));
 
 /** The gastos do ano anterior per tipo de gasto, and their total. */
 export const GastosDoAnoAnterior = ({ caixinha }: { caixinha: CaixinhaLida }) => (
@@ -592,7 +592,7 @@ const Comprovantes = ({ token }: { token: string }) => {
       ) : (
         <ul className="cartao lista" data-testid="comprovantes-enviados">
           {comprovantes.valor.map((comprovante) => {
-            const qual = `comprovante de ${emReais(comprovante.valorEmCentavos)} enviado em ${dataEmCampoGrande(comprovante.enviadoEm)}`;
+            const qual = `comprovante de ${emReais(comprovante.valorEmCentavos)} enviado em ${dataLocal(comprovante.enviadoEm)}`;
             return (
               <li
                 key={comprovante.id}
@@ -602,7 +602,7 @@ const Comprovantes = ({ token }: { token: string }) => {
                 <div className="linha">
                   <p>
                     <strong>{emReais(comprovante.valorEmCentavos)}</strong>
-                    <small>Enviado em {dataEmCampoGrande(comprovante.enviadoEm)}</small>
+                    <small>Enviado em {dataLocal(comprovante.enviadoEm)}</small>
                   </p>
                   <Selo situacao={comprovante.situacao} />
                 </div>
@@ -724,7 +724,7 @@ const EntrarNaCopa = ({
               'Ao entrar, você passa a dever a cota de cada mês, a partir deste.'
             ) : (
               <>
-                Ao entrar, você já deve a cota de {nomeDoMes(mesEmCampoGrande(new Date()))}, de{' '}
+                Ao entrar, você já deve a cota de {nomeDoMes(mesEmBrasilia(new Date()))}, de{' '}
                 <strong>{emReais(valor)}</strong>.
               </>
             )}{' '}
@@ -782,7 +782,7 @@ const SituacaoEmDestaque = ({
       destaque: emReais(situacao.creditoEmCentavos),
       apoio: 'De crédito, abatido das próximas cotas e complementos.',
     },
-    'em-dia': textosDeEmDia(mesEmCampoGrande(new Date()), situacao.cotas, participacao, valores),
+    'em-dia': textosDeEmDia(mesEmBrasilia(new Date()), situacao.cotas, participacao, valores),
   }[qual];
   return (
     <section className="cartao destaque" aria-labelledby="situacao" data-testid={qual}>
@@ -825,7 +825,7 @@ const CotasEComplementos = ({ situacao }: { situacao: Situacao }) =>
           <li key={complemento.id} className="linha" data-testid="complemento">
             <p>
               <strong>Complemento</strong>
-              <small>Solicitado em {dataEmCampoGrande(complemento.solicitadoEm)}</small>
+              <small>Solicitado em {dataLocal(complemento.solicitadoEm)}</small>
             </p>
             <span className="valor">{emReais(complemento.parteEmCentavos)}</span>
           </li>
@@ -885,7 +885,7 @@ export const MinhaSituacao = ({ token }: { token: string }) => {
           }
         : {
             titulo: `Trocar para a cota ${nome(tipoDeCota)}?`,
-            texto: `A cota deste mês continua ${nome(atual.tipoDeCota)}; a partir de ${nomeDoMes(outroMes(mesEmCampoGrande(new Date()), 1))}, ela passa a ser ${nome(tipoDeCota)}.`,
+            texto: `A cota deste mês continua ${nome(atual.tipoDeCota)}; a partir de ${nomeDoMes(outroMes(mesEmBrasilia(new Date()), 1))}, ela passa a ser ${nome(tipoDeCota)}.`,
             acao: 'Trocar o tipo de cota',
           },
     );
@@ -910,7 +910,7 @@ export const MinhaSituacao = ({ token }: { token: string }) => {
           desabilitado={enviando}
           entrar={async (tipoDeCota) => {
             const valor = valorDe(doAno, tipoDeCota);
-            const mes = nomeDoMes(mesEmCampoGrande(new Date()));
+            const mes = nomeDoMes(mesEmBrasilia(new Date()));
             const sim = await confirmar({
               titulo: `Entrar na copa com a cota ${NOME_DO_TIPO_DE_COTA[tipoDeCota].toLowerCase()}?`,
               texto: `Você já passa a dever a cota de ${mes}${valor === undefined ? '' : `, de ${emReais(valor)}`}. Dá para trocar o tipo de cota depois, valendo a partir do mês seguinte.`,
@@ -1138,7 +1138,7 @@ export const EnviarComprovante = ({
   const centavos = emCentavos(campo);
   const tipo = participacao.situacao === 'ok' ? participacao.valor.tipoDeCota : undefined;
   const cota = tipo && valores.situacao === 'ok' ? valorDe(valores.valor, tipo) : undefined;
-  const atalhos = cota ? atalhosDoValorPago(cota, mesEmCampoGrande(new Date())) : [];
+  const atalhos = cota ? atalhosDoValorPago(cota, mesEmBrasilia(new Date())) : [];
   const antes = saldoAntes(saldo);
   const depois = depoisDoPagamento('Você', saldo, centavos);
 
@@ -1297,7 +1297,7 @@ export const Caixinha = ({ token }: { token: string }) => {
     `/api/participacao/valor-da-cota?ano=${ano}`,
   );
   const { avisos } = useComando(() => {});
-  const rotulos = rotulosDaCaixinhaDoAno(ano, mesEmCampoGrande(new Date()));
+  const rotulos = rotulosDaCaixinhaDoAno(ano, mesEmBrasilia(new Date()));
   const saiu = doAno?.situacao === 'ok' ? doAno.valor.gastosPorTipoEmCentavos : undefined;
   const totalQueSaiu = saiu ? Object.values(saiu).reduce((a, b) => a + b, 0) : 0;
 

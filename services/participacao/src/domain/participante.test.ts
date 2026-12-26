@@ -8,7 +8,7 @@ import {
   trocarTipoDeCota,
 } from './participante.js';
 
-const agora = new Date('2026-11-01T03:00:00Z');
+const agora = new Date('2026-11-01T02:00:00Z');
 const contexto = { eventId: '0b6f2f0e-6a1c-4c55-9a43-6f1f1b0c9e11', agora };
 const id = '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d';
 const participando: Participante = { id, tipoDeCota: 'so-cafe', participando: true, troca: null };
@@ -23,7 +23,7 @@ describe('entrar', () => {
           id: contexto.eventId,
           type: 'participation.participant-joined',
           version: 1,
-          occurredAt: '2026-11-01T03:00:00.000Z',
+          occurredAt: '2026-11-01T02:00:00.000Z',
           payload: { participantId: id },
         },
       },
@@ -55,7 +55,7 @@ describe('entrar', () => {
 });
 
 describe('trocarTipoDeCota', () => {
-  // 2026-10-15 in Campo Grande: the troca takes effect in 2026-11.
+  // 2026-10-15 in Brasília: the troca takes effect in 2026-11.
   const emOutubro = new Date('2026-10-15T15:00:00Z');
 
   const trocar = (atual: Participante | undefined, agora = emOutubro) => {
@@ -73,10 +73,10 @@ describe('trocarTipoDeCota', () => {
     expect(tipoDeCotaNoMes(trocado, '2027-01')).toBe('completa');
   });
 
-  it('RNF-03: turns months in Campo Grande time and from December to January', () => {
-    // Still October 31 in Campo Grande (UTC-4).
-    expect(trocar(participando, new Date('2026-11-01T03:59:59Z')).troca?.aPartirDe).toBe('2026-11');
-    expect(trocar(participando, new Date('2026-11-01T04:00:00Z')).troca?.aPartirDe).toBe('2026-12');
+  it('RNF-03: turns months at midnight in Brasília and from December to January', () => {
+    // Still October 31 in Brasília (UTC-3).
+    expect(trocar(participando, new Date('2026-11-01T02:59:59Z')).troca?.aPartirDe).toBe('2026-11');
+    expect(trocar(participando, new Date('2026-11-01T03:00:00Z')).troca?.aPartirDe).toBe('2026-12');
     expect(trocar(participando, new Date('2026-12-20T12:00:00Z')).troca?.aPartirDe).toBe('2027-01');
   });
 
@@ -119,7 +119,7 @@ describe('sair', () => {
           id: contexto.eventId,
           type: 'participation.participant-left',
           version: 1,
-          occurredAt: '2026-11-01T03:00:00.000Z',
+          occurredAt: '2026-11-01T02:00:00.000Z',
           payload: { participantId: id },
         },
       },
@@ -127,7 +127,7 @@ describe('sair', () => {
   });
 
   it('RN-PAR-05: who leaves before the troca takes effect keeps the tipo, in the next month too', () => {
-    // `agora` is still 2026-10-31 in Campo Grande.
+    // `agora` is still 2026-10-31 in Brasília.
     const trocado: Participante = {
       ...participando,
       troca: { tipoDeCota: 'completa', aPartirDe: '2026-11' },

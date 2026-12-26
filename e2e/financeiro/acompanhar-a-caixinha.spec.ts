@@ -19,9 +19,9 @@ type CaixinhaDoAno = {
   readonly saldoNoFimEmCentavos: number;
 };
 
-const anoEmCampoGrande = () =>
+const anoEmBrasilia = () =>
   Number(
-    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Campo_Grande', year: 'numeric' }).format(
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric' }).format(
       new Date(),
     ),
   );
@@ -44,7 +44,7 @@ test.describe('RF-FIN-06 Acompanhar a caixinha', () => {
     await naTelaDoGestor(gestor, quemPaga.nome);
     const pessoa = await novoUsuario();
     const participante = await entrarNoFacoffee(browser, pessoa.usuario);
-    const ano = anoEmCampoGrande();
+    const ano = anoEmBrasilia();
     const antes = await lerApi<CaixinhaDoAno>(participante, `/api/financeiro/caixinha/${ano}`);
 
     await receberEmDinheiro(gestor, quemPaga.nome, '7,00');

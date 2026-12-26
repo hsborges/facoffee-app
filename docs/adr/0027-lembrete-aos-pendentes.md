@@ -23,12 +23,12 @@ Complementa o ADR 0001, o ADR 0017 e o ADR 0020, sem substituí-los. Nenhum even
 
 **Leitura em Financeiro**: rota interna `GET /pendente`, sem identidade, que responde os participantes ativos pendentes, cada um com o que tem pendente e a sua cota mais recente: `[{ id, pendenciaEmCentavos, cota: { mes, tipoDeCota, valorEmCentavos } | null }]` (`pendenteEmCentavos` até o [ADR 0035](0035-normalizacao-da-api-publica.md)). Quem tem crédito ou está em dia não aparece. Como `GET /contato` no ADR 0020, fica fora do gateway (`/api/financeiro/pendente` e o que vier abaixo respondem 404 de fora) e responde 404 a requisições com `X-User-Id`.
 
-**Gatilho em Notificação**: rota interna `POST /lembrar-pendentes`, sem identidade, que o gateway não roteia. Usa o relógio de Notificação no fuso de Campo Grande ([ADR 0015](0015-fuso-horario-do-dominio.md)), consulta `GET /pendente` (`FINANCEIRO_URL`) e, para cada pendente:
+**Gatilho em Notificação**: rota interna `POST /lembrar-pendentes`, sem identidade, que o gateway não roteia. Usa o relógio de Notificação no fuso do domínio ([ADR 0015](0015-fuso-horario-do-dominio.md), substituído pelo [ADR 0039](0039-horario-de-brasilia-e-fuso-do-navegador.md)), consulta `GET /pendente` (`FINANCEIRO_URL`) e, para cada pendente:
 
 - **Aviso da cota devida**: quando a cota mais recente é do mês atual. Antes de Financeiro registrar a cota do mês, ela ainda é a do mês anterior, e o aviso espera o próximo disparo; assim não há corrida com *Cota devida*.
 - **Lembrete**: a partir do dia 10, uma vez no mês. A cota devida avisada do dia 10 em diante (quem entrou no meio do mês) já conta como o lembrete do mês: um e-mail só.
 
-Nada sai antes das 8h de Campo Grande, para ninguém receber cobrança de madrugada. Cada e-mail vai só ao próprio participante e cita só a pendência dele. Responde `{ lembretes }`.
+Nada sai antes das 8h nesse fuso, para ninguém receber cobrança de madrugada. Cada e-mail vai só ao próprio participante e cita só a pendência dele. Responde `{ lembretes }`.
 
 **Idempotência**: a tabela `lembretes` tem chave única (participante, mês, tipo), `tipo` `cota-devida` ou `lembrete`. Os lembretes de um disparo entram numa transação com `on conflict do nothing`, e só o lembrete gravado ali guarda o seu e-mail na tabela `emails`, enviado como os demais (ADR 0020), com o id do lembrete em `evento_id`. Disparos repetidos ou simultâneos não duplicam e-mail.
 

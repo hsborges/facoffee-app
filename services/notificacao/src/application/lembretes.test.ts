@@ -13,8 +13,8 @@ const pendentes: Pendente[] = [
   { id: ana.id, pendenciaEmCentavos: 3000, cota: { mes: '2026-11', valorEmCentavos: 3000 } },
   { id: semContato, pendenciaEmCentavos: 3000, cota: { mes: '2026-11', valorEmCentavos: 3000 } },
 ];
-// 10 de novembro, 9h em Campo Grande.
-const dia10 = new Date('2026-11-10T13:00:00Z');
+// 10 de novembro, 9h em Brasília.
+const dia10 = new Date('2026-11-10T12:00:00Z');
 
 const buscarContato = async (id: string) => (id === ana.id ? ana : undefined);
 
@@ -67,7 +67,7 @@ describe('lembrarPendentes', () => {
   });
 
   it('usa a hora dos lembretes configurada', async () => {
-    const madrugada = new Date('2026-11-10T05:00:00Z'); // 1h em Campo Grande.
+    const madrugada = new Date('2026-11-10T04:00:00Z'); // 1h em Brasília.
     const lembrar = (hora?: number) =>
       lembrarPendentes(
         async () => pendentes,

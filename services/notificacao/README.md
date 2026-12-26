@@ -23,7 +23,7 @@ Participante sem contato fica sem e-mail, com um aviso no log; sem gestor conhec
 
 ## Cota devida e lembretes aos pendentes
 
-`POST /lembrar-pendentes`, rota interna disparada pelo agendador a cada hora; o gateway não roteia Notificação. Consulta os participantes ativos pendentes em Financeiro (`GET /pendente`, rota interna) e, no horário de Campo Grande:
+`POST /lembrar-pendentes`, rota interna disparada pelo agendador a cada hora; o gateway não roteia Notificação. Consulta os participantes ativos pendentes em Financeiro (`GET /pendente`, rota interna) e, no horário de Brasília ([ADR 0039](../../docs/adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)):
 
 | E-mail | Quem recebe |
 |---|---|
@@ -48,7 +48,7 @@ Um processo à parte envia os e-mails devidos a cada segundo. Falha no envio nã
 | `FINANCEIRO_URL` | `http://financeiro:3000` |
 | `SMTP_URL` | `smtp://mailpit:1025` (Mailpit); no Gmail, `smtps://<conta>:<senha-de-app>@smtp.gmail.com:465` |
 | `SMTP_FROM` | `FACOFFEE <facoffee@localhost>` |
-| `HORA_DOS_LEMBRETES` | `8` (padrão; hora de Campo Grande, de 0 a 23, a partir da qual saem o aviso da cota devida e o lembrete; o teste e2e usa `0`) |
+| `HORA_DOS_LEMBRETES` | `8` (padrão; hora de Brasília, de 0 a 23, a partir da qual saem o aviso da cota devida e o lembrete; o teste e2e usa `0`) |
 
 ## Comandos
 

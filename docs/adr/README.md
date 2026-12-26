@@ -18,7 +18,7 @@ Registros de decisões de arquitetura. Um arquivo por decisão: `NNNN-titulo.md`
 | [0012](0012-registro-do-usuario-no-primeiro-acesso.md) | Registro do usuário no primeiro acesso | Aceito |
 | [0013](0013-reativacao-do-acesso.md) | Reativação do acesso | Aceito; nome da rota substituído por 0016 |
 | [0014](0014-tema-da-tela-de-login.md) | Tema da tela de login | Aceito |
-| [0015](0015-fuso-horario-do-dominio.md) | Fuso horário do domínio | Aceito |
+| [0015](0015-fuso-horario-do-dominio.md) | Fuso horário do domínio | Substituído por 0039 |
 | [0016](0016-nomenclatura-das-rotas-http.md) | Nomenclatura das rotas HTTP | Aceito |
 | [0017](0017-gatilhos-de-tempo-do-agendador.md) | Gatilhos de tempo do agendador | Aceito; chamadas do agendador ampliadas por 0027 |
 | [0018](0018-armazenamento-de-comprovantes-e-notas.md) | Armazenamento de comprovantes e notas | Aceito; quem guarda o comprovante substituído por 0030 |
@@ -42,3 +42,4 @@ Registros de decisões de arquitetura. Um arquivo por decisão: `NNNN-titulo.md`
 | [0036](0036-caixinha-do-ano.md) | Caixinha do ano | Aceito |
 | [0037](0037-caixinha-tambem-na-visao-do-gestor.md) | Caixinha também na visão do gestor | Aceito |
 | [0038](0038-compose-so-de-desenvolvimento.md) | Compose só de desenvolvimento | Aceito |
+| [0039](0039-horario-de-brasilia-e-fuso-do-navegador.md) | Horário de Brasília no domínio e fuso do navegador nas telas | Aceito |

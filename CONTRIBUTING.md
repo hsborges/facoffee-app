@@ -52,7 +52,7 @@ O ambiente sobe sem dados. No primeiro uso:
 2. Entre com `gestor`/`gestor`, escolha *Como gestor* e defina, em *Valor da cota*, o valor de cada tipo de cota. Ele vale para o ano e não muda.
 3. Em outra janela, anônima, entre com `participante`/`participante` e peça a entrada na copa.
 4. A cota só fica devida no próximo disparo do agendador, que é de hora em hora. Para não esperar, rode em `infra/`: `docker compose -f docker-compose.dev.yml restart agendador`.
-5. O e-mail da cota sai no disparo seguinte (reinicie outra vez), a partir das 8h de Campo Grande, e chega ao Mailpit, em http://localhost:8025.
+5. O e-mail da cota sai no disparo seguinte (reinicie outra vez), a partir das 8h de Brasília, e chega ao Mailpit, em http://localhost:8025.
 
 Para registrar gastos, o gestor também precisa ter entrado na copa. A documentação da API (Swagger) fica em http://localhost/docs e pede um token para chamar as rotas; o [README do gateway](gateway/README.md) diz como obter.
 
@@ -114,5 +114,5 @@ O que trocar numa cópia:
 
 - **Nomes da Faculdade de Computação (FACOM) e da disciplina:** no web, [`inicial.tsx`](web/src/inicial.tsx); nos documentos, o [README](README.md) e as tabelas de abertura do [glossário](docs/dominio/GLOSSARIO.md), dos [modelos](docs/dominio/MODELOS.md) e da [visão de produto](docs/produto/VISAO.md). `git grep -e FACOM -e 'Técnicas Avançadas'` mostra os demais lugares.
 - **Login:** no gateway, as variáveis `OIDC_*` do [compose](infra/docker-compose.dev.yml); ele lê os papéis em `realm_access`, formato do Keycloak, e outro provedor pede mudança em [`app.ts`](gateway/src/app.ts). No web, as variáveis `VITE_OIDC_*` só valem no `pnpm dev`; na imagem, vale o padrão de [`main.tsx`](web/src/main.tsx).
-- **Fuso** ([ADR 0015](docs/adr/0015-fuso-horario-do-dominio.md)): `America/Campo_Grande`, em [Participação](services/participacao/src/domain/calendario.ts), [Financeiro](services/financeiro/src/domain/caixinha.ts), [Notificação](services/notificacao/src/domain/lembrete.ts) e no [web](web/src/formato.ts).
+- **Fuso das regras** ([ADR 0039](docs/adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)), se não for o de Brasília: `America/Sao_Paulo`, em [Participação](services/participacao/src/domain/calendario.ts), [Financeiro](services/financeiro/src/domain/caixinha.ts), [Notificação](services/notificacao/src/domain/lembrete.ts) e no [web](web/src/formato.ts).
 - **GitHub:** a proteção da `main`, as issues e os milestones não são arquivos e precisam ser refeitos.

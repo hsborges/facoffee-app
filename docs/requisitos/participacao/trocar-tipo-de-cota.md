@@ -16,7 +16,7 @@ Funcionalidade: RF-PAR-02 Trocar tipo de cota
 
 ### RN-PAR-05 A troca de tipo só vale a partir do mês seguinte
 
-- Termo: [Tipo de cota](../../dominio/GLOSSARIO.md#tipo-de-cota) · Origem: agregado Participante (Participação), [ADR 0015](../../adr/0015-fuso-horario-do-dominio.md)
+- Termo: [Tipo de cota](../../dominio/GLOSSARIO.md#tipo-de-cota) · Origem: agregado Participante (Participação), [ADR 0039](../../adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)
 
 ```gherkin
 # language: pt

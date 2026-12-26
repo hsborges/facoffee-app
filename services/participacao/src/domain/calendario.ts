@@ -1,17 +1,17 @@
 /** A month, as `AAAA-MM`; months compare correctly as strings. */
 export type Mes = string;
 
-// Months and years turn at midnight in Campo Grande, where the copa is (ADR 0015).
+// Months and years turn at midnight in Brasília (ADR 0039).
 const formatoDoMes = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Campo_Grande',
+  timeZone: 'America/Sao_Paulo',
   year: 'numeric',
   month: '2-digit',
 });
 
-/** The month of an instant in Campo Grande time. */
+/** The month of an instant in Brasília time. */
 export const mesDe = (instante: Date): Mes => formatoDoMes.format(instante);
 
-/** The year of an instant in Campo Grande time. */
+/** The year of an instant in Brasília time. */
 export const anoDe = (instante: Date): number => Number(mesDe(instante).slice(0, 4));
 
 /** The month after `mes`. */
