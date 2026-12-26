@@ -43,8 +43,17 @@ Cenário: RNF-03 virada do mês
 
 ### RNF-04 Ninguém é exposto
 
-- Origem: [Visão, princípio 3](../produto/VISAO.md#princípios-de-produto)
-- Verificação: revisão. Garantida por RN-FIN-19, RN-FIN-20, RN-FIN-32 e RN-NOT-08: cada participante vê só a própria situação, e a lista de pendentes é só do gestor.
+- Origem: [Visão, princípio 3](../produto/VISAO.md#princípios-de-produto), [ADR 0020](../adr/0020-envio-de-e-mails-da-notificacao.md), [ADR 0027](../adr/0027-lembrete-aos-pendentes.md)
+
+Garantida também por RN-FIN-19, RN-FIN-20, RN-FIN-32 e RN-NOT-08: cada participante vê só a própria situação, e a lista de pendentes é só do gestor. As consultas internas, de um serviço a outro, não existem para quem vem de fora.
+
+```gherkin
+# language: pt
+Cenário: RNF-04 consulta interna
+  Dado que Ana acessou o FACOFFEE
+  Quando tenta abrir uma consulta interna, como os contatos dos gestores ou a lista de pendentes
+  Então a resposta é que ela não existe
+```
 
 ### RNF-05 Gatilhos de tempo repetidos não duplicam nada, e uma falha é refeita na hora seguinte
 
@@ -65,7 +74,7 @@ Cenário: RNF-05 disparo repetido
 - Origem: [Visão, princípio 1](../produto/VISAO.md#princípios-de-produto)
 - Verificação: revisão. Garantida por RN-FIN-17: sem multa nem juros; bloqueio de quem está pendente fica fora do escopo.
 
-### RNF-07 Leve: não dá mais trabalho ao gestor nem ao pessoal do que hoje
+### RNF-07 Leve: não dá mais trabalho ao gestor nem ao pessoal do que antes do FACOFFEE
 
 - Origem: [Visão, princípio 2](../produto/VISAO.md#princípios-de-produto)
 - Verificação: revisão. Acompanhada pelas métricas da visão (horas do gestor por mês).
@@ -94,7 +103,7 @@ Cenário: RNF-05 disparo repetido
 
 - Origem: [Design System, Confirmação](../design/DESIGN_SYSTEM.md#confirmação)
 
-São críticas: entrar na copa (RN-PAR-01), trocar o tipo de cota (RN-PAR-05), sair da copa (RN-PAR-07), desativar o acesso, o próprio ou o de outra pessoa (RN-USU-01), cancelar o envio de um comprovante (RN-FIN-11), reembolsar (RN-FIN-24), solicitar complemento (RN-FIN-27) e definir o valor da cota (RN-PAR-13). A confirmação diz quem e o quê e o que acontece depois; o foco começa em *Voltar*, para Enter não confirmar por acidente.
+São críticas: entrar na copa (RN-PAR-01), trocar o tipo de cota (RN-PAR-05), sair da copa (RN-PAR-07), desativar o acesso, o próprio ou o de outra pessoa (RN-USU-01), cancelar o envio de um comprovante (RN-FIN-11), reembolsar (RN-FIN-25), solicitar complemento (RN-FIN-27) e definir o valor da cota (RN-PAR-13). A confirmação diz quem e o quê e o que acontece depois; o foco começa em *Voltar*, para Enter não confirmar por acidente.
 
 ```gherkin
 # language: pt

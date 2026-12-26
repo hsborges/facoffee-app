@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import {
+  chamarApi,
   confirmacaoAberta,
   entrarNoFacoffee,
   expect,
@@ -48,6 +49,22 @@ test.describe('Não funcionais', () => {
         await expect(gestor.getByTestId('carregando')).toHaveCount(0);
         await semRolagemHorizontal(gestor);
       });
+  });
+
+  test('RNF-04: as consultas internas não existem para quem vem de fora', async ({ browser }) => {
+    const participante = await entrarNoFacoffee(browser, (await novoUsuario()).usuario);
+    for (const pedido of [
+      'GET /api/usuario/contato/gestor',
+      'GET /api/usuario/acesso',
+      'GET /api/financeiro/pendente',
+      'POST /api/participacao/iniciar-ano',
+      'POST /api/participacao/iniciar-mes',
+      'GET /api/usuario/health',
+      'GET /api/participacao/health',
+      'GET /api/financeiro/health',
+    ])
+      await test.step(`${pedido} não existe`, async () =>
+        expect(await chamarApi(participante, pedido)).toMatchObject({ status: 404 }));
   });
 
   test('RNF-12: ação crítica pede confirmação', { tag: '@celular' }, async ({ browser }) => {

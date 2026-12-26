@@ -1,18 +1,20 @@
 http:
   routers:
-    # The contatos are internal to Notificação (ADR 0020): without a router it answers 404.
+    # Internal routes have no router, so from outside they answer 404: /health in every context, and
+    # the ones named below.
+    # /acesso is the gateway's own check (ADR 0011); the contatos are for Notificação (ADR 0020).
     usuario:
-      rule: (Path(`/api/usuario`) || PathPrefix(`/api/usuario/`)) && !Path(`/api/usuario/contato`) && !PathPrefix(`/api/usuario/contato/`)
+      rule: (Path(`/api/usuario`) || PathPrefix(`/api/usuario/`)) && !Path(`/api/usuario/health`) && !Path(`/api/usuario/acesso`) && !Path(`/api/usuario/contato`) && !PathPrefix(`/api/usuario/contato/`)
       middlewares: [auth, acesso, strip-api-prefix]
       service: usuario
-    # The agendador's triggers are internal (ADR 0017): without a router they answer 404.
+    # The triggers are for the agendador (ADR 0017).
     participacao:
-      rule: (Path(`/api/participacao`) || PathPrefix(`/api/participacao/`)) && !Path(`/api/participacao/iniciar-ano`) && !Path(`/api/participacao/iniciar-mes`)
+      rule: (Path(`/api/participacao`) || PathPrefix(`/api/participacao/`)) && !Path(`/api/participacao/health`) && !Path(`/api/participacao/iniciar-ano`) && !Path(`/api/participacao/iniciar-mes`)
       middlewares: [auth, acesso, strip-api-prefix]
       service: participacao
-    # The pendentes are internal to Notificação (ADR 0027): without a router it answers 404.
+    # The pendentes are for Notificação (ADR 0027).
     financeiro:
-      rule: (Path(`/api/financeiro`) || PathPrefix(`/api/financeiro/`)) && !Path(`/api/financeiro/pendente`) && !PathPrefix(`/api/financeiro/pendente/`)
+      rule: (Path(`/api/financeiro`) || PathPrefix(`/api/financeiro/`)) && !Path(`/api/financeiro/health`) && !Path(`/api/financeiro/pendente`) && !PathPrefix(`/api/financeiro/pendente/`)
       middlewares: [auth, acesso, strip-api-prefix]
       service: financeiro
     # Public on purpose: the browser loads the page before having a token (ADR 0009).
