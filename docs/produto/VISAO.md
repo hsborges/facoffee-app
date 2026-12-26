@@ -7,20 +7,26 @@
 | **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software |
 | **Versão** | 1.7 |
 | **Data** | 2026-12-26 |
-| **Status** | Proposto |
-| **Base** | [Glossário](../dominio/GLOSSARIO.md) (versão 2.11) e [Modelos de Domínio](../dominio/MODELOS.md) (versão 2.17) |
+| **Status** | Aceito |
 
 ## Propósito
 
-Este documento descreve **por que** o FACOFFEE existe, **para quem** e **como saber se ele deu certo**. O glossário e os modelos descrevem o domínio, e [docs/requisitos/](../requisitos/README.md), as funcionalidades e as regras; aqui ficam o problema, as pessoas, as prioridades e os limites do produto.
-
-Os termos do domínio seguem o [Glossário](../dominio/GLOSSARIO.md).
+Este documento descreve **por que** o FACOFFEE existe, **para quem** e **como saber se ele deu certo**: o problema, as pessoas, as prioridades e os limites do produto. É o ponto de partida dos demais documentos.
 
 ## Fontes e método
 
 - Dinâmica com proto-personas, que são fictícias: entrevista com o gestor da copa, *Andrew*, focada em rotina, dores, prioridades e limites.
-- Fatos já registrados no glossário e nos modelos de domínio.
 - Os números da seção [Situação atual](#situação-atual) são estimativas dadas na entrevista, não medições. A seção e todo "hoje" deste documento falam da copa antes do FACOFFEE.
+
+## Como a copa se mantém
+
+Professores e técnicos administrativos da FACOM dividem, por vontade própria, o custo da copa. Quem entra na divisão é **participante**, e quem a organiza é o **gestor**.
+
+Cada participante paga uma **cota** por mês, de um de dois tipos: **só café** ou **completa**, que inclui bolachas, chás e os demais itens. O gestor define o valor de cada tipo antes de o ano começar, com base nos gastos do ano anterior.
+
+O que os participantes pagam vai para a **caixinha**, de onde saem as compras, o conserto da máquina de café e a reposição de itens quebrados. Quem paga um gasto do próprio bolso é **reembolsado**. Quando a caixinha não basta, o gestor pede um **complemento**, um valor extra dividido entre os participantes.
+
+Quem deve uma cota ou um complemento está **pendente**. O que é pago a mais vira **crédito** para os meses seguintes.
 
 ## Problema
 
@@ -89,7 +95,7 @@ Ordem dada pelo gestor:
 3. **Autoatendimento do participante.** Cada um ver sozinho se está em dia, sem perguntar ao gestor.
 4. **Explicação dos valores.** Mostrar de onde vem o valor de cada tipo de cota, com base nos gastos do ano anterior.
 
-O FACOFFEE atende a prioridade 2 com a caixinha do ano ([RF-FIN-06](../requisitos/financeiro/acompanhar-a-caixinha.md)), sempre atualizada: mostra quanto entrou, quanto foi gasto e quanto sobrou no ano, sem o detalhe de cada mês ([ADR 0036](../adr/0036-caixinha-do-ano.md)).
+O FACOFFEE atende a prioridade 2 por ano, e não por mês: todos veem, sempre atualizado, quanto entrou, quanto foi gasto e quanto sobrou na caixinha.
 
 ## Objetivos e métricas de sucesso
 
@@ -120,23 +126,23 @@ O que não pode mudar, mesmo com o FACOFFEE:
 
 ## O que o produto precisa garantir
 
-Cada necessidade aponta para onde o domínio a trata. As funcionalidades e as regras que a atendem estão em [docs/requisitos/](../requisitos/README.md).
+As necessidades que o produto precisa atender, e para quem:
 
-| Necessidade | Para quem | Onde no domínio |
-|---|---|---|
-| Saber quem participa e com qual tipo de cota | Gestor | Contexto Participação: [Participante](../dominio/GLOSSARIO.md#participante), [Tipo de cota](../dominio/GLOSSARIO.md#tipo-de-cota) |
-| Saber quem está pendente, sem caçar comprovante | Gestor | Leitura *Crédito e pendentes* (Financeiro) |
-| Registrar pagamento por PIX (com comprovante) ou em dinheiro | Gestor | Comando *Receber pagamento por PIX ou em dinheiro*; [Comprovante](../dominio/GLOSSARIO.md#comprovante) |
-| Enviar o comprovante do PIX sem depender do WhatsApp, e o gestor só conferir | Participante e gestor | Comandos *Enviar comprovante*, *Confirmar comprovante* e *Recusar comprovante*; leitura *Comprovantes enviados* ([ADR 0030](../adr/0030-pagamento-iniciado-pelo-participante.md)) |
-| Aceitar pagamento adiantado de semestre ou ano | Gestor | [Crédito](../dominio/GLOSSARIO.md#crédito) abatido automaticamente |
-| Ver a própria situação (em dia, pendente, crédito) | Participante | Leitura *Crédito e pendentes*, só a do próprio participante |
-| Lembrar quem está pendente sem o gestor cobrar | Gestor | Política de Notificação sobre a leitura *Crédito e pendentes* (Financeiro): uma vez por mês, a partir do dia 10 ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md)) |
-| Avisar o valor da cota do ano | Todos | Evento *Valor da cota definido* → Notificação; o aviso ainda não é enviado ([RN-NOT-01](../requisitos/notificacao/avisar-os-participantes.md#rn-not-01-os-participantes-são-avisados-quando-o-valor-da-cota-é-definido)) |
-| Avisar o início da cobrança do mês | Quem tem a cota do mês pendente | Mesma política: aviso da cota devida, exceto a quem tem a cota abatida do crédito ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md)) |
-| Registrar gastos com nota e reembolsar quem pagou | Gestor | [Gasto](../dominio/GLOSSARIO.md#gasto), [Nota](../dominio/GLOSSARIO.md#nota), [Reembolso](../dominio/GLOSSARIO.md#reembolso) |
-| Resumo do ano: entrou, saiu e sobrou | Todos | Leitura *Caixinha do ano* (Financeiro), com o que saiu por [Tipo de gasto](../dominio/GLOSSARIO.md#tipo-de-gasto) |
-| Pedir complemento quando a caixinha não dá conta | Gestor | [Complemento](../dominio/GLOSSARIO.md#complemento) |
-| Embasar o valor da cota do ano | Gestor e participantes | Leituras *Gastos do ano anterior* e *Gastos do ano atual* (Financeiro), por [Tipo de gasto](../dominio/GLOSSARIO.md#tipo-de-gasto), e *Valores da cota* (Participação), visíveis a todos |
+| Necessidade | Para quem |
+|---|---|
+| Saber quem participa e com qual tipo de cota | Gestor |
+| Saber quem está pendente, sem caçar comprovante | Gestor |
+| Registrar pagamento por PIX (com comprovante) ou em dinheiro | Gestor |
+| Enviar o comprovante do PIX sem depender do WhatsApp, e o gestor só conferir | Participante e gestor |
+| Aceitar pagamento adiantado de semestre ou ano | Gestor |
+| Ver a própria situação (em dia, pendente, crédito) | Participante |
+| Lembrar quem está pendente sem o gestor cobrar | Gestor |
+| Avisar o valor da cota do ano | Todos |
+| Avisar o início da cobrança do mês | Quem tem a cota do mês pendente |
+| Registrar gastos com nota e reembolsar quem pagou | Gestor |
+| Resumo do ano: entrou, saiu e sobrou | Todos |
+| Pedir complemento quando a caixinha não dá conta | Gestor |
+| Embasar o valor da cota do ano | Gestor e participantes |
 
 ## Fora do escopo
 
@@ -147,7 +153,7 @@ Cada necessidade aponta para onde o domínio a trata. As funcionalidades e as re
 | Controle de estoque e gasto item por item | Basta o valor total da nota. |
 | Lista pública de pendentes | Expõe colegas; contraria o princípio 3. |
 | Cobrança automática (débito, link de pagamento) | O pagamento continua por PIX ou dinheiro, recebido pelo gestor. |
-| Devolução de dinheiro na saída | Não existe no domínio; o crédito fica guardado para o retorno. |
+| Devolução de dinheiro na saída | Não faz parte do combinado; o crédito fica guardado para o retorno. |
 
 ## Questões em aberto
 
@@ -156,19 +162,19 @@ Cada necessidade aponta para onde o domínio a trata. As funcionalidades e as re
 ### Decididas
 
 - **Substituto do gestor.** Não é problema: quando o gestor viaja, outros colegas ajudam informalmente. O FACOFFEE não precisa de um papel de substituto.
-- **Gasto por tipo** ([#73](https://github.com/hsborges/facoffee-app/issues/73)). Todo gasto tem um [tipo de gasto](../dominio/GLOSSARIO.md#tipo-de-gasto): café, outros itens da copa, conserto e manutenção ou reposição. O resumo do ano mostra a todos o que entrou, o que saiu com cada tipo e o saldo no início e no fim do ano.
-- **Pagamento feito por outra pessoa** ([#74](https://github.com/hsborges/facoffee-app/issues/74)). O [pagamento](../dominio/GLOSSARIO.md#pagamento) é do participante cujas cotas ele quita, mesmo quando outra pessoa paga. Quem pagou não é guardado; no PIX, o nome aparece no comprovante. Se alguém paga por mais de uma pessoa, o gestor registra um pagamento para cada uma.
-- **Lembretes** ([#72](https://github.com/hsborges/facoffee-app/issues/72)). Saem do FACOFFEE, por e-mail, sem ação do gestor ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md)). No início do mês, quem fica com a cota pendente é avisado da cota devida; quem tem a cota abatida do crédito não recebe nada. A partir do dia 10, cada participante ativo pendente recebe um lembrete por mês, em tom leve, só com a própria situação. Quem saiu com pendência continua com o gestor. WhatsApp fica para depois.
+- **Gasto por tipo** ([#73](https://github.com/hsborges/facoffee-app/issues/73)). Todo gasto tem um tipo: café, outros itens da copa, conserto e manutenção ou reposição. O resumo do ano mostra a todos o que entrou, o que saiu com cada tipo e o saldo no início e no fim do ano.
+- **Pagamento feito por outra pessoa** ([#74](https://github.com/hsborges/facoffee-app/issues/74)). O pagamento é do participante cujas cotas ele quita, mesmo quando outra pessoa paga. Quem pagou não é guardado; no PIX, o nome aparece no comprovante. Se alguém paga por mais de uma pessoa, o gestor registra um pagamento para cada uma.
+- **Lembretes** ([#72](https://github.com/hsborges/facoffee-app/issues/72)). Saem do FACOFFEE, por e-mail, sem ação do gestor: um aviso no início do mês e, para quem continua pendente, um lembrete por mês, em tom leve e só com a própria situação. WhatsApp fica para depois.
 
 ## Histórico de revisões
 
 | Versão | Data | Alterações |
 |---|---|---|
 | 1.0 | 2026-10-25 | Primeira versão, a partir de uma entrevista com a proto-persona do gestor da copa. |
-| 1.1 | 2026-10-26 | Decidida a questão do gasto por tipo (#73): o resumo do mês é a leitura *Caixinha do mês*. |
+| 1.1 | 2026-10-26 | Decidida a questão do gasto por tipo (#73): o resumo do mês mostra o que saiu com cada tipo. |
 | 1.2 | 2026-10-26 | Decidida a questão do pagamento feito por outra pessoa (#74): o pagamento é do participante cujas cotas ele quita. |
 | 1.3 | 2026-10-26 | Fechada a lacuna da explicação dos valores (#77): todos veem os gastos do ano anterior por tipo de gasto e o valor de cada tipo de cota do ano. |
 | 1.4 | 2026-10-26 | Decidida a questão dos lembretes (#72): aviso da cota devida no início do mês e um lembrete por mês, a partir do dia 10, aos pendentes ativos. |
 | 1.5 | 2026-10-26 | O participante envia o próprio comprovante, que só vale como pagamento quando o gestor confirma (#87). |
-| 1.6 | 2026-10-29 | O resumo passa a ser do ano: a leitura *Caixinha do ano* substitui a *Caixinha do mês* ([ADR 0036](../adr/0036-caixinha-do-ano.md)). |
-| 1.7 | 2026-12-26 | Revisão de coerência. As regras são apontadas em [docs/requisitos/](../requisitos/README.md). A prestação de contas do mês é atendida pelo resumo do ano. As metas contam a partir do uso. O aviso do valor da cota consta como ainda não enviado. As pessoas são proto-personas, fictícias. O gestor vê também os gastos do ano atual ao definir o valor da cota. Base atualizada para o glossário 2.11 e os modelos 2.17. |
+| 1.6 | 2026-10-29 | O resumo passa a ser do ano, e não mais do mês. |
+| 1.7 | 2026-12-26 | Visão aceita. Passa a ser o ponto de partida dos demais documentos e deixa de citá-los. Nova seção *Como a copa se mantém*, que apresenta os termos usados aqui. A prestação de contas do mês é atendida pelo resumo do ano. As metas contam a partir do uso. As pessoas são proto-personas, fictícias. |

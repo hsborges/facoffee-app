@@ -18,7 +18,6 @@ Este glossário define a linguagem ubíqua usada na divisão de custos da copa d
 - O glossário nasceu de uma dinâmica com proto-personas, que são fictícias: o gestor da copa, *Andrew* ([Visão de produto](../produto/VISAO.md#pessoas)), foi entrevistado como especialista do domínio.
 - Entraram os termos recorrentes na dinâmica. As definições foram conferidas com os fatos do domínio.
 - Os termos [Crédito](#crédito) e [Complemento](#complemento) foram definidos para responder às questões levantadas durante a consolidação.
-- A versão 2.0 incorpora as decisões tomadas no desenho da arquitetura do FACOFFEE ([arquitetura/visao-geral.png](../arquitetura/visao-geral.png)): a divisão em contextos, a saída por desativação do acesso e a divisão do complemento entre todos os participantes ativos.
 
 ## Convenções
 
@@ -30,7 +29,7 @@ Este glossário define a linguagem ubíqua usada na divisão de custos da copa d
 
 ## Visão por área
 
-A coluna **Contexto** indica em qual contexto do FACOFFEE o termo é tratado. Os contextos estão descritos nos [Modelos de Domínio](MODELOS.md#3-contextos-delimitados).
+A coluna **Contexto** indica a parte do domínio em que o termo é tratado.
 
 | Área | Termos | Contexto |
 |---|---|---|
@@ -445,8 +444,8 @@ Nenhuma.
 | 2.4 | 2026-10-25 | Abertas as questões 1 (tipo do gasto, #73) e 2 (pagamento feito por outra pessoa, #74), levantadas na [Visão de produto](../produto/VISAO.md). |
 | 2.5 | 2026-10-26 | Novo termo [Tipo de gasto](#tipo-de-gasto) (café, outros itens da copa, conserto e manutenção, reposição), validado com o gestor, com o nome nos contratos. Todo [gasto](#gasto) tem um tipo. Questão 1 fechada (#73). |
 | 2.6 | 2026-10-26 | Validado com o gestor: o [pagamento](#pagamento) e o [comprovante](#comprovante) pertencem ao participante cujas cotas são quitadas, mesmo quando outra pessoa paga; quem pagou não é guardado; cada pagamento quita as cotas de um participante só. Questão 2 fechada (#74). |
-| 2.7 | 2026-10-26 | [Pendente](#pendente): o FACOFFEE lembra o participante ativo pendente uma vez por mês, e o gestor só acompanha ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md), #72). |
-| 2.8 | 2026-10-26 | Validado com o gestor: o participante envia o próprio [comprovante](#comprovante), que fica a confirmar até o gestor confirmar, com o valor corrigido se preciso, ou recusar, com o motivo; enquanto a confirmar, o participante edita ou cancela o envio. [Pagamento](#pagamento) e [Gestor](#gestor) ganham a confirmação do comprovante. "Aprovar" e "rejeitar" comprovante entram nos termos a evitar ([ADR 0030](../adr/0030-pagamento-iniciado-pelo-participante.md), #87). |
-| 2.9 | 2026-10-26 | [Comprovante](#comprovante): o FACOFFEE avisa o gestor de cada comprovante enviado e o participante da confirmação ou da recusa. Novos nomes nos contratos: comprovante (`receipt`), motivo (`reason`) e os eventos *Comprovante enviado* e *Comprovante recusado* ([ADR 0031](../adr/0031-avisos-do-comprovante-enviado.md), #88). |
+| 2.7 | 2026-10-26 | [Pendente](#pendente): o FACOFFEE lembra o participante ativo pendente uma vez por mês, e o gestor só acompanha (#72). |
+| 2.8 | 2026-10-26 | Validado com o gestor: o participante envia o próprio [comprovante](#comprovante), que fica a confirmar até o gestor confirmar, com o valor corrigido se preciso, ou recusar, com o motivo; enquanto a confirmar, o participante edita ou cancela o envio. [Pagamento](#pagamento) e [Gestor](#gestor) ganham a confirmação do comprovante. "Aprovar" e "rejeitar" comprovante entram nos termos a evitar (#87). |
+| 2.9 | 2026-10-26 | [Comprovante](#comprovante): o FACOFFEE avisa o gestor de cada comprovante enviado e o participante da confirmação ou da recusa. Novos nomes nos contratos: comprovante (`receipt`), motivo (`reason`) e os eventos *Comprovante enviado* e *Comprovante recusado* (#88). |
 | 2.10 | 2026-10-26 | As seções **Regras** passam a apontar para as regras de negócio em [docs/requisitos/](../requisitos/README.md), por ID, sem repetir o texto ([ADR 0032](../adr/0032-requisitos-rastreaveis-em-bdd.md), #96). |
-| 2.11 | 2026-12-26 | Revisão de coerência. Novos termos [Chave PIX](#chave-pix) e [Visão](#visão). Definidos *participante ativo*, *a confirmar*, *pendência* e *em dia*. [Gestor](#gestor) deixa de ser papel de um participante: também pode ser participante. O [valor da cota](#valor-da-cota) é definido antes de o ano começar. As listas de **Regras** ficam completas. |
+| 2.11 | 2026-12-26 | Revisão de coerência. Novos termos [Chave PIX](#chave-pix) e [Visão](#visão). Definidos *participante ativo*, *a confirmar*, *pendência* e *em dia*. [Gestor](#gestor) deixa de ser papel de um participante: também pode ser participante. O [valor da cota](#valor-da-cota) é definido antes de o ano começar. As listas de **Regras** ficam completas. O glossário deixa de citar a arquitetura e os modelos, que partem dele. |
