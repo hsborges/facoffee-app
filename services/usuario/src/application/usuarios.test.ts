@@ -94,7 +94,7 @@ describe('desativarAcesso', () => {
 });
 
 describe('registrarAcesso and listarUsuarios', () => {
-  const joao = { id: 'user-1', nome: 'João', email: 'joao@ufms.br' };
+  const joao = { id: 'user-1', nome: 'João', email: 'joao@facoffee.local' };
   const comPerfis = { ...joao, perfis: [] as const };
 
   it('RN-USU-05: registers the usuário on the first access and lists them to the gestor', async () => {
@@ -108,10 +108,12 @@ describe('registrarAcesso and listarUsuarios', () => {
     const { registrar, listar } = inMemory();
 
     await registrar(comPerfis);
-    await registrar({ ...comPerfis, nome: 'João Café', email: 'joao.cafe@ufms.br' });
+    await registrar({ ...comPerfis, nome: 'João Café', email: 'joao.cafe@facoffee.local' });
     expect(await listar(gestor)).toEqual({
       ok: true,
-      value: [{ id: 'user-1', nome: 'João Café', email: 'joao.cafe@ufms.br', desativado: false }],
+      value: [
+        { id: 'user-1', nome: 'João Café', email: 'joao.cafe@facoffee.local', desativado: false },
+      ],
     });
   });
 

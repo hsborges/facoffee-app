@@ -19,10 +19,10 @@ export type Lembrete = Registro & { readonly aviso?: Aviso };
 /** From this day of the month on, the pendentes are lembrados. */
 export const DIA_DO_LEMBRETE = 10;
 
-/** Before this hour, in Campo Grande, nothing is sent by default: no cobrança at night. */
+/** Before this hour, in Brasília, nothing is sent by default: no cobrança at night. */
 export const HORA_DOS_LEMBRETES = 8;
 
-/** The month (`AAAA-MM`), day and hour of an instant, in Campo Grande time. */
+/** The month (`AAAA-MM`), day and hour of an instant, in Brasília time. */
 export type Quando = { readonly mes: string; readonly dia: number; readonly hora: number };
 
 const MES = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -43,9 +43,9 @@ export const pendentesDe = (resposta: unknown): readonly Pendente[] | undefined 
   return valido ? resposta : undefined;
 };
 
-// Months turn at midnight in Campo Grande, where the copa is (ADR 0015).
+// Months turn at midnight in Brasília (ADR 0039).
 const formatoDoDia = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Campo_Grande',
+  timeZone: 'America/Sao_Paulo',
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
@@ -58,8 +58,8 @@ const formatoDoMes = new Intl.DateTimeFormat('pt-BR', {
   year: 'numeric',
 });
 
-/** The {@link Quando} of an instant, in Campo Grande time. */
-export const diaEmCampoGrande = (agora: Date): Quando => {
+/** The {@link Quando} of an instant, in Brasília time. */
+export const diaEmBrasilia = (agora: Date): Quando => {
   const parte = Object.fromEntries(formatoDoDia.formatToParts(agora).map((p) => [p.type, p.value]));
   return { mes: `${parte.year}-${parte.month}`, dia: Number(parte.day), hora: Number(parte.hour) };
 };

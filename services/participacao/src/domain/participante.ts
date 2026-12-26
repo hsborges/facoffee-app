@@ -108,7 +108,8 @@ export const trocarTipoDeCota = (
 
 /**
  * *Pedir saída*, also the outcome of an access deactivated: the participação ends and
- * *Participante saiu* is produced. Whoever is not participando cannot leave.
+ * *Participante saiu* is produced. The tipo de cota in effect stays as the last one, and a troca
+ * still waiting is dropped. Whoever is not participando cannot leave.
  */
 export const sair = (
   atual: Participante | undefined,
@@ -120,7 +121,12 @@ export const sair = (
   if (!atual?.participando) return fail('nao-participando');
   const { eventId, agora } = contexto;
   return ok({
-    participante: { ...atual, participando: false },
+    participante: {
+      ...atual,
+      tipoDeCota: tipoDeCotaNoMes(atual, mesDe(agora)),
+      participando: false,
+      troca: null,
+    },
     evento: {
       id: eventId,
       type: 'participation.participant-left',

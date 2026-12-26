@@ -69,7 +69,11 @@ export const participanteRepository = (db: Executor): Repository => ({
     db.transaction(async (tx) => {
       const saved = await tx
         .update(participantes)
-        .set({ participando: false })
+        .set({
+          tipoDeCota: participante.tipoDeCota,
+          participando: false,
+          ...colunasDaTroca(participante),
+        })
         .where(participando(participante.id))
         .returning({ id: participantes.id });
       if (saved.length === 0) return false;

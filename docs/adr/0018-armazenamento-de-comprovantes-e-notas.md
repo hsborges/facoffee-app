@@ -20,7 +20,7 @@ Forças em jogo:
 
 | Rota | Quem | Resposta |
 |---|---|---|
-| `POST /api/financeiro/guardar-comprovante` (com `participanteId`) | só o gestor | `201 { id }` |
+| `POST /api/financeiro/guardar-comprovante` (com `participanteId`) | só o gestor (substituído pelo [ADR 0030](0030-pagamento-iniciado-pelo-participante.md): também o participante, para si) | `201 { id }` |
 | `POST /api/financeiro/guardar-nota` | qualquer participante | `201 { id }` |
 | `GET /api/financeiro/comprovante/{id}` | o participante do comprovante e o gestor | o arquivo |
 | `GET /api/financeiro/nota/{id}` | qualquer participante | o arquivo |

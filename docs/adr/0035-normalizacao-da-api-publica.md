@@ -1,6 +1,6 @@
 # 0035. Normalização da API pública
 
-- Status: Aceito
+- Status: Aceito; rota da caixinha do mês substituída por 0036
 - Data: 2026-10-28
 
 ## Contexto
@@ -18,6 +18,8 @@ A revisão do [`gateway/openapi.yaml`](../../gateway/openapi.yaml) achou a API p
 - O documento público trazia o endereço do provedor de identidade local (Keycloak, realm e `localhost`).
 
 ## Decisão
+
+Substitui, nos ADRs 0003, 0008 e 0031, só o perfil `participante`; no ADR 0009, só os esquemas de segurança e o login no Swagger UI; e, no ADR 0027, só o nome `pendenteEmCentavos`. O resto continua valendo.
 
 Regras para a API pública, somadas às do [ADR 0016](0016-nomenclatura-das-rotas-http.md):
 
@@ -44,7 +46,7 @@ Rotas e respostas que mudam, sem manter as antigas:
 | `POST /api/financeiro/enviar-comprovante` e `/registrar-gasto` de quem nunca participou: 404 `participante-nao-encontrado` | 409 `nunca-participou` |
 | `POST /api/financeiro/solicitar-complemento` sem participante: `sem-participantes-ativos` | `ninguem-participando` |
 | `POST /api/financeiro/receber-pagamento`, `/comprovante-enviado/{id}/confirmar`, `/gasto/{id}/reembolsar`, `/solicitar-complemento`: 201 com `{ id }` | 204 |
-| `GET /api/financeiro/caixinha/{mes}` com mês malformado: 404 | 400 `pedido-invalido` |
+| `GET /api/financeiro/caixinha/{mes}` com mês malformado: 404 | 400 `pedido-invalido` (rota substituída pelo [ADR 0036](0036-caixinha-do-ano.md): `/caixinha/{ano}`) |
 | `GET /api/financeiro/comprovante/{id}` e `/nota/{id}` inexistentes: `not-found` | `comprovante-nao-encontrado`, `nota-nao-encontrada` |
 | `ativo`, `pendenteEmCentavos` (crédito e pendentes) | `participando`, `pendenciaEmCentavos` |
 | `feitoEm` (gasto) | `registradoEm` |

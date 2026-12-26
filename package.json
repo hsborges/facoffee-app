@@ -1,6 +1,7 @@
 {
   "name": "facoffee",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -9,6 +10,7 @@
     "lint": "biome check . && node scripts/check-tsdoc.ts && node scripts/check-requisitos.ts",
     "format": "biome check --write .",
     "test": "vitest run scripts && pnpm -r test",
+    "test:integration": "pnpm -r --workspace-concurrency=1 test:integration",
     "test:e2e": "playwright test -c e2e",
     "build": "pnpm -r build"
   },

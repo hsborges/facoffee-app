@@ -36,7 +36,7 @@ describe('registerExample', () => {
 
     expect(await registerExample(repository, clock)({ name: '' })).toEqual({
       ok: false,
-      error: 'empty-name',
+      error: 'nome-vazio',
     });
     expect(examples.size).toBe(0);
   });

@@ -1,13 +1,17 @@
 import {
   chamarApi,
   comDados,
+  cotas,
   entrarNoFacoffee,
   expect,
+  garantirValorDaCota,
+  iniciarOMes,
   naTelaDoGestor,
   novoUsuario,
   participando,
   pedirEntrada,
   pedirSaida,
+  reais,
   recarregarAte,
   semRolagemHorizontal,
   test,
@@ -53,6 +57,22 @@ test.describe('RF-PAR-01 Entrar na copa', () => {
 
     await pedirEntrada(participante, pessoa.usuario, 'so-cafe');
     await naTelaDoGestor(gestor, pessoa.nome);
+  });
+
+  test('RN-PAR-04: o gestor também pode participar da copa', async ({ browser }) => {
+    const pessoa = await novoUsuario({ gestor: true });
+    const gestor = await entrarNoFacoffee(browser, pessoa.usuario, 'participante');
+    await garantirValorDaCota(gestor);
+    await gestor.goto('/');
+    await pedirEntrada(gestor, pessoa.usuario, 'completa');
+    await naTelaDoGestor(gestor, pessoa.nome);
+
+    await test.step('Deve a cota do mês como os demais: R$ 30,00', async () => {
+      await iniciarOMes();
+      await gestor.goto('/');
+      await recarregarAte(gestor, cotas(gestor));
+      await expect(cotas(gestor)).toContainText(reais('30,00'));
+    });
   });
 
   test('RN-PAR-17: só o gestor vê quem participa e com qual tipo de cota', async ({ browser }) => {

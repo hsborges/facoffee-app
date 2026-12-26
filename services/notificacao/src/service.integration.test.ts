@@ -52,7 +52,7 @@ const caixaDe = async (email: string) => {
 const contato = (nome: string): Contato => ({
   id: randomUUID(),
   nome,
-  email: `${nome.toLowerCase()}-${randomUUID().slice(0, 8)}@ufms.br`,
+  email: `${nome.toLowerCase()}-${randomUUID().slice(0, 8)}@facoffee.local`,
 });
 
 describe('envio', () => {
@@ -72,7 +72,7 @@ describe('envio', () => {
     const eventoId = randomUUID();
     await db
       .transaction(async (tx) => {
-        await guardar(tx, eventoId, [{ para: 'x@ufms.br', assunto: 'a', texto: 't' }]);
+        await guardar(tx, eventoId, [{ para: 'x@facoffee.local', assunto: 'a', texto: 't' }]);
         await tx
           .update(emails)
           .set({ proximaTentativaEm: t0 })
@@ -96,7 +96,7 @@ describe('envio', () => {
       expect(falha).toMatchObject({ eventoId, tentativas: 1, recusado: false });
       expect(await enviarProximo(tx, ok, depois(30))).toBeUndefined();
       expect(await enviarProximo(tx, ok, depois(60))).toMatchObject({ eventoId });
-      expect(enviados).toEqual(['x@ufms.br']);
+      expect(enviados).toEqual(['x@facoffee.local']);
       const [linha] = await tx.select().from(emails).where(eq(emails.eventoId, eventoId));
       expect(linha?.enviadoEm).toEqual(depois(60));
     }));
@@ -126,8 +126,8 @@ describe('service', () => {
       }).fetch,
     port: 0,
   });
-  // 10 de novembro, 9h em Campo Grande: the cota devida of the month and the lembrete are due.
-  const agora = new Date('2026-11-10T13:00:00Z');
+  // 10 de novembro, 9h em Brasília: the cota devida of the month and the lembrete are due.
+  const agora = new Date('2026-11-10T12:00:00Z');
   const cota = { mes: '2026-11', valorEmCentavos: 3000 };
   const financeiro = serve({
     fetch: new Hono().get('/pendente', (c) =>
@@ -187,7 +187,7 @@ describe('service', () => {
     expect((await caixaDe(ana.email)).map((m) => m.Subject)).toEqual(['Pagamento recebido']);
   });
 
-  it('avisa o gestor do comprovante enviado e o participante da recusa', async () => {
+  it('RN-NOT-05, RN-NOT-06: avisa o gestor do comprovante enviado e o participante da recusa', async () => {
     const comprovante = (type: string, payload: Record<string, unknown>) => ({
       id: randomUUID(),
       type,
@@ -206,7 +206,7 @@ describe('service', () => {
     expect((await caixaDe(gestor.email)).map((m) => m.Subject)).toEqual(['Comprovante enviado']);
   });
 
-  it('avisa a cota devida uma vez só, mesmo com disparos simultâneos do agendador', async () => {
+  it('RN-NOT-07, RN-NOT-08, RNF-05: avisa a cota devida uma vez só, mesmo com disparos simultâneos do agendador', async () => {
     const lembrar = () =>
       fetch(`http://127.0.0.1:${running.port}/lembrar-pendentes`, { method: 'POST' }).then((r) =>
         r.json(),

@@ -19,9 +19,14 @@ type CaixinhaDoAno = {
   readonly saldoNoFimEmCentavos: number;
 };
 
-const anoEmCampoGrande = () =>
+type Caixinha = {
+  readonly gastosDoAnoAtualEmCentavos: number;
+  readonly gastosDoAnoAtualPorTipoEmCentavos: Readonly<Record<TipoDeGasto, number>>;
+};
+
+const anoEmBrasilia = () =>
   Number(
-    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Campo_Grande', year: 'numeric' }).format(
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric' }).format(
       new Date(),
     ),
   );
@@ -44,7 +49,7 @@ test.describe('RF-FIN-06 Acompanhar a caixinha', () => {
     await naTelaDoGestor(gestor, quemPaga.nome);
     const pessoa = await novoUsuario();
     const participante = await entrarNoFacoffee(browser, pessoa.usuario);
-    const ano = anoEmCampoGrande();
+    const ano = anoEmBrasilia();
     const antes = await lerApi<CaixinhaDoAno>(participante, `/api/financeiro/caixinha/${ano}`);
 
     await receberEmDinheiro(gestor, quemPaga.nome, '7,00');
@@ -83,5 +88,31 @@ test.describe('RF-FIN-06 Acompanhar a caixinha', () => {
       await expect(gastos.getByTestId(`gasto-do-ano-anterior-${tipo}`)).toHaveText(emReais(0));
     await expect(gastos.getByTestId('total-do-ano-anterior')).toHaveText(emReais(0));
     await semRolagemHorizontal(participante);
+  });
+
+  test('RN-FIN-38: os gastos do ano atual, até agora, embasam a cota do ano seguinte', {
+    tag: '@celular',
+  }, async ({ browser }) => {
+    // Only who has joined the copa registers a gasto.
+    const quemPaga = await novoUsuario({ gestor: true });
+    const gestor = await entrarNoFacoffee(browser, quemPaga.usuario, 'participante');
+    await pedirEntrada(gestor, quemPaga.usuario);
+    await naTelaDoGestor(gestor, quemPaga.nome);
+    const antes = await lerApi<Caixinha>(gestor, '/api/financeiro/caixinha');
+
+    // Not reembolsado yet: it already counts among the gastos of the year.
+    await registrarGasto(gestor, { tipo: 'cafe', valor: '6,00', origem: 'proprio-bolso' });
+
+    await gestor.goto('/valor-da-cota');
+    const gastos = gestor.getByTestId('gastos-do-ano-atual');
+    for (const tipo of TIPOS_DE_GASTO)
+      await expect(gastos.getByTestId(`gasto-do-ano-atual-${tipo}`)).toHaveText(
+        emReais(antes.gastosDoAnoAtualPorTipoEmCentavos[tipo] + (tipo === 'cafe' ? 600 : 0)),
+      );
+    await expect(gastos.getByTestId('total-do-ano-atual')).toHaveText(
+      emReais(antes.gastosDoAnoAtualEmCentavos + 600),
+    );
+    await expect(gestor.getByTestId('gastos-do-ano-anterior')).toBeVisible();
+    await semRolagemHorizontal(gestor);
   });
 });

@@ -3,12 +3,13 @@
 - Contexto: Participação · Para quem: Participante e gestor
 - Necessidade: Saber quem participa e com qual tipo de cota ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Participante](../../dominio/GLOSSARIO.md#participante), [Tipo de cota](../../dominio/GLOSSARIO.md#tipo-de-cota), [Gestor](../../dominio/GLOSSARIO.md#gestor)
+- Origem: [Modelos §2.1](../../dominio/MODELOS.md#21-participação), agregado Participante (Participação)
 
 ```gherkin
 # language: pt
 Funcionalidade: RF-PAR-01 Entrar na copa
   Para participar da divisão dos custos da copa,
-  como professor ou técnico da FACOM,
+  como professor ou técnico da Faculdade de Computação (FACOM),
   quero pedir a entrada escolhendo um tipo de cota,
   e o gestor sabe quem participa e com qual tipo.
 ```
@@ -62,14 +63,15 @@ Regra: RN-PAR-03 Retornar é entrar de novo
     E Participante entrou é publicado de novo
 ```
 
-### RN-PAR-04 O gestor é um papel de participante
+### RN-PAR-04 O gestor também pode participar da copa
 
 - Termo: [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: [Modelos §1](../../dominio/MODELOS.md#decisões-de-modelagem)
-- Verificação: revisão. O papel vem do perfil `gestor` do Passaporte UFMS ([ADR 0008](../../adr/0008-dados-do-usuario-logado.md)); hoje é uma pessoa só, mas nada impede mais de uma ([ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)).
+
+Gestor é um perfil do login da universidade ([ADR 0008](../../adr/0008-dados-do-usuario-logado.md)), que mais de uma pessoa pode ter ([ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)). O gestor só participa se pedir a entrada, como qualquer pessoa. Para registrar um gasto, precisa já ter entrado na copa (RN-FIN-26).
 
 ```gherkin
 # language: pt
-Regra: RN-PAR-04 O gestor é um papel de participante
+Regra: RN-PAR-04 O gestor também pode participar da copa
 
   Cenário: o gestor também entra na copa
     Dado que Andrew é o gestor

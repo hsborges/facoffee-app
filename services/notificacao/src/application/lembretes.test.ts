@@ -6,15 +6,15 @@ import { lembrarPendentes, type Registrar } from './lembretes.js';
 const ana: Contato = {
   id: '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d',
   nome: 'Ana',
-  email: 'ana@ufms.br',
+  email: 'ana@facoffee.local',
 };
 const semContato = '2b3c4d5e-6f70-4a81-9b2c-3d4e5f6a7b8c';
 const pendentes: Pendente[] = [
   { id: ana.id, pendenciaEmCentavos: 3000, cota: { mes: '2026-11', valorEmCentavos: 3000 } },
   { id: semContato, pendenciaEmCentavos: 3000, cota: { mes: '2026-11', valorEmCentavos: 3000 } },
 ];
-// 10 de novembro, 9h em Campo Grande.
-const dia10 = new Date('2026-11-10T13:00:00Z');
+// 10 de novembro, 9h em Brasília.
+const dia10 = new Date('2026-11-10T12:00:00Z');
 
 const buscarContato = async (id: string) => (id === ana.id ? ana : undefined);
 
@@ -40,7 +40,10 @@ describe('lembrarPendentes', () => {
           {
             participanteId: ana.id,
             tipo: 'lembrete',
-            email: expect.objectContaining({ para: 'ana@ufms.br', assunto: 'Lembrete da copa' }),
+            email: expect.objectContaining({
+              para: 'ana@facoffee.local',
+              assunto: 'Lembrete da copa',
+            }),
           },
           { participanteId: semContato, tipo: 'cota-devida', email: undefined },
           { participanteId: semContato, tipo: 'lembrete', email: undefined },
@@ -64,7 +67,7 @@ describe('lembrarPendentes', () => {
   });
 
   it('usa a hora dos lembretes configurada', async () => {
-    const madrugada = new Date('2026-11-10T05:00:00Z'); // 1h em Campo Grande.
+    const madrugada = new Date('2026-11-10T04:00:00Z'); // 1h em Brasília.
     const lembrar = (hora?: number) =>
       lembrarPendentes(
         async () => pendentes,

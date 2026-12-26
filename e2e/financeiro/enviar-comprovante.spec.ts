@@ -6,18 +6,23 @@ import {
   conferirComprovantes,
   confirmarAcao,
   confirmarComprovante,
+  cotas,
   entrarNoFacoffee,
   enviadoDe,
   enviados,
   enviarComprovante,
   expect,
   feito,
+  garantirValorDaCota,
+  iniciarOMes,
   lerApi,
   naTelaDoGestor,
   novoUsuario,
   pedirEntrada,
   png,
   reais,
+  recarregarAte,
+  receberEmDinheiro,
   recusarComprovante,
   saldoDaCaixinha,
   saldoDe,
@@ -231,6 +236,29 @@ test.describe('RF-FIN-02 Enviar comprovante', () => {
     });
   });
 
+  test('RN-FIN-34: no envio, o valor pago começa na pendência, com atalhos de cota', async ({
+    browser,
+  }) => {
+    const { pessoa, participante, gestor } = await participanteEGestor(browser);
+    await garantirValorDaCota(gestor);
+    // R$ 5,00 of the cota of R$ 20,00 already paid: the pendência is not the valor of an atalho.
+    await receberEmDinheiro(gestor, pessoa.nome, '5,00');
+    await iniciarOMes();
+    await recarregarAte(participante, cotas(participante));
+
+    await participante.getByTestId('ir-enviar-comprovante').click();
+    const envio = participante.getByTestId('envio-de-comprovante');
+    await test.step('O valor pago começa na pendência: R$ 15,00', () =>
+      expect(envio.getByTestId('valor')).toHaveValue(reais('15,00')));
+    await test.step('O atalho troca o valor pago pelo de um semestre de cota: R$ 120,00', async () => {
+      await envio
+        .getByTestId('atalho')
+        .filter({ hasText: reais('120,00') })
+        .click();
+      await expect(envio.getByTestId('valor')).toHaveValue(reais('120,00'));
+    });
+  });
+
   test('RN-FIN-36: o gestor só confirma o comprovante depois de conferir a lista, e recusa com um motivo comum', {
     tag: '@celular',
   }, async ({ browser }) => {
@@ -263,7 +291,7 @@ test.describe('RF-FIN-02 Enviar comprovante', () => {
       await expect(conferencia.getByTestId('confirmar')).toBeDisabled();
       await expect(desmarcados).toHaveCount(1);
     });
-    await recusarComprovante(gestor, pessoa.nome, '13,00', 'Comprovante de outro mês', {
+    await recusarComprovante(gestor, pessoa.nome, '13,00', 'Comprovante antigo', {
       comum: true,
     });
 
@@ -271,7 +299,23 @@ test.describe('RF-FIN-02 Enviar comprovante', () => {
       await participante.reload();
       const recusado = enviadoDe(participante, '13,00');
       await expect(recusado).toHaveAttribute('data-situacao', 'recusado');
-      await expect(recusado.getByTestId('situacao')).toContainText('Comprovante de outro mês');
+      await expect(recusado.getByTestId('situacao')).toContainText('Comprovante antigo');
     });
+  });
+
+  test('RN-FIN-39: no envio, o participante vê a chave PIX da copa', {
+    tag: '@celular',
+  }, async ({ browser }) => {
+    const { participante } = await participanteEGestor(browser);
+    const { chave } = await lerApi<{ readonly chave: string }>(
+      participante,
+      '/api/financeiro/chave-pix',
+    );
+
+    const irEnviar = participante.getByTestId('ir-enviar-comprovante');
+    await recarregarAte(participante, irEnviar);
+    await irEnviar.click();
+    await expect(participante.getByTestId('chave-pix')).toHaveText(chave);
+    await semRolagemHorizontal(participante);
   });
 });

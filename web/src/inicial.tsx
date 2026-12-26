@@ -1,5 +1,6 @@
 import { ITENS_DO_TIPO_DE_COTA, NOME_DO_TIPO_DE_COTA } from './formato';
 import { Icone, Marca } from './icones';
+import { Selo } from './participante';
 
 const PASSOS = [
   {
@@ -36,7 +37,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
     <main>
       <section className="heroi" aria-labelledby="heroi-titulo">
         <div>
-          <p className="sobretitulo">O app da copa da FACOM</p>
+          <p className="sobretitulo">O app da copa da Faculdade de Computação (FACOM)</p>
           <h1 id="heroi-titulo">Apoiando a divisão de custos entre os servidores da FACOM.</h1>
           <p className="destaque">
             O FACOFFEE registra as cotas, os pagamentos e os gastos da copa: cada um sabe qual é a
@@ -49,7 +50,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
               data-testid="entrar"
               onClick={entrar}
             >
-              Entrar com o Passaporte UFMS
+              Entrar com o login da universidade
               <Icone nome="direita" />
             </button>
             <a href="#como-funciona">Como funciona</a>
@@ -61,16 +62,13 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
           <div className="cartao">
             <p className="titulo-com-valor">
               <small>Minha situação</small>
-              <span className="selo" data-selo="em-dia">
-                <Icone nome="check" />
-                Em dia
-              </span>
+              <Selo situacao="credito" />
             </p>
             <p className="valor-medio">R$ 60,00</p>
             <small>de crédito: cobre novembro e dezembro</small>
           </div>
           <div className="cartao espuma">
-            <small>Caixinha de outubro</small>
+            <small>Caixinha do ano</small>
             <p className="valor-medio">R$ 646,50</p>
           </div>
         </div>
@@ -95,7 +93,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
           ))}
         </div>
         <p className="nota">
-          O gestor define o valor de cada tipo no início do ano, com base nos gastos do ano
+          O gestor define o valor de cada tipo antes de o ano começar, com base nos gastos do ano
           anterior, que ficam à vista de todos.
         </p>
       </section>
@@ -115,7 +113,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
       <section className="chamada-final" aria-labelledby="chamada-titulo">
         <div>
           <h2 id="chamada-titulo">Já é da FACOM?</h2>
-          <p>Entre com o seu Passaporte UFMS e confira a sua situação.</p>
+          <p>Entre com o seu login da universidade e confira a sua situação.</p>
         </div>
         <button type="button" className="secundario" onClick={entrar}>
           Entrar
@@ -123,10 +121,10 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
       </section>
     </main>
     <footer className="inicial-rodape">
-      <p>FACOFFEE · Copa da FACOM · UFMS</p>
+      <p>FACOFFEE · Copa da Faculdade de Computação (FACOM)</p>
       <p>
-        Projeto educativo da disciplina Técnicas Avançadas de Desenvolvimento de Software (2026/2).
-        Dúvidas? Fale com o gestor da copa.
+        Projeto educativo da disciplina Técnicas Avançadas de Desenvolvimento de Software. Dúvidas?
+        Fale com o gestor da copa.
       </p>
     </footer>
   </div>

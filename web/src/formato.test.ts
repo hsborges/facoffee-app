@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  dataEmCampoGrande,
+  dataLocal,
   emCentavos,
   emReais,
   iniciais,
   mascaraDeReais,
-  mesEmCampoGrande,
+  mesEmBrasilia,
   mesPorExtenso,
   nomeDe,
   nomeDoMes,
@@ -23,8 +23,8 @@ describe('iniciais', () => {
 
 describe('nomeDe', () => {
   it('is the nome of the usuário, or the e-mail when the nome is empty', () => {
-    expect(nomeDe({ nome: 'Ana Souza', email: 'ana@ufms.br' })).toBe('Ana Souza');
-    expect(nomeDe({ nome: '', email: 'ana@ufms.br' })).toBe('ana@ufms.br');
+    expect(nomeDe({ nome: 'Ana Souza', email: 'ana@facoffee.local' })).toBe('Ana Souza');
+    expect(nomeDe({ nome: '', email: 'ana@facoffee.local' })).toBe('ana@facoffee.local');
   });
 });
 
@@ -32,7 +32,7 @@ describe('primeiroNome', () => {
   it('takes the first name, ignoring spaces around it', () => {
     expect(primeiroNome('Ana Maria Souza')).toBe('Ana');
     expect(primeiroNome('  Bruno ')).toBe('Bruno');
-    expect(primeiroNome('ana@ufms.br')).toBe('ana@ufms.br');
+    expect(primeiroNome('ana@facoffee.local')).toBe('ana@facoffee.local');
   });
 });
 
@@ -91,16 +91,24 @@ describe('mesPorExtenso', () => {
   });
 });
 
-describe('dataEmCampoGrande', () => {
-  it('shows the day in Campo Grande, where the copa is', () => {
-    expect(dataEmCampoGrande('2026-11-21T02:00:00.000Z')).toBe('20/11/2026');
+describe('dataLocal', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('RNF-13: shows the day in the time zone of the browser', () => {
+    vi.stubEnv('TZ', 'America/Sao_Paulo');
+    expect(dataLocal('2026-11-21T02:00:00.000Z')).toBe('20/11/2026');
+    vi.stubEnv('TZ', 'Europe/Lisbon');
+    expect(dataLocal('2026-11-21T02:00:00.000Z')).toBe('21/11/2026');
   });
 });
 
-describe('mesEmCampoGrande', () => {
-  it('RNF-03: turns the month at midnight in Campo Grande, not in UTC', () => {
-    expect(mesEmCampoGrande(new Date('2026-11-01T03:59:59Z'))).toBe('2026-10');
-    expect(mesEmCampoGrande(new Date('2026-11-01T04:00:00Z'))).toBe('2026-11');
+describe('mesEmBrasilia', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('RNF-03: turns the month at midnight in Brasília, not in UTC nor in the browser', () => {
+    vi.stubEnv('TZ', 'Asia/Tokyo');
+    expect(mesEmBrasilia(new Date('2026-11-01T02:59:59Z'))).toBe('2026-10');
+    expect(mesEmBrasilia(new Date('2026-11-01T03:00:00Z'))).toBe('2026-11');
   });
 });
 

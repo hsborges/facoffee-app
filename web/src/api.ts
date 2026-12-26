@@ -1,4 +1,4 @@
-/** Access profile in the FACOFFEE (ADR 0008). */
+/** Access profile in the FACOFFEE (ADR 0008, ADR 0035). */
 export type Perfil = 'gestor';
 
 /** The logged-in usuário, as answered by `GET /api/usuario/eu`. */
@@ -102,12 +102,20 @@ export type Situacao = CreditoEPendente & {
   }[];
 };
 
-/** Saldo da caixinha and gastos do ano anterior, as answered by `GET /api/financeiro/caixinha`. */
+/**
+ * Saldo da caixinha, and the gastos do ano anterior and do atual up to now, as answered by
+ * `GET /api/financeiro/caixinha`.
+ */
 export type Caixinha = {
   readonly saldoEmCentavos: number;
   readonly gastosDoAnoAnteriorEmCentavos: number;
   readonly gastosDoAnoAnteriorPorTipoEmCentavos: Readonly<Record<TipoDeGasto, number>>;
+  readonly gastosDoAnoAtualEmCentavos: number;
+  readonly gastosDoAnoAtualPorTipoEmCentavos: Readonly<Record<TipoDeGasto, number>>;
 };
+
+/** The chave that receives the pagamentos por PIX, as answered by `GET /api/financeiro/chave-pix`. */
+export type ChavePix = { readonly chave: string };
 
 /** The valor of a tipo de cota in a year, as listed by `GET /api/participacao/valor-da-cota`. */
 export type ValorDaCota = {

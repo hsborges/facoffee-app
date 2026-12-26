@@ -1,6 +1,6 @@
 # Usuário
 
-Contexto de negócio. Acesso das pessoas ao FACOFFEE, autenticadas pelo Passaporte UFMS (Keycloak, OIDC).
+Contexto de negócio. Acesso das pessoas ao FACOFFEE, autenticadas pelo login da universidade (Keycloak, OIDC).
 
 - **Publica:** Usuário desativado
 - **Consome:** —
@@ -27,7 +27,7 @@ Notificação chama duas rotas internas, sem identidade e fora do gateway, para 
 
 Especificação completa em [`gateway/openapi.yaml`](../../gateway/openapi.yaml).
 
-Perfis de acesso: `gestor` e `participante`, papéis do realm no Keycloak. Os demais papéis do token são ignorados.
+O único perfil é `gestor`, papel do realm no Keycloak; os demais papéis do token são ignorados.
 
 Banco, outbox e publicação vêm do [template de serviço](../../templates/service/); sem consumidor. A tabela `usuarios` guarda id, nome, e-mail e perfis do último acesso de quem já acessou; `usuarios_desativados`, quem teve o acesso desativado.
 
@@ -46,6 +46,8 @@ Banco, outbox e publicação vêm do [template de serviço](../../templates/serv
 pnpm --filter @facoffee/usuario test               # unidade
 pnpm --filter @facoffee/usuario test:integration   # precisa de postgres e rabbitmq do compose
 pnpm --filter @facoffee/usuario db:generate        # gera migration após mudar src/infra/db/schema.ts
-cd infra && docker compose -f docker-compose.dev.yml up -d --wait --build usuario gateway
+cd infra && docker compose -f docker-compose.dev.yml up -d --wait --build keycloak web usuario gateway
 curl -k https://localhost/api/usuario/eu -H "Authorization: Bearer $TOKEN"
 ```
+
+`$TOKEN` é o access token de uma sessão do FACOFFEE web, em https://localhost: o [README do gateway](../../gateway/README.md) diz onde achá-lo.

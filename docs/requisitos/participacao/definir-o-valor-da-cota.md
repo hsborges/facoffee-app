@@ -3,19 +3,21 @@
 - Contexto: Participação · Para quem: Gestor e participantes
 - Necessidades: Avisar o valor da cota do ano; Embasar o valor da cota do ano ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Valor da cota](../../dominio/GLOSSARIO.md#valor-da-cota), [Tipo de cota](../../dominio/GLOSSARIO.md#tipo-de-cota), [Gestor](../../dominio/GLOSSARIO.md#gestor)
-- Origem: [Modelos §2.5](../../dominio/MODELOS.md#25-valor-da-cota), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
+- Origem: [Modelos §2.5](../../dominio/MODELOS.md#25-valor-da-cota), agregado Tipo de cota (Participação), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
 
 ```gherkin
 # language: pt
 Funcionalidade: RF-PAR-05 Definir o valor da cota
   Para a cota de cada ano cobrir os gastos,
   como gestor,
-  quero definir o valor de cada tipo de cota no início do ano,
+  quero definir o valor de cada tipo de cota antes de o ano começar,
   com base nos gastos do ano anterior,
   e todos veem o valor.
 ```
 
-Os gastos do ano anterior, que embasam o valor, estão em RN-FIN-33. O aviso aos participantes está em RN-NOT-01.
+O valor que o gestor não define até a virada do ano repete o do ano anterior (RN-PAR-15) e não muda mais durante o ano (RN-PAR-14). No primeiro ano de uso não há valor para repetir, e o gestor define a qualquer momento.
+
+Os gastos que embasam o valor estão em RN-FIN-33, os do ano anterior, e em RN-FIN-38, os do ano atual até agora. O aviso aos participantes está em RN-NOT-01.
 
 ## Regras
 

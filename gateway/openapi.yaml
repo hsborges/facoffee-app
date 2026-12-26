@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FACOFFEE API
-  version: 0.1.0
+  version: 1.0.0
   description: |
     API do FACOFFEE.
 
@@ -172,7 +172,7 @@ paths:
       summary: Trocar tipo de cota
       description: |
         Troca o tipo de cota do usuário logado. A troca só vale a partir do mês seguinte (horário
-        de Campo Grande): a cota do mês atual não muda. Uma nova troca no mesmo mês substitui a
+        de Brasília): a cota do mês atual não muda. Uma nova troca no mesmo mês substitui a
         anterior, e pedir o tipo de cota atual cancela a troca.
       requestBody:
         required: true
@@ -229,7 +229,7 @@ paths:
       summary: Minha participação
       description: |
         Se o usuário logado está participando, o tipo de cota que vale no mês atual (horário de
-        Campo Grande) e, enquanto participa, a troca de tipo de cota que ainda espera o mês
+        Brasília) e, enquanto participa, a troca de tipo de cota que ainda espera o mês
         seguinte, se houver.
       responses:
         '200':
@@ -259,7 +259,7 @@ paths:
       summary: Participantes
       description: |
         Quem já participou da copa, inclusive quem saiu, com o tipo de cota que vale no mês atual
-        (horário de Campo Grande) e a troca que ainda espera o mês seguinte, se houver. Só o gestor
+        (horário de Brasília) e a troca que ainda espera o mês seguinte, se houver. Só o gestor
         lista os participantes; cada um vê a própria participação em `participante/eu`.
       responses:
         '200':
@@ -282,7 +282,7 @@ paths:
       operationId: listarValoresDaCota
       summary: Valores da cota
       description: |
-        O valor mensal de cada tipo de cota no ano atual (horário de Campo Grande), ou no ano
+        O valor mensal de cada tipo de cota no ano atual (horário de Brasília), ou no ano
         pedido. Qualquer usuário logado consulta; mostra só os valores, sem a situação de ninguém.
         Um tipo de cota sem valor definido para o ano não aparece.
       parameters:
@@ -1019,11 +1019,11 @@ paths:
       operationId: consultarCaixinha
       summary: Caixinha
       description: |
-        Saldo da caixinha e gastos do ano anterior, no total e por tipo de gasto. Qualquer usuário
-        logado consulta; mostra só os totais, sem a situação de ninguém.
+        Saldo da caixinha e gastos do ano anterior e do ano atual, no total e por tipo de gasto.
+        Qualquer usuário logado consulta; mostra só os totais, sem a situação de ninguém.
       responses:
         '200':
-          description: Saldo e gastos do ano anterior.
+          description: Saldo e gastos do ano anterior e do ano atual.
           content:
             application/json:
               schema:
@@ -1033,6 +1033,8 @@ paths:
                     saldoEmCentavos,
                     gastosDoAnoAnteriorEmCentavos,
                     gastosDoAnoAnteriorPorTipoEmCentavos,
+                    gastosDoAnoAtualEmCentavos,
+                    gastosDoAnoAtualPorTipoEmCentavos,
                   ]
                 properties:
                   saldoEmCentavos:
@@ -1046,11 +1048,20 @@ paths:
                     minimum: 0
                     description: |
                       Soma dos gastos registrados no ano anterior, pagos pela caixinha ou do
-                      próprio bolso, em centavos de real; o ano vira à meia-noite de Campo Grande
-                      (MS). É a base para o valor da cota.
+                      próprio bolso, em centavos de real; o ano vira à meia-noite de Brasília. É a
+                      base para o valor da cota.
                   gastosDoAnoAnteriorPorTipoEmCentavos:
                     $ref: '#/components/schemas/PorTipoDeGasto'
                     description: Os mesmos gastos do ano anterior, por tipo de gasto, em centavos de real.
+                  gastosDoAnoAtualEmCentavos:
+                    type: integer
+                    minimum: 0
+                    description: |
+                      Soma dos gastos registrados no ano atual, até agora, contados como os do ano
+                      anterior, em centavos de real. É a base para o valor da cota do ano seguinte.
+                  gastosDoAnoAtualPorTipoEmCentavos:
+                    $ref: '#/components/schemas/PorTipoDeGasto'
+                    description: Os mesmos gastos do ano atual, por tipo de gasto, em centavos de real.
               example:
                 saldoEmCentavos: 4500
                 gastosDoAnoAnteriorEmCentavos: 384000
@@ -1059,6 +1070,39 @@ paths:
                   outros-itens: 108000
                   conserto-e-manutencao: 30000
                   reposicao: 6000
+                gastosDoAnoAtualEmCentavos: 351000
+                gastosDoAnoAtualPorTipoEmCentavos:
+                  cafe: 225000
+                  outros-itens: 99000
+                  conserto-e-manutencao: 27000
+                  reposicao: 0
+        '401':
+          $ref: '#/components/responses/NaoAutenticado'
+        '403':
+          $ref: '#/components/responses/AcessoDesativado'
+        '500':
+          $ref: '#/components/responses/ErroInterno'
+  /api/financeiro/chave-pix:
+    get:
+      tags: [financeiro]
+      operationId: consultarChavePix
+      summary: Chave PIX
+      description: |
+        A chave que recebe os pagamentos por PIX da copa, a mesma para todos. Qualquer usuário
+        logado consulta.
+      responses:
+        '200':
+          description: Chave PIX da copa.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [chave]
+                properties:
+                  chave:
+                    type: string
+              example:
+                chave: pix@facoffee.local
         '401':
           $ref: '#/components/responses/NaoAutenticado'
         '403':
@@ -1073,7 +1117,7 @@ paths:
       description: |
         O que entrou na caixinha no ano, o que saiu por tipo de gasto e quanto sobrou. Qualquer
         usuário logado consulta; mostra só os totais, sem a situação de ninguém. O ano vira à
-        meia-noite de Campo Grande (MS). Saldo no fim = saldo no início + recebido − gastos de todos
+        meia-noite de Brasília. Saldo no fim = saldo no início + recebido − gastos de todos
         os tipos; no ano atual, é o saldo da caixinha.
       parameters:
         - name: ano
@@ -1250,7 +1294,9 @@ paths:
       tags: [financeiro]
       operationId: baixarNota
       summary: Baixar nota
-      description: O arquivo da nota de um gasto. Qualquer usuário logado vê as notas.
+      description: |
+        O arquivo da nota de um gasto. O gestor acha as notas na lista de gastos; os demais usuários
+        logados abrem a nota da qual receberam o identificador.
       parameters:
         - $ref: '#/components/parameters/IdDoArquivo'
       responses:
@@ -1768,7 +1814,7 @@ components:
           type: integer
           minimum: 1
           maximum: 2147483647
-          description: Ano em que o valor vale.
+          description: Ano em que o valor vale; para definir, o atual ou um seguinte.
           example: 2027
         valorEmCentavos:
           type: integer
@@ -1836,7 +1882,7 @@ components:
       example:
         id: 4f1c2a9e-8b7d-4c3a-9e2f-1a2b3c4d5e6f
         nome: João Silva
-        email: joao.silva@ufms.br
+        email: joao.silva@facoffee.local
         perfis: []
     UsuarioRegistrado:
       type: object
@@ -1858,5 +1904,5 @@ components:
       example:
         id: 4f1c2a9e-8b7d-4c3a-9e2f-1a2b3c4d5e6f
         nome: João Silva
-        email: joao.silva@ufms.br
+        email: joao.silva@facoffee.local
         desativado: false

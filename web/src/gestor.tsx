@@ -16,11 +16,11 @@ import {
   type ValorDaCota as ValorDaCotaLido,
 } from './api';
 import {
-  dataEmCampoGrande,
+  dataLocal,
   emCentavos,
   emReais,
   iniciais,
-  mesEmCampoGrande,
+  mesEmBrasilia,
   mesPorExtenso,
   NOME_DO_TIPO_DE_COTA,
   NOME_DO_TIPO_DE_GASTO,
@@ -37,7 +37,7 @@ import {
   Carregando,
   depoisDoPagamento,
   FalhaAoCarregar,
-  GastosDoAnoAnterior,
+  GastosDoAno,
   MesNavegavel,
   Selo,
   situacaoDe,
@@ -121,7 +121,7 @@ export const creditoOuPendencia = (situacao: CreditoEPendente) =>
 export const listaDeConferencia = (valorEmCentavos: number) => [
   'É um comprovante de PIX, legível',
   `O valor é ${emReais(valorEmCentavos)}`,
-  'A data é deste mês',
+  'A data é recente',
 ];
 
 /**
@@ -135,7 +135,7 @@ export const conferidosComOValor = (conferidos: ReadonlySet<string>, valorEmCent
 
 /** RN-FIN-36: the motivos that fill the motivo da recusa. */
 export const MOTIVOS_COMUNS = [
-  'Comprovante de outro mês',
+  'Comprovante antigo',
   'Valor diferente do informado',
   'Arquivo ilegível',
   'Não é um comprovante de PIX',
@@ -553,7 +553,7 @@ const Conferencia = ({
       <div className="pilha">
         <Previa token={token} comprovanteId={comprovante.comprovanteId} />
         <p className="nota linha">
-          Enviado em {dataEmCampoGrande(comprovante.enviadoEm)}
+          Enviado em {dataLocal(comprovante.enviadoEm)}
           <button type="button" className="link" data-testid="ver-comprovante" onClick={abrir}>
             Abrir em nova aba
           </button>
@@ -588,7 +588,7 @@ const Conferencia = ({
             O PIX pode ter saído da conta de outra pessoa: o pagamento é de {nome}.
           </p>
         </fieldset>
-        <form onSubmit={confirmar}>
+        <form onSubmit={confirmar} className="pilha">
           <CampoValor
             rotulo="Valor a confirmar"
             valor={valor}
@@ -642,7 +642,11 @@ const Conferencia = ({
                 required
                 value={motivo}
                 onChange={(evento) => setMotivo(evento.target.value)}
+                aria-describedby="quem-ve-o-motivo"
               />
+              <small id="quem-ve-o-motivo" className="ajuda">
+                {nome} vê o motivo e recebe um e-mail. Escreva como falaria com um colega.
+              </small>
             </label>
             <button
               type="submit"
@@ -759,7 +763,7 @@ export const ConferirComprovante = ({ token }: { token: string }) => {
                 <Link className="linha" to={`?id=${comprovante.id}`} data-testid="conferir">
                   <span>
                     <strong>{nomeDoComprovante(comprovante)}</strong>
-                    <small>Enviado em {dataEmCampoGrande(comprovante.enviadoEm)}</small>
+                    <small>Enviado em {dataLocal(comprovante.enviadoEm)}</small>
                   </span>
                   <span className="valor">{emReais(comprovante.valorEmCentavos)}</span>
                 </Link>
@@ -774,7 +778,7 @@ export const ConferirComprovante = ({ token }: { token: string }) => {
 
 /**
  * *Receber pagamento*, under *Participantes*: from a participante, por PIX with the comprovante or
- * em dinheiro; the valor starts at the pendente, and the page tells how the situação stands after
+ * em dinheiro; the valor starts at the pendência, and the page tells how the situação stands after
  * (RN-FIN-35).
  */
 export const ReceberPagamento = ({ token }: { token: string }) => {
@@ -831,7 +835,7 @@ export const ReceberPagamento = ({ token }: { token: string }) => {
   });
 
   return (
-    <form onSubmit={receber} data-testid="recebimento">
+    <form onSubmit={receber} data-testid="recebimento" className="pilha">
       {avisos}
       <div className="colunas">
         <div className="cartao pilha">
@@ -888,12 +892,17 @@ export const ReceberPagamento = ({ token }: { token: string }) => {
               </label>
             </div>
           </fieldset>
-          {pix && (
+          {pix ? (
             <CampoArquivo
               rotulo="Comprovante do PIX"
               ajuda="Obrigatório no PIX. Foto ou PDF, até 5 MB."
               nome="comprovante"
             />
+          ) : (
+            <p className="nota">
+              Dinheiro em mãos não tem comprovante. O registro aqui é a prova:{' '}
+              {usuario ? nomeDe(usuario) : 'o participante'} recebe um e-mail com o valor.
+            </p>
           )}
           <CampoValor rotulo="Valor recebido" valor={campo} aoMudar={setValor} />
         </div>
@@ -914,7 +923,12 @@ export const ReceberPagamento = ({ token }: { token: string }) => {
                   <dd>{emReais(centavos)}</dd>
                 </div>
               </dl>
-              <p className="previa-da-situacao" data-situacao={depois.situacao} aria-live="polite">
+              <p
+                className="previa-da-situacao"
+                data-testid="previa-da-situacao"
+                data-situacao={depois.situacao}
+                aria-live="polite"
+              >
                 {depois.texto}
               </p>
             </>
@@ -959,7 +973,7 @@ export const Gastos = ({ token }: { token: string }) => {
     Promise.all([recarregarGastos(), recarregarUsuarios(), recarregarCaixinha()]);
   const { enviando, fazer, avisos } = useComando(recarregar);
   const { confirmar, confirmacao } = useConfirmacao();
-  const [mes, setMes] = useState(() => mesEmCampoGrande(new Date()));
+  const [mes, setMes] = useState(() => mesEmBrasilia(new Date()));
   const [falhaAoAbrir, setFalhaAoAbrir] = useState(false);
 
   if (!gastos || !usuarios || !caixinha) return <Carregando />;
@@ -976,8 +990,7 @@ export const Gastos = ({ token }: { token: string }) => {
   const pendentes = aReembolsar(gastos.valor);
   const aReembolsarIds = new Set(pendentes.map((gasto) => gasto.id));
   const doMes = gastos.valor.filter(
-    (gasto) =>
-      !aReembolsarIds.has(gasto.id) && mesEmCampoGrande(new Date(gasto.registradoEm)) === mes,
+    (gasto) => !aReembolsarIds.has(gasto.id) && mesEmBrasilia(new Date(gasto.registradoEm)) === mes,
   );
   const verNota = async (gasto: Gasto) =>
     setFalhaAoAbrir(!(await abrirArquivo(token, `/api/financeiro/nota/${gasto.notaId}`)));
@@ -1040,8 +1053,8 @@ export const Gastos = ({ token }: { token: string }) => {
                       {emReais(gasto.valorEmCentavos)}
                     </strong>
                     <small>
-                      Do próprio bolso · {dataEmCampoGrande(gasto.registradoEm)}. Sai da caixinha só
-                      quando você reembolsar.
+                      Do próprio bolso · {dataLocal(gasto.registradoEm)}. Sai da caixinha só quando
+                      você reembolsar.
                     </small>
                   </p>
                   <div className="acoes">
@@ -1092,7 +1105,7 @@ export const Gastos = ({ token }: { token: string }) => {
               <tbody>
                 {doMes.map((gasto) => (
                   <tr key={gasto.id} {...dadosDe(gasto)}>
-                    <td data-rotulo="Data">{dataEmCampoGrande(gasto.registradoEm)}</td>
+                    <td data-rotulo="Data">{dataLocal(gasto.registradoEm)}</td>
                     <td data-rotulo="Tipo de gasto">
                       <strong>{NOME_DO_TIPO_DE_GASTO[gasto.tipo]}</strong>
                     </td>
@@ -1301,8 +1314,9 @@ export const definirValoresDaCota = async (
 
 /**
  * *Valor da cota* (gestor): the valores of this year and of the next, once defined; the gastos do
- * ano anterior they come from; and definir the valor of each tipo de cota still missing, for this
- * year while one is, or else for the next (`definicaoDoValorDaCota`).
+ * ano anterior and do atual they come from (RN-FIN-33, RN-FIN-38); and definir the valor of each
+ * tipo de cota still missing, for this year while one is, or else for the next
+ * (`definicaoDoValorDaCota`).
  */
 export const ValorDaCota = ({ token }: { token: string }) => {
   const ano = anoAtual();
@@ -1436,7 +1450,10 @@ export const ValorDaCota = ({ token }: { token: string }) => {
           </section>
         )}
         <section className="cartao">
-          <GastosDoAnoAnterior caixinha={caixinha.valor} />
+          <GastosDoAno caixinha={caixinha.valor} qual="atual" />
+        </section>
+        <section className="cartao">
+          <GastosDoAno caixinha={caixinha.valor} qual="anterior" />
         </section>
       </div>
     </div>

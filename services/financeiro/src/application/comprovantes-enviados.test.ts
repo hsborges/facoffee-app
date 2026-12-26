@@ -14,9 +14,9 @@ import {
   recusarComprovante,
 } from './comprovantes-enviados.js';
 
-const participante = { id: 'participante-1', perfis: ['participante'] };
-const outro = { id: 'outro', perfis: ['participante'] };
-const gestor = { id: 'gestor-1', perfis: ['participante', 'gestor'] };
+const participante = { id: 'participante-1', perfis: [] };
+const outro = { id: 'outro', perfis: [] };
+const gestor = { id: 'gestor-1', perfis: ['gestor'] };
 const now = new Date('2026-11-10T15:00:00Z');
 // Arquivos guardados, by id, with their participante.
 const arquivos = new Map([

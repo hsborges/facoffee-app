@@ -16,7 +16,7 @@ const eventos = readdirSync(pasta)
   .map((arquivo) => ({ arquivo, schema: lerJson(arquivo) }));
 
 const ajv = new Ajv({ strict: true, allErrors: true });
-addFormats(ajv);
+addFormats.default(ajv);
 ajv.addSchema([envelope, ...eventos.map((e) => e.schema)]);
 const validador = (schema: Json) => {
   const validar = ajv.getSchema(schema.$id);

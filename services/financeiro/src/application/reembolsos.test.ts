@@ -70,7 +70,7 @@ describe('reembolsarGasto', () => {
       ok: false,
       error: 'gasto-pago-pela-caixinha',
     });
-    expect(await reembolsar({ perfis: ['participante'] }, 'do-bolso')).toEqual({
+    expect(await reembolsar({ perfis: [] }, 'do-bolso')).toEqual({
       ok: false,
       error: 'sem-permissao',
     });
@@ -79,7 +79,7 @@ describe('reembolsarGasto', () => {
 
   it('refuses someone other than the gestor before looking for the gasto', async () => {
     const { reembolsar } = inMemory();
-    expect(await reembolsar({ perfis: ['participante'] }, 'nao-existe')).toEqual({
+    expect(await reembolsar({ perfis: [] }, 'nao-existe')).toEqual({
       ok: false,
       error: 'sem-permissao',
     });

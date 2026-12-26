@@ -1,6 +1,6 @@
 # 0011. Acesso desativado
 
-- Status: Aceito
+- Status: Aceito; nome da rota substituído por 0016
 - Data: 2026-10-25
 
 ## Contexto
@@ -9,7 +9,7 @@ O acesso de uma pessoa ao FACOFFEE é desativado pelo gestor ou a pedido da pró
 
 Forças em jogo:
 
-- O Passaporte UFMS é o Keycloak da universidade, compartilhado com outros sistemas: o FACOFFEE não pode desativar a conta da pessoa nele, e o token continua válido.
+- O login da universidade é um Keycloak compartilhado com outros sistemas: o FACOFFEE não pode desativar a conta da pessoa nele, e o token continua válido.
 - Pelo [ADR 0007](0007-api-gateway.md), só o gateway barra requisições; os serviços confiam nos headers de identidade e não guardam quem está desativado, exceto o contexto Usuário.
 - Pelo [ADR 0008](0008-dados-do-usuario-logado.md), banco e outbox entram no serviço Usuário quando ele publicar *Usuário desativado*.
 
@@ -17,7 +17,7 @@ Forças em jogo:
 
 Complementa os ADRs 0007 e 0008, sem substituí-los.
 
-**Comando**: `POST /api/usuario/<id>/desativacao`. Aceito se quem pede é gestor ou é a própria pessoa (`<id>` igual a `X-User-Id`); senão, 403. Desativar quem já está desativado não publica de novo.
+**Comando**: `POST /api/usuario/<id>/desativacao` (substituído pelo [ADR 0016](0016-nomenclatura-das-rotas-http.md): `/desativar`). Aceito se quem pede é gestor ou é a própria pessoa (`<id>` igual a `X-User-Id`); senão, 403. Desativar quem já está desativado não publica de novo.
 
 **Persistência**: o serviço Usuário ganha banco, outbox e relay do [template](0005-template-de-servico.md). A tabela `usuarios_desativados` guarda o id e o instante da desativação; o evento entra no outbox na mesma transação. Sem consumidor: o contexto não consome eventos.
 
@@ -29,7 +29,7 @@ Ganhos:
 
 - O bloqueio vale para todas as rotas, de todos os contextos, sem que Participação e Financeiro guardem quem está desativado.
 - O efeito é imediato, sem esperar o token expirar.
-- A conta no Passaporte UFMS não é tocada.
+- A conta da pessoa na universidade não é tocada.
 
 Custos:
 
@@ -39,4 +39,4 @@ Custos:
 Riscos:
 
 - Se o serviço Usuário cair, nenhuma requisição passa (falha fechada).
-- Ainda não há reativação: quem foi desativado só volta por intervenção no banco.
+- Ainda não há reativação: quem foi desativado só volta por intervenção no banco (resolvido pelo [ADR 0013](0013-reativacao-do-acesso.md)).

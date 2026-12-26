@@ -23,11 +23,11 @@ const app = (deps: Partial<ApiDependencies> = {}) =>
     },
     listar: async (solicitante) =>
       solicitante.perfis.includes('gestor')
-        ? ok([{ id: ativo, nome: 'João', email: 'joao@ufms.br', desativado: false }])
+        ? ok([{ id: ativo, nome: 'João', email: 'joao@facoffee.local', desativado: false }])
         : fail('sem-permissao'),
     contato: async (id) =>
-      id === ativo ? { id: ativo, nome: 'João', email: 'joao@ufms.br' } : undefined,
-    gestores: async () => [{ id: ativo, nome: 'João', email: 'joao@ufms.br' }],
+      id === ativo ? { id: ativo, nome: 'João', email: 'joao@facoffee.local' } : undefined,
+    gestores: async () => [{ id: ativo, nome: 'João', email: 'joao@facoffee.local' }],
     reativar: async (solicitante, usuarioId) =>
       !solicitante.perfis.includes('gestor')
         ? fail('sem-permissao')
@@ -46,14 +46,14 @@ describe('GET /eu', () => {
         'x-user-id': 'user-1',
         'x-user-roles': 'default-roles-facoffee,gestor,participante',
         'x-user-name': 'Jo%C3%A3o%20Caf%C3%A9',
-        'x-user-email': 'joao%40ufms.br',
+        'x-user-email': 'joao%40facoffee.local',
       },
     });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
       id: 'user-1',
       nome: 'João Café',
-      email: 'joao@ufms.br',
+      email: 'joao@facoffee.local',
       perfis: ['gestor'],
     });
   });
@@ -83,13 +83,16 @@ describe('POST /:id/desativar', () => {
   });
 
   it('204 when the usuário deactivates their own access', async () => {
-    expect((await post(ativo, { 'x-user-id': ativo, 'x-user-roles': 'participante' })).status).toBe(
-      204,
-    );
+    expect(
+      (await post(ativo, { 'x-user-id': ativo, 'x-user-roles': 'default-roles-facoffee' })).status,
+    ).toBe(204);
   });
 
   it('403 when someone who is not gestor deactivates someone else', async () => {
-    const response = await post(ativo, { 'x-user-id': 'user-2', 'x-user-roles': 'participante' });
+    const response = await post(ativo, {
+      'x-user-id': 'user-2',
+      'x-user-roles': 'default-roles-facoffee',
+    });
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error: 'sem-permissao' });
   });
@@ -123,12 +126,12 @@ describe('GET /acesso', () => {
       headers: {
         'x-user-id': ativo,
         'x-user-name': 'Jo%C3%A3o',
-        'x-user-email': 'joao%40ufms.br',
+        'x-user-email': 'joao%40facoffee.local',
         'x-user-roles': 'default-roles-facoffee,gestor',
       },
     });
     expect(registrados).toEqual([
-      { id: ativo, nome: 'João', email: 'joao@ufms.br', perfis: ['gestor'] },
+      { id: ativo, nome: 'João', email: 'joao@facoffee.local', perfis: ['gestor'] },
     ]);
   });
 
@@ -152,13 +155,13 @@ describe('GET /', () => {
     });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual([
-      { id: ativo, nome: 'João', email: 'joao@ufms.br', desativado: false },
+      { id: ativo, nome: 'João', email: 'joao@facoffee.local', desativado: false },
     ]);
   });
 
   it('403 for someone who is not gestor and 401 without the gateway identity', async () => {
     const response = await app().request('/', {
-      headers: { 'x-user-id': 'user-2', 'x-user-roles': 'participante' },
+      headers: { 'x-user-id': 'user-2', 'x-user-roles': 'default-roles-facoffee' },
     });
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error: 'sem-permissao' });
@@ -170,7 +173,9 @@ describe('GET /contato/gestor', () => {
   it('nome and e-mail of the gestores, without identity: internal to Notificação', async () => {
     const response = await app().request('/contato/gestor');
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual([{ id: ativo, nome: 'João', email: 'joao@ufms.br' }]);
+    expect(await response.json()).toEqual([
+      { id: ativo, nome: 'João', email: 'joao@facoffee.local' },
+    ]);
   });
 
   it('404 for a request through the gateway, which always sends X-User-Id', async () => {
@@ -185,7 +190,11 @@ describe('GET /contato/:id', () => {
   it('nome and e-mail of one usuário, without identity: internal to Notificação', async () => {
     const response = await app().request(`/contato/${ativo}`);
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ id: ativo, nome: 'João', email: 'joao@ufms.br' });
+    expect(await response.json()).toEqual({
+      id: ativo,
+      nome: 'João',
+      email: 'joao@facoffee.local',
+    });
   });
 
   it('404 for an unknown usuário or an id that is not a uuid', async () => {
@@ -213,7 +222,7 @@ describe('POST /:id/reativar', () => {
   it('403 when someone who is not gestor reactivates', async () => {
     const response = await post(desativado, {
       'x-user-id': 'user-2',
-      'x-user-roles': 'participante',
+      'x-user-roles': 'default-roles-facoffee',
     });
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ error: 'sem-permissao' });

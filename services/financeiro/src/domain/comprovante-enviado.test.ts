@@ -15,8 +15,8 @@ const contrato = (type: string) =>
   ).examples[0];
 const enviado = contrato('finance.receipt-sent');
 
-const participante = { id: enviado.payload.participantId, perfis: ['participante'] };
-const gestor = { id: 'gestor-1', perfis: ['participante', 'gestor'] };
+const participante = { id: enviado.payload.participantId, perfis: [] };
+const gestor = { id: 'gestor-1', perfis: ['gestor'] };
 const agora = new Date(enviado.occurredAt);
 const contexto = { pagamentoId: 'pagamento-1', eventId: 'evento-1', agora };
 const pedido = (valorConfirmadoEmCentavos: number, comprovanteId = 'arquivo-1') => ({

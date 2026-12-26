@@ -5,7 +5,7 @@ import type { Perfil } from '../../domain/usuario.js';
 const instant = (name: string) => timestamp(name, { withTimezone: true });
 
 /**
- * Usuários registered on their first access; nome, email and perfis follow the Passaporte UFMS as
+ * Usuários registered on their first access; nome, email and perfis follow the university login as
  * of the latest access (ADR 0012, 0031).
  */
 export const usuarios = pgTable('usuarios', {

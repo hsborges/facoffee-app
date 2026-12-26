@@ -39,20 +39,17 @@ export const outroMes = (mes: string, meses: number) => {
   return dia.toISOString().slice(0, 7);
 };
 
-const mesesEmCampoGrande = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Campo_Grande',
+const mesesEmBrasilia = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo',
   year: 'numeric',
   month: '2-digit',
 });
 
-/** The month `AAAA-MM` of an instant in Campo Grande, where the copa is (ADR 0015). */
-export const mesEmCampoGrande = (instante: Date) => mesesEmCampoGrande.format(instante);
+/** The month `AAAA-MM` of an instant in Brasília, whose time the rules follow (ADR 0039). */
+export const mesEmBrasilia = (instante: Date) => mesesEmBrasilia.format(instante);
 
-// Days turn at midnight in Campo Grande, where the copa is (ADR 0015).
-const datas = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Campo_Grande' });
-
-/** The day of an instant (ISO 8601) in Campo Grande: `20/11/2026`. */
-export const dataEmCampoGrande = (instante: string) => datas.format(new Date(instante));
+/** The day of an instant (ISO 8601) in the time zone of the browser (ADR 0039): `20/11/2026`. */
+export const dataLocal = (instante: string) => new Date(instante).toLocaleDateString('pt-BR');
 
 /** Initials of the first and the last name, for the avatar: `Ana Maria Souza` is `AS`. */
 export const iniciais = (nome: string) => {

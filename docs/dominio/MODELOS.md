@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Escopo** | Divisão de custos da copa da FACOM |
+| **Escopo** | Divisão de custos da copa da Faculdade de Computação (FACOM) |
 | **Sistema** | FACOFFEE |
-| **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software (2026/2) |
-| **Versão** | 2.15 |
-| **Data** | 2026-10-28 |
+| **Disciplina** | Técnicas Avançadas de Desenvolvimento de Software |
+| **Versão** | 2.17 |
+| **Data** | 2026-12-26 |
 | **Status** | Aprovado |
-| **Base** | [Glossário da Linguagem Ubíqua](GLOSSARIO.md) (versão 2.10) e arquitetura do FACOFFEE ([arquitetura/visao-geral.png](../arquitetura/visao-geral.png)) |
+| **Base** | [Glossário da Linguagem Ubíqua](GLOSSARIO.md) (versão 2.11) |
 
 ## Propósito
 
@@ -18,7 +18,7 @@ Este documento representa o domínio descrito no glossário de três formas:
 2. **[Event Storming](#2-event-storming)**: mostra o que acontece no domínio, quem provoca cada acontecimento e quais regras reagem a ele.
 3. **[Contextos delimitados](#3-contextos-delimitados)**: mostra como o domínio está dividido no FACOFFEE e quais eventos passam de um contexto para outro.
 
-Os modelos usam apenas termos do glossário. A exceção é a seção 3, que também nomeia contextos da arquitetura cujos termos não estão no glossário (Usuário e Notificação). Os diagramas estão em [Mermaid](https://mermaid.js.org/) e aparecem renderizados no GitHub, no GitLab e em editores com suporte a Mermaid.
+Os modelos usam apenas termos do glossário. A exceção são as seções 2 e 3, que também nomeiam os contextos Usuário e Notificação, cujos termos não estão no glossário. Os diagramas estão em [Mermaid](https://mermaid.js.org/) e aparecem renderizados no GitHub, no GitLab e em editores com suporte a Mermaid.
 
 ## 1. Mapa conceitual
 
@@ -28,7 +28,7 @@ O mapa conceitual mostra os conceitos do domínio e as relações entre eles. Ca
 %%{init: {"theme": "neutral"}}%%
 flowchart TB
 
-    Gestor(["Gestor"]) -- "é um papel de" --> Participante(["Participante"])
+    Gestor(["Gestor"]) -- "também pode ser" --> Participante(["Participante"])
     Gestor -- "define" --> ValorDaCota(["Valor da cota"])
 
     Participante -- "escolhe" --> TipoDeCota(["Tipo de cota"])
@@ -56,10 +56,10 @@ flowchart TB
     Saldo -- "quando não basta, leva a um" --> Complemento
 
     Participante -- "paga" --> Gasto(["Gasto"])
-    Compra(["Compra"]) -- "é um tipo de" --> Gasto
+    Compra(["Compra"]) -- "é um" --> Gasto
     Gasto -- "tem" --> Nota(["Nota"])
     Gasto -- "tem um" --> TipoDeGasto(["Tipo de gasto"])
-    Gasto -- "sai da" --> Caixinha
+    Gasto -- "pago pela caixinha sai da" --> Caixinha
     Gasto -- "pago do próprio bolso gera" --> Reembolso(["Reembolso"])
     Reembolso -- "sai da" --> Caixinha
 ```
@@ -76,21 +76,21 @@ flowchart TB
 
 | Decisão | Motivo no glossário |
 |---|---|
-| **Gestor** é um papel de **Participante**. | O gestor também é um participante, com tipo de cota e cotas. |
+| O **Gestor** também pode ser **Participante**, mas não precisa. | Gestor é quem organiza a divisão dos custos. Só tem tipo de cota e cotas se pedir a entrada, como os demais. |
 | **Pendente**, **Saldo da caixinha** e **Consumo** aparecem como conceitos. | São termos do glossário. Pendente e Saldo da caixinha são calculados a partir de outros conceitos; o Consumo não é medido nem anotado. |
 | **Nota** e **Reembolso** ligam-se a **Gasto**, não só a Compra. | O reembolso cobre qualquer gasto pago do próprio bolso: compra, conserto, manutenção ou reposição. |
-| **Compra** é um tipo de **Gasto**. | O gasto inclui compras de itens, além de conserto, manutenção e reposição. |
+| A **Compra** é um dos gastos da copa, não um **Tipo de gasto**. | O gasto inclui compras de itens, além de conserto, manutenção e reposição. |
 | **Gasto** tem um **Tipo de gasto**, não uma lista de itens. | Basta o valor total da nota; o tipo permite mostrar quanto saiu com cada coisa. |
 | Um gasto pago do próprio bolso só sai da caixinha no **Reembolso**. | Assim o mesmo dinheiro não sai da caixinha duas vezes: uma no gasto e outra no reembolso. |
 | **Cota** e **Complemento** são quitados por pagamento ou abatidos do **Crédito**. | O crédito é abatido automaticamente; para o participante deixar de estar pendente, basta a cota ou o complemento ser pago ou abatido. |
 | O **Pagamento** pertence ao participante cujas cotas ele quita, não a quem entregou o dinheiro. | Às vezes alguém paga pelo outro; quem entregou não é guardado, e o nome no comprovante basta para o gestor conferir. Se alguém paga por mais de uma pessoa, o gestor registra um pagamento para cada uma. |
-| O **Comprovante** enviado pelo participante só vira **Pagamento** quando o gestor confirma. | O gestor continua conferindo o comprovante, como faz hoje; o participante só deixa de depender dele para registrar o envio. |
+| O **Comprovante** enviado pelo participante só vira **Pagamento** quando o gestor confirma. | O gestor continua conferindo o comprovante; o participante só deixa de depender dele para registrar o envio. |
 | **Participante** e **Cota** são tratados em dois contextos. | Em Participação importa se a pessoa participa e com qual tipo de cota; em Financeiro importa o que ela deve, o que foi quitado e o que tem de crédito. |
 | O mapa mostra só as relações essenciais. | Ações do gestor, como receber pagamentos, solicitar complementos e fazer reembolsos, estão no glossário e no [Event Storming](#2-event-storming). |
 
 ## 2. Event Storming
 
-O Event Storming foi enxugado para ter apenas os eventos que mudam algo no domínio. Situações que podem ser calculadas a partir desses eventos, como o crédito, as pendências e o saldo da caixinha, aparecem como leituras.
+O Event Storming tem só os eventos que mudam algo no domínio. Situações que podem ser calculadas a partir desses eventos, como o crédito, as pendências e o saldo da caixinha, aparecem como leituras.
 
 ### Legenda
 
@@ -118,7 +118,7 @@ flowchart LR
     A4["👤 Gestor, ou participante a pedido"] --> C4["▶ Desativar acesso"] --> X1["⚡ Usuário desativado (Usuário)"] --> P1["⚙ Quando o acesso é desativado, encerrar a participação"] --> G3
 ```
 
-O acesso é desativado pelo gestor ou a pedido do próprio participante, no contexto Usuário. Em qualquer caso, a participação termina. Retornar é pedir a entrada de novo. As regras de troca, saída e retorno estão no agregado [Participante (Participação)](#agregados).
+O acesso é desativado pelo gestor ou a pedido do próprio participante, no contexto Usuário. Em qualquer caso, a participação termina. Retornar é pedir a entrada de novo. O agregado [Participante (Participação)](#agregados) garante as regras de troca, saída e retorno.
 
 ### 2.2 Cobrança e pagamento
 
@@ -143,13 +143,13 @@ flowchart LR
 
 A cota passa a ser devida em Participação, que sabe o tipo de cota do participante naquele mês. Quem entra durante o mês também deve a cota daquele mês. Financeiro recebe o evento *Cota devida* com o valor e passa a cobrá-la.
 
-O pagamento é sempre recebido pelo gestor, no agregado Participante (Financeiro) de quem tem as cotas quitadas: diretamente, com o dinheiro ou o comprovante entregue pelo participante ou por outra pessoa em nome dele, ou ao confirmar o comprovante que o participante enviou ([ADR 0030](../adr/0030-pagamento-iniciado-pelo-participante.md)). O comprovante enviado fica a confirmar e não conta como pagamento; enquanto isso, o participante pode editar o valor e o arquivo ou cancelar o envio. O gestor analisa cada comprovante uma vez só: ao confirmar, pode corrigir o valor, e vale o valor confirmado; ao recusar, informa o motivo, que o participante vê.
+O pagamento é sempre recebido pelo gestor, no agregado Participante (Financeiro) de quem tem as cotas quitadas: diretamente, com o dinheiro ou o comprovante entregue pelo participante ou por outra pessoa em nome dele, ou ao confirmar o comprovante que o participante enviou. O comprovante enviado fica a confirmar e não conta como pagamento; enquanto isso, o participante pode editar o valor e o arquivo ou cancelar o envio. O gestor analisa cada comprovante uma vez só: ao confirmar, pode corrigir o valor, e vale o valor confirmado; ao recusar, informa o motivo, que o participante vê.
 
-O gestor é avisado de cada comprovante enviado, com quem enviou e o valor, e o participante é avisado da análise: da confirmação, pelo aviso de *Pagamento recebido*, com o valor confirmado, e da recusa, com o valor e o motivo ([ADR 0031](../adr/0031-avisos-do-comprovante-enviado.md)). Editar e cancelar não geram aviso.
+O gestor é avisado de cada comprovante enviado, com quem enviou e o valor, e o participante é avisado da análise: da confirmação, pelo aviso de *Pagamento recebido*, com o valor confirmado, e da recusa, com o valor e o motivo. Editar e cancelar não geram aviso.
 
 O crédito é abatido automaticamente: cada nova cota ou parte de complemento consome primeiro o crédito do participante, sem comando de ninguém.
 
-Os pendentes são lembrados sem o gestor ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md)). Quando a cota do mês entra na leitura *Crédito e pendentes* e o participante fica pendente, ele é avisado da cota devida; quem tem a cota abatida do crédito não é. A partir do dia 10, cada participante ativo pendente é lembrado uma vez no mês. Cada um é avisado só da própria situação, e lembrar não gera evento.
+Os pendentes são lembrados sem o gestor. Quando a cota do mês entra na leitura *Crédito e pendentes* e o participante fica pendente, ele é avisado da cota devida; quem tem a cota abatida do crédito não é. A partir do dia 10, cada participante ativo pendente é lembrado uma vez no mês. Cada um é avisado só da própria situação, e lembrar não gera evento.
 
 ### 2.3 Gastos
 
@@ -187,12 +187,11 @@ O complemento é dividido entre todos os participantes ativos no momento da soli
 %%{init: {"theme": "neutral"}}%%
 flowchart LR
 
-    P1["⚙ Todo início de ano"] --> C1["▶ Definir valor da cota"]
-    R1["👁 Gastos do ano anterior (Financeiro)"] --> A1["👤 Gestor"] --> C1
-    C1 --> G1["▣ Tipo de cota (Participação)"] --> E1["⚡ Valor da cota definido"]
+    R1["👁 Gastos do ano anterior e do ano atual (Financeiro)"] --> A1["👤 Gestor, antes de o ano começar"] --> C1["▶ Definir valor da cota"] --> G1["▣ Tipo de cota (Participação)"] --> E1["⚡ Valor da cota definido"]
+    P1["⚙ Todo início de ano, repetir o valor que o gestor não definiu"] --> G1
 ```
 
-O gestor consulta os gastos do ano anterior em Financeiro e define o valor em Participação. Os participantes veem as mesmas leituras, *Gastos do ano anterior* e *Valores da cota*, para entender de onde vem o valor. Nenhum contexto consulta o outro diretamente. Se o gestor não define o valor de um tipo de cota até o início do ano, a política repete o valor do ano anterior e publica *Valor da cota definido*.
+O gestor consulta em Financeiro os gastos do ano atual, até agora, e os do ano anterior, e define o valor em Participação, antes de o ano começar; no primeiro ano de uso, a qualquer momento. Os participantes veem as mesmas leituras, *Gastos do ano anterior* e *Valores da cota*, para entender de onde vem o valor. Nenhum contexto consulta o outro diretamente. Se o gestor não define o valor de um tipo de cota até o início do ano, a política repete o valor do ano anterior e publica *Valor da cota definido*.
 
 ### Eventos
 
@@ -200,7 +199,7 @@ A coluna **Publicado para** indica quais contextos recebem o evento. Os eventos 
 
 | # | Evento | O que aconteceu | Contexto e agregado | Gatilho | Publicado para |
 |---|---|---|---|---|---|
-| 1 | **Valor da cota definido** | O gestor definiu o valor de cada tipo de cota para o ano. | Participação: Tipo de cota | Início do ano | Notificação |
+| 1 | **Valor da cota definido** | O gestor definiu o valor de um tipo de cota para um ano, ou a política repetiu o do ano anterior. | Participação: Tipo de cota | *Definir valor da cota* ou início do ano | Notificação |
 | 2 | **Participante entrou** | Uma pessoa passou a participar, pela primeira vez ou retornando, com um tipo de cota. | Participação: Participante | *Pedir entrada e escolher tipo de cota* | Financeiro |
 | 3 | **Tipo de cota trocado** | O participante mudou de só café para completa, ou o contrário. | Participação: Participante | *Trocar tipo de cota* | *interno* |
 | 4 | **Participante saiu** | O participante pediu a saída ou teve o acesso desativado. | Participação: Participante | *Pedir saída* ou *Usuário desativado* | Financeiro |
@@ -226,48 +225,49 @@ O contexto Participação também recebe um evento do contexto Usuário:
 | **Saldo da caixinha** | Financeiro | Pagamentos recebidos menos gastos pagos pela caixinha e reembolsos feitos. | O gestor, para decidir se precisa pedir complemento; os participantes, para acompanhar. |
 | **Caixinha do ano** | Financeiro | Saldo da caixinha no início do ano, pagamentos recebidos no ano, o que saiu no ano por tipo de gasto (gastos pagos pela caixinha e reembolsos feitos) e o saldo no fim do ano, que é o do início mais o que entrou menos o que saiu. | Todos os participantes, para acompanhar quanto entrou, quanto saiu com cada coisa e quanto sobrou. Mostra só totais, sem a situação de ninguém. |
 | **Gastos do ano anterior** | Financeiro | Soma dos gastos feitos no ano anterior, no total e por tipo de gasto. | O gestor, para definir o valor da cota; todos os participantes, para entender de onde vem o valor de cada tipo de cota. Mostra só totais, sem a situação de ninguém. |
+| **Gastos do ano atual** | Financeiro | Soma dos gastos feitos no ano atual, até agora, contados como os do ano anterior. | O gestor, para definir o valor da cota do ano seguinte. |
 | **Valores da cota** | Participação | O valor de cada tipo de cota no ano atual, ou num ano pedido. | Todos os participantes, para saber quanto custa cada tipo de cota e compará-lo com os gastos do ano anterior; o gestor, para ver o que já definiu para o ano seguinte. |
 | **Comprovantes enviados** | Financeiro | Os comprovantes enviados pelos participantes, com a situação de cada um: a confirmar, confirmado (com o valor confirmado) ou recusado (com o motivo). | O gestor, só os a confirmar, para analisar; o participante, só os próprios, para acompanhar. |
 | **Participantes ativos** | Financeiro | Quem entrou e ainda não saiu, segundo os eventos de Participação. | O complemento, para ser dividido em partes iguais. |
-| **Participantes** | Participação | Quem já participou, se participa agora e com qual tipo de cota no mês atual, com a troca que ainda espera o mês seguinte. | Só o gestor, para saber quem participa e com qual tipo de cota (RN-PAR-17). |
+| **Participantes** | Participação | Quem já participou, se participa agora e com qual tipo de cota no mês atual, com a troca que ainda espera o mês seguinte. | Só o gestor, para saber quem participa e com qual tipo de cota. |
 
 ### Agregados
 
-| Agregado | Contexto | O que reúne | Regras que garante ([docs/requisitos/](../requisitos/README.md)) |
-|---|---|---|---|
-| **Participante** | Participação | Situação, tipo de cota e cotas devidas | [RN-PAR-05](../requisitos/participacao/trocar-tipo-de-cota.md#rn-par-05-a-troca-de-tipo-só-vale-a-partir-do-mês-seguinte), [RN-PAR-09](../requisitos/participacao/dever-a-cota-do-mes.md#rn-par-09-a-cota-é-devida-todo-início-de-mês-enquanto-a-pessoa-participa), [RN-PAR-11](../requisitos/participacao/dever-a-cota-do-mes.md#rn-par-11-o-valor-da-cota-é-o-do-tipo-de-cota-do-participante-naquele-mês-conforme-o-valor-do-ano), [RN-PAR-12](../requisitos/participacao/dever-a-cota-do-mes.md#rn-par-12-depois-de-devida-a-cota-não-muda), [RN-PAR-07](../requisitos/participacao/sair-da-copa.md#rn-par-07-deixa-de-participar-quem-pede-a-saída), [RN-PAR-08](../requisitos/participacao/sair-da-copa.md#rn-par-08-o-acesso-desativado-encerra-a-participação) |
-| **Tipo de cota** | Participação | Valor de cada ano | [RN-PAR-13](../requisitos/participacao/definir-o-valor-da-cota.md#rn-par-13-só-o-gestor-define-o-valor-da-cota), [RN-PAR-14](../requisitos/participacao/definir-o-valor-da-cota.md#rn-par-14-o-valor-da-cota-não-muda-durante-o-ano), [RN-PAR-15](../requisitos/participacao/definir-o-valor-da-cota.md#rn-par-15-sem-definição-até-o-início-do-ano-repete-se-o-valor-do-ano-anterior) |
-| **Participante** | Financeiro | Cotas devidas, pagamentos, partes de complementos e crédito | [RN-FIN-15](../requisitos/financeiro/credito-e-pendentes.md#rn-fin-15-o-que-for-pago-a-mais-vira-crédito), [RN-FIN-16](../requisitos/financeiro/credito-e-pendentes.md#rn-fin-16-o-crédito-abate-automaticamente-as-próximas-cotas-e-complementos), [RN-FIN-17](../requisitos/financeiro/credito-e-pendentes.md#rn-fin-17-pendente-é-quem-tem-cota-ou-complemento-não-pago-nem-abatido-sem-multa-nem-juros), [RN-FIN-18](../requisitos/financeiro/credito-e-pendentes.md#rn-fin-18-crédito-e-pendência-continuam-valendo-na-saída-e-no-retorno) |
-| **Comprovante enviado** | Financeiro | Valor informado, arquivo e situação | [RN-FIN-07](../requisitos/financeiro/enviar-comprovante.md#rn-fin-07-comprovante-a-confirmar-não-é-pagamento), [RN-FIN-08](../requisitos/financeiro/enviar-comprovante.md#rn-fin-08-o-gestor-confirma-ou-recusa-o-comprovante-enviado-uma-vez-só), [RN-FIN-09](../requisitos/financeiro/enviar-comprovante.md#rn-fin-09-ao-confirmar-o-gestor-recebe-o-pagamento-e-vale-o-valor-confirmado), [RN-FIN-10](../requisitos/financeiro/enviar-comprovante.md#rn-fin-10-a-recusa-tem-motivo-que-o-participante-vê), [RN-FIN-11](../requisitos/financeiro/enviar-comprovante.md#rn-fin-11-enquanto-a-confirmar-o-participante-edita-ou-cancela-o-envio-depois-não), [RN-FIN-12](../requisitos/financeiro/enviar-comprovante.md#rn-fin-12-o-gestor-só-confirma-o-arquivo-que-conferiu) |
-| **Caixinha** | Financeiro | Gastos e reembolsos | [RN-FIN-22](../requisitos/financeiro/registrar-gasto-e-reembolsar.md#rn-fin-22-todo-gasto-tem-um-só-tipo-de-gasto), [RN-FIN-23](../requisitos/financeiro/registrar-gasto-e-reembolsar.md#rn-fin-23-todo-gasto-tem-nota-com-o-valor-total), [RN-FIN-24](../requisitos/financeiro/registrar-gasto-e-reembolsar.md#rn-fin-24-gasto-pago-do-próprio-bolso-gera-reembolso-e-só-sai-da-caixinha-no-reembolso), [RN-FIN-25](../requisitos/financeiro/registrar-gasto-e-reembolsar.md#rn-fin-25-só-o-gestor-reembolsa-uma-vez-por-gasto), [RN-FIN-30](../requisitos/financeiro/acompanhar-a-caixinha.md#rn-fin-30-todo-pagamento-entra-na-caixinha-todo-gasto-e-todo-reembolso-saem-dela) |
-| **Complemento** | Financeiro | Valor total e valor por participante | [RN-FIN-27](../requisitos/financeiro/solicitar-complemento.md#rn-fin-27-só-o-gestor-solicita-o-complemento-quando-o-saldo-da-caixinha-não-basta), [RN-FIN-28](../requisitos/financeiro/solicitar-complemento.md#rn-fin-28-o-complemento-é-dividido-em-partes-iguais-entre-os-participantes-ativos-no-momento-inclusive-os-pendentes), [RN-FIN-29](../requisitos/financeiro/solicitar-complemento.md#rn-fin-29-quem-entra-depois-da-solicitação-não-deve-parte-quem-sai-depois-continua-devendo-a-sua) |
+| Agregado | Contexto | O que reúne |
+|---|---|---|
+| **Participante** | Participação | Situação, tipo de cota e cotas devidas |
+| **Tipo de cota** | Participação | Valor de cada ano |
+| **Participante** | Financeiro | Cotas devidas, pagamentos, partes de complementos e crédito |
+| **Comprovante enviado** | Financeiro | Valor informado, arquivo e situação |
+| **Caixinha** | Financeiro | Gastos e reembolsos |
+| **Complemento** | Financeiro | Valor total e valor por participante |
 
 ### Decisões do modelo enxuto
 
 | Decisão | Efeito |
 |---|---|
-| Início do mês e início do ano são gatilhos de política, não eventos. | Saíram *Mês iniciado* e *Ano iniciado*. No FACOFFEE, quem dispara esses gatilhos é o agendador, um processo agendado na rede interna que chama Participação. |
-| Crédito, pendência e saldo da caixinha são leituras calculadas. | Saíram os eventos de quitação, de crédito e de entrada e saída de dinheiro da caixinha. |
+| Início do mês e início do ano são gatilhos de política, não eventos. | Não há os eventos *Mês iniciado* e *Ano iniciado*. |
+| Crédito, pendência e saldo da caixinha são leituras calculadas. | Não há eventos de quitação, de crédito nem de entrada e saída de dinheiro da caixinha. |
 | O crédito é abatido automaticamente. | Não existem os eventos *Crédito abatido* e *Cota quitada*; a quitação aparece na leitura *Crédito e pendentes*. |
-| O pagamento adiantado vira crédito, abatido mês a mês. | A regra de saída ("os meses pagos adiantado viram crédito") passa a acontecer sozinha. |
-| Retornar é entrar de novo. | Saiu *Participante retornou*. |
-| A compra é um tipo de gasto. | *Compra feita* e *Gasto pago* viraram um só evento: *Gasto feito*. |
-| O complemento já define a parte de cada participante. | *Complemento solicitado* e *Complemento devido* viraram um só evento. |
+| O pagamento adiantado vira crédito, abatido mês a mês. | A regra de saída ("os meses pagos adiantado viram crédito") acontece sozinha. |
+| Retornar é entrar de novo. | Não há o evento *Participante retornou*. |
+| A compra é um dos gastos da copa. | Um só evento, *Gasto feito*, vale para compra, conserto, manutenção e reposição. |
+| O complemento já define a parte de cada participante. | Um só evento, *Complemento solicitado*, leva a parte de cada um; não há *Complemento devido*. |
 | Só a confirmação do comprovante enviado mexe no dinheiro. | Confirmar gera *Pagamento recebido*, o mesmo evento do pagamento recebido diretamente. *Comprovante enviado* e *Comprovante recusado* só avisam o gestor e o participante; editar e cancelar comprovante não geram evento. |
-| Lembrar um pendente não muda nada no domínio. | Saiu *Pendente cobrado*. Lembrar os pendentes é uma política de Notificação sobre a leitura *Crédito e pendentes* ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md)). |
+| Lembrar um pendente não muda nada no domínio. | Não há o evento *Pendente cobrado*. Lembrar os pendentes é uma política de Notificação sobre a leitura *Crédito e pendentes*. |
 | A desativação do acesso acontece no contexto Usuário, mas tem efeito em Participação. | *Usuário desativado* vem do contexto Usuário e é traduzido em *Participante saiu*. |
 | Só vai para outros contextos o evento que alguém usa. | *Tipo de cota trocado* e *Gasto feito* ficam internos. *Cota devida* já leva o valor do tipo de cota, e o saldo da caixinha é calculado no próprio Financeiro. |
 
 ## 3. Contextos delimitados
 
-O FACOFFEE divide o domínio em três contextos de negócio e usa um contexto de apoio. O diagrama completo da arquitetura está em [arquitetura/visao-geral-v2.png](../arquitetura/visao-geral-v2.png).
+O FACOFFEE divide o domínio em três contextos de negócio e usa um contexto de apoio.
 
 | Contexto | Tipo | Responsabilidade | Termos do glossário |
 |---|---|---|---|
 | **Participação** | Negócio | Quem participa, com qual tipo de cota, quanto vale cada tipo e quais cotas são devidas a cada mês. | Participante, Gestor, Tipo de cota, Valor da cota, Cota |
-| **Financeiro** | Negócio | O dinheiro: pagamentos, crédito, pendências, complementos, gastos, reembolsos e caixinha. | Pagamento, Comprovante, Crédito, Pendente, Complemento, Caixinha, Saldo da caixinha, Gasto, Tipo de gasto, Compra, Nota, Reembolso |
-| **Usuário** | Negócio | O acesso das pessoas ao FACOFFEE, autenticadas pelo Passaporte UFMS (Keycloak). | — |
-| **Notificação** | Apoio | Os avisos aos participantes, por e-mail e WhatsApp. | — |
+| **Financeiro** | Negócio | O dinheiro: pagamentos, crédito, pendências, complementos, gastos, reembolsos e caixinha. | Pagamento, Chave PIX, Comprovante, Crédito, Pendente, Complemento, Caixinha, Saldo da caixinha, Gasto, Tipo de gasto, Compra, Nota, Reembolso |
+| **Usuário** | Negócio | O acesso das pessoas ao FACOFFEE, autenticadas pelo login da universidade. | — |
+| **Notificação** | Apoio | Os avisos aos participantes, por e-mail (WhatsApp previsto). | — |
 
 ### Mapa de contextos
 
@@ -275,7 +275,7 @@ O FACOFFEE divide o domínio em três contextos de negócio e usa um contexto de
 %%{init: {"theme": "neutral"}}%%
 flowchart LR
 
-    PU["Passaporte UFMS (Keycloak)"] -- "autenticação (OIDC)" --> U["Usuário"]
+    LU["Login da universidade"] -- "autenticação" --> U["Usuário"]
     U -- "Usuário desativado" --> P["Participação"]
     P -- "Participante entrou, Participante saiu, Cota devida" --> F["Financeiro"]
     P -- "Valor da cota definido" --> N["Notificação"]
@@ -284,7 +284,7 @@ flowchart LR
     N -. "consulta pendentes" .-> F
 ```
 
-As setas vão de quem publica para quem consome. As setas tracejadas são consultas: Notificação busca em Usuário o nome e o e-mail de cada participante a avisar ([ADR 0020](../adr/0020-envio-de-e-mails-da-notificacao.md)) e dos gestores ([ADR 0031](../adr/0031-avisos-do-comprovante-enviado.md)) e em Financeiro os participantes ativos pendentes, para avisar a cota devida e lembrá-los ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md)). A dependência entre os contextos de negócio tem uma só direção: Usuário → Participação → Financeiro. Participação traduz *Usuário desativado* para a linguagem do domínio, encerrando a participação. Assim, o termo "usuário" não entra no modelo de Participação.
+As setas vão de quem publica para quem consome. As setas tracejadas são consultas. Em Usuário, Notificação busca o nome e o e-mail dos gestores e de cada participante a avisar; em Financeiro, os participantes ativos pendentes, para avisar a cota devida e lembrá-los. A dependência entre os contextos de negócio tem uma só direção: Usuário → Participação → Financeiro. Participação traduz *Usuário desativado* para a linguagem do domínio, encerrando a participação. Assim, o termo "usuário" não entra no modelo de Participação.
 
 ### Eventos entre contextos
 
@@ -308,17 +308,18 @@ Nenhum no momento.
 | 2.0 | 2026-10-24 | Revisão a partir da arquitetura do FACOFFEE. Nova seção [3. Contextos delimitados](#3-contextos-delimitados), com mapa de contextos e eventos entre contextos. Agregados, eventos e leituras passam a indicar o contexto. O agregado Participante foi dividido entre Participação e Financeiro. O pagamento passa a ser recebido pelo gestor. A desativação do acesso encerra a participação. Nova leitura *Participantes do momento*. O ponto crítico sobre a divisão do complemento foi resolvido (participantes do momento da solicitação) e entrou o ponto crítico sobre a desativação do acesso. |
 | 2.1 | 2026-10-24 | Decisões: o crédito é abatido automaticamente (ponto crítico fechado) e o complemento é dividido entre todos os participantes ativos. A leitura *Participantes do momento* passa a se chamar *Participantes ativos*. O acesso é desativado pelo gestor ou a pedido do participante, e isso encerra a participação (ponto crítico fechado). |
 | 2.2 | 2026-10-24 | O diagrama de classes foi substituído por um [mapa conceitual](#1-mapa-conceitual). Pendente, Saldo da caixinha e Consumo passam a aparecer como conceitos. |
-| 2.3 | 2026-10-24 | Usuário passa a ser contexto de negócio, alinhado à arquitetura e ao [ADR 0001](../adr/0001-arquitetura-servicos.md). O agendador é um processo agendado na rede interna que chama Participação. |
-| 2.4 | 2026-10-25 | Quem entra durante o mês também deve a cota daquele mês. Sem definição do gestor até o início do ano, o valor da cota repete o do ano anterior ([ADR 0017](../adr/0017-gatilhos-de-tempo-do-agendador.md)). |
-| 2.5 | 2026-10-25 | Notificação consulta os contatos em Usuário para enviar os avisos por e-mail ([ADR 0020](../adr/0020-envio-de-e-mails-da-notificacao.md)). |
+| 2.3 | 2026-10-24 | Usuário passa a ser contexto de negócio, alinhado à arquitetura. O agendador é um processo agendado na rede interna que chama Participação. |
+| 2.4 | 2026-10-25 | Quem entra durante o mês também deve a cota daquele mês. Sem definição do gestor até o início do ano, o valor da cota repete o do ano anterior. |
+| 2.5 | 2026-10-25 | Notificação consulta os contatos em Usuário para enviar os avisos por e-mail. |
 | 2.6 | 2026-10-25 | Abertos os pontos críticos 1 (avisar o início da cobrança e lembrar os pendentes, #72) e 2 (pagamento feito por outra pessoa, #74), levantados na [Visão de produto](../produto/VISAO.md). Base atualizada para o glossário 2.4. |
 | 2.7 | 2026-10-26 | Todo gasto tem um tipo de gasto (#73). Nova leitura *Caixinha do mês*, com o que entrou, o que saiu por tipo de gasto e o saldo no início e no fim do mês. Base atualizada para o glossário 2.5. |
 | 2.8 | 2026-10-26 | Decisão: o pagamento pertence ao participante cujas cotas ele quita, mesmo quando outra pessoa paga; um pagamento por participante (ponto crítico 2 fechado, #74). Base atualizada para o glossário 2.6. |
 | 2.9 | 2026-10-26 | A leitura *Gastos do ano anterior* passa a ser por tipo de gasto e serve também aos participantes. Nova leitura *Valores da cota* (Participação), com o valor de cada tipo de cota no ano (#77). |
-| 2.10 | 2026-10-26 | Nova política de Notificação: avisar a cota devida e lembrar os pendentes, a partir da leitura *Crédito e pendentes*, que Notificação consulta em Financeiro ([ADR 0027](../adr/0027-lembrete-aos-pendentes.md)). Ponto crítico 1 fechado (#72). Base atualizada para o glossário 2.7. |
-| 2.11 | 2026-10-26 | O participante envia o próprio comprovante, que o gestor confirma, recebendo o pagamento, ou recusa. Novos comandos *Enviar, editar ou cancelar comprovante*, *Confirmar comprovante* e *Recusar comprovante*, agregado *Comprovante enviado* e leitura *Comprovantes enviados*; *Pagamento recebido* também vem da confirmação, sem mudar o contrato ([ADR 0030](../adr/0030-pagamento-iniciado-pelo-participante.md), #87). Base atualizada para o glossário 2.8. |
-| 2.12 | 2026-10-26 | Novos eventos *Comprovante enviado* e *Comprovante recusado*, de Financeiro para Notificação, com as políticas de avisar o gestor de cada comprovante enviado e o participante da recusa; Notificação consulta os gestores em Usuário ([ADR 0031](../adr/0031-avisos-do-comprovante-enviado.md), #88). Base atualizada para o glossário 2.9. |
-| 2.13 | 2026-10-26 | A coluna *Regras que garante* dos agregados passa a apontar para as regras de negócio em [docs/requisitos/](../requisitos/README.md), por ID, sem repetir o texto ([ADR 0032](../adr/0032-requisitos-rastreaveis-em-bdd.md), #96). Base atualizada para o glossário 2.10. |
-| 2.14 | 2026-10-27 | A leitura *Valores da cota* também responde por um ano pedido, para o gestor ver o que já definiu para o ano seguinte (RN-PAR-16). |
-| 2.15 | 2026-10-28 | Nova leitura *Participantes* (Participação), só para o gestor, com o tipo de cota de cada um (RN-PAR-17, [ADR 0035](../adr/0035-normalizacao-da-api-publica.md)). O diagrama da arquitetura passa à [v2](../arquitetura/visao-geral-v2.png). |
-| 2.16 | 2026-10-29 | A leitura *Caixinha do ano* substitui a *Caixinha do mês*: o que entrou, o que saiu por tipo de gasto e o saldo no início e no fim do ano ([ADR 0036](../adr/0036-caixinha-do-ano.md)). |
+| 2.10 | 2026-10-26 | Nova política de Notificação: avisar a cota devida e lembrar os pendentes, a partir da leitura *Crédito e pendentes*, que Notificação consulta em Financeiro. Ponto crítico 1 fechado (#72). Base atualizada para o glossário 2.7. |
+| 2.11 | 2026-10-26 | O participante envia o próprio comprovante, que o gestor confirma, recebendo o pagamento, ou recusa. Novos comandos *Enviar, editar ou cancelar comprovante*, *Confirmar comprovante* e *Recusar comprovante*, agregado *Comprovante enviado* e leitura *Comprovantes enviados*; *Pagamento recebido* também vem da confirmação, sem mudar o contrato (#87). Base atualizada para o glossário 2.8. |
+| 2.12 | 2026-10-26 | Novos eventos *Comprovante enviado* e *Comprovante recusado*, de Financeiro para Notificação, com as políticas de avisar o gestor de cada comprovante enviado e o participante da recusa; Notificação consulta os gestores em Usuário (#88). Base atualizada para o glossário 2.9. |
+| 2.13 | 2026-10-26 | A coluna *Regras que garante* dos agregados passa a apontar para as regras de negócio por ID, sem repetir o texto (#96). Base atualizada para o glossário 2.10. |
+| 2.14 | 2026-10-27 | A leitura *Valores da cota* também responde por um ano pedido, para o gestor ver o que já definiu para o ano seguinte. |
+| 2.15 | 2026-10-28 | Nova leitura *Participantes* (Participação), só para o gestor, com o tipo de cota de cada um. |
+| 2.16 | 2026-10-29 | A leitura *Caixinha do ano* substitui a *Caixinha do mês*: o que entrou, o que saiu por tipo de gasto e o saldo no início e no fim do ano. |
+| 2.17 | 2026-12-26 | Revisão de coerência. O gestor deixa de ser papel de um participante: também pode ser participante. A compra é um dos gastos, não um tipo de gasto. No mapa conceitual, só o gasto pago pela caixinha sai dela direto. O gestor define o valor da cota antes de o ano começar, e *Valor da cota definido* é de um tipo de cota. Nova leitura *Gastos do ano atual*, para o gestor definir o valor do ano seguinte. Sai a coluna *Regras que garante* dos agregados: é a regra que aponta para o modelo. Os modelos deixam de citar a arquitetura e os ADRs, que partem deles. Base atualizada para o glossário 2.11. |

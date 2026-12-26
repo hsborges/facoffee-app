@@ -1,5 +1,6 @@
 import {
   chamarApi,
+  emReais,
   entrarNoFacoffee,
   expect,
   feito,
@@ -17,7 +18,13 @@ import {
   test,
 } from '../apoio.ts';
 
-type Gasto = { readonly id: string; readonly participanteId: string };
+type Gasto = {
+  readonly id: string;
+  readonly participanteId: string;
+  readonly valorEmCentavos: number;
+  readonly origem: 'caixinha' | 'proprio-bolso';
+  readonly reembolsado: boolean;
+};
 
 test.describe('RF-FIN-04 Registrar gasto e reembolsar', () => {
   test('RN-FIN-24: gasto pago do próprio bolso gera reembolso, e só sai da caixinha no reembolso', {
@@ -100,5 +107,28 @@ test.describe('RF-FIN-04 Registrar gasto e reembolsar', () => {
       await expect(gasto).toHaveAttribute('data-origem', 'proprio-bolso');
       await expect(gasto.getByTestId('reembolsar')).toBeVisible();
     });
+  });
+
+  test('RN-FIN-37: em Gastos, o gestor vê o saldo da caixinha e quanto sobra depois dos reembolsos', async ({
+    browser,
+  }) => {
+    const pessoa = await novoUsuario({ gestor: true });
+    const gestor = await entrarNoFacoffee(browser, pessoa.usuario, 'participante');
+    await pedirEntrada(gestor, pessoa.usuario);
+    await naTelaDoGestor(gestor, pessoa.nome);
+    expect(await registrarGastoPelaApi(gestor, 4590)).toBe(201);
+
+    const saldo = await saldoDaCaixinha(gestor);
+    // Every gasto a reembolsar of the stack, not only the one of this test.
+    const aReembolsar = (await lerApi<Gasto[]>(gestor, '/api/financeiro/gasto'))
+      .filter((gasto) => gasto.origem === 'proprio-bolso' && !gasto.reembolsado)
+      .reduce((soma, gasto) => soma + gasto.valorEmCentavos, 0);
+    expect(aReembolsar).toBeGreaterThanOrEqual(4590);
+
+    await gestor.goto('/gastos');
+    await expect(gestor.getByTestId('saldo-da-caixinha')).toHaveText(emReais(saldo));
+    await expect(gestor.getByTestId('saldo-depois-dos-reembolsos')).toContainText(
+      emReais(saldo - aReembolsar),
+    );
   });
 });

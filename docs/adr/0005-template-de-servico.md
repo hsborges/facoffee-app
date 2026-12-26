@@ -1,6 +1,6 @@
 # 0005. Template de serviço
 
-- Status: Aceito; Dockerfile e ambiente local substituídos por 0026
+- Status: Aceito; nome da fila de mensagens mortas substituído por 0006; Dockerfile e ambiente local substituídos por 0026
 - Data: 2026-10-25
 
 ## Contexto
@@ -9,11 +9,11 @@ O [ADR 0002](0002-stack.md) diz que todos os serviços usam a mesma stack, gerad
 
 ## Decisão
 
-**Forma**: uma pasta copiável, `templates/service/`, autocontida. Cada serviço copia o template e o adapta; não há biblioteca compartilhada entre serviços. O template é um workspace do pnpm, então lint, testes e build rodam nele como em qualquer serviço. O código do template é em inglês, por não pertencer a nenhum contexto; o código de cada serviço usa a linguagem ubíqua.
+**Forma**: uma pasta copiável, `templates/service/`, autocontida. Cada serviço copia o template e o adapta; não há biblioteca compartilhada entre serviços. O template é um workspace do pnpm, então lint, testes e build rodam nele como em qualquer serviço. O código do template é em inglês, por não pertencer a nenhum contexto, menos as rotas e os códigos de erro da API, que seguem o [ADR 0016](0016-nomenclatura-das-rotas-http.md) e o [ADR 0035](0035-normalizacao-da-api-publica.md); o código de cada serviço usa a linguagem ubíqua.
 
 **Camadas**: `domain/` (tipos e funções puras), `application/` (casos de uso que dependem de portas), `infra/` (banco, broker, config, logs) e `api/` (rotas Hono). Erros esperados são valores (`Result`); a raiz de composição (`service.ts`) liga as camadas.
 
-**Operação**: configuração só por variáveis de ambiente, validada no startup; logs em JSON, uma linha por registro, no stdout; `GET /health` verifica banco e broker (200 ou 503); migrations do `drizzle-kit` aplicadas no startup; Dockerfile multi-stage com `pnpm deploy`, executado como usuário sem privilégios.
+**Operação**: configuração só por variáveis de ambiente, validada no startup; logs em JSON, uma linha por registro, no stdout; `GET /health` verifica banco e broker (200 ou 503); migrations do `drizzle-kit` aplicadas no startup; Dockerfile multi-stage com `pnpm deploy`, executado como usuário sem privilégios (substituído pelo [ADR 0026](0026-dockerfile-por-servico.md): um por serviço).
 
 **Publicação (transactional outbox)**:
 
@@ -26,9 +26,9 @@ O [ADR 0002](0002-stack.md) diz que todos os serviços usam a mesma stack, gerad
 - Fila do ADR 0004 do tipo *quorum*, com prefetch 1 para manter a ordem.
 - Idempotência: o id do evento é gravado em `processed_events` na mesma transação do tratador; se já existe, a mensagem é confirmada sem efeito.
 - Retry: até 5 tentativas no próprio processo, com espera exponencial, sem devolver a mensagem à fila (devolver mudaria a ordem).
-- Fila de mensagens mortas `<contexto>.eventos.mortas`, via *dead-letter* da fila principal: recebe o evento após as tentativas e, direto, mensagens com envelope inválido. Reprocessar é tarefa manual (mover de volta pelo painel do RabbitMQ).
+- Fila de mensagens mortas `<contexto>.eventos.mortas` (substituído pelo [ADR 0006](0006-contratos-dos-eventos-em-ingles.md): `<context>.events.dead-letter`), via *dead-letter* da fila principal: recebe o evento após as tentativas e, direto, mensagens com envelope inválido. Reprocessar é tarefa manual (mover de volta pelo painel do RabbitMQ).
 
-**Ambiente local**: o compose ganha o banco `example` e o serviço `example` no perfil `example`, que comprova a publicação e o consumo de um evento.
+**Ambiente local**: o compose ganha o banco `example` e o serviço `example` no perfil `example`, que comprova a publicação e o consumo de um evento (substituído pelo [ADR 0026](0026-dockerfile-por-servico.md): só o banco fica).
 
 ## Consequências
 

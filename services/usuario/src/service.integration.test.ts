@@ -42,12 +42,12 @@ const eventually = async (check: () => boolean, timeoutMs = 10_000) => {
   return check();
 };
 
-it('publishes Usuário desativado once and blocks the access', async () => {
+it('RN-USU-01, RN-USU-02, RN-USU-03: publishes Usuário desativado once and blocks the access', async () => {
   const id = randomUUID();
   const desativar = () =>
     fetch(`${url}/${id}/desativar`, {
       method: 'POST',
-      headers: { 'x-user-id': id, 'x-user-roles': 'participante' },
+      headers: { 'x-user-id': id, 'x-user-roles': 'default-roles-facoffee' },
     });
   const acesso = () => fetch(`${url}/acesso`, { headers: { 'x-user-id': id } });
 
@@ -63,7 +63,7 @@ it('publishes Usuário desativado once and blocks the access', async () => {
   expect(mine()).toMatchObject([{ type: 'user.user-deactivated', version: 1 }]);
 });
 
-it('registers the usuário on the first access and the gestor reactivates them', async () => {
+it('RN-USU-01, RN-USU-04, RN-USU-05: registers the usuário on the first access and the gestor reactivates them', async () => {
   const id = randomUUID();
   const gestor = { 'x-user-id': randomUUID(), 'x-user-roles': 'gestor' };
   const acesso = (nome: string) =>
@@ -92,30 +92,30 @@ it('registers the usuário on the first access and the gestor reactivates them',
   expect((await acesso('João Café')).status).toBe(403);
   expect(await listar()).toMatchObject({ desativado: true });
 
-  expect((await post('reativar', { 'x-user-id': id, 'x-user-roles': 'participante' })).status).toBe(
-    403,
-  );
+  expect(
+    (await post('reativar', { 'x-user-id': id, 'x-user-roles': 'default-roles-facoffee' })).status,
+  ).toBe(403);
   expect((await post('reativar', gestor)).status).toBe(204);
   expect((await acesso('João Café')).status).toBe(204);
   expect(await listar()).toMatchObject({ desativado: false });
 });
 
-it('answers the contatos of the gestores ativos, with the perfis of their latest access', async () => {
+it('RN-USU-05: answers the contatos of the gestores ativos, with the perfis of their latest access', async () => {
   const acesso = (id: string, roles: string) =>
     fetch(`${url}/acesso`, {
       headers: {
         'x-user-id': id,
         'x-user-name': 'Gestora',
-        'x-user-email': 'gestora%40ufms.br',
+        'x-user-email': 'gestora%40facoffee.local',
         'x-user-roles': roles,
       },
     });
   const gestora = randomUUID();
   const deixouDeSer = randomUUID();
   const desativada = randomUUID();
-  await acesso(gestora, 'default-roles-facoffee,gestor,participante');
+  await acesso(gestora, 'default-roles-facoffee,gestor');
   await acesso(deixouDeSer, 'gestor');
-  await acesso(deixouDeSer, 'participante');
+  await acesso(deixouDeSer, 'default-roles-facoffee');
   await acesso(desativada, 'gestor');
   const desativou = await fetch(`${url}/${desativada}/desativar`, {
     method: 'POST',
@@ -124,7 +124,11 @@ it('answers the contatos of the gestores ativos, with the perfis of their latest
   expect(desativou.status).toBe(204);
 
   const gestores = (await (await fetch(`${url}/contato/gestor`)).json()) as { id: string }[];
-  expect(gestores).toContainEqual({ id: gestora, nome: 'Gestora', email: 'gestora@ufms.br' });
+  expect(gestores).toContainEqual({
+    id: gestora,
+    nome: 'Gestora',
+    email: 'gestora@facoffee.local',
+  });
   expect(gestores.map((g) => g.id)).not.toContain(deixouDeSer);
   expect(gestores.map((g) => g.id)).not.toContain(desativada);
 });

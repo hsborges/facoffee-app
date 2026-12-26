@@ -127,6 +127,7 @@ export const startService = async (config: Config, logger: Logger) => {
       now: () => new Date(),
     }),
     consultarCaixinhaDoAno: consultarCaixinhaDoAno(caixinhaRepository(database.db)),
+    chavePix: config.chavePix,
     listarGastos: listarGastos(buscarGastos(database.db)),
     listarCreditoEPendentes: listarCreditoEPendentes(buscarTotais(database.db)),
     consultarCreditoEPendente: consultarCreditoEPendente(

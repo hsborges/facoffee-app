@@ -10,7 +10,7 @@ COPY web/package.json web/
 # The root workspace brings typescript and @types/node, used by the web build.
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --prefer-offline --frozen-lockfile --store-dir /pnpm/store --filter facoffee --filter "@facoffee/web..."
-# Logo and fonts are shared with the Keycloak login theme.
+# The fonts are shared with the Keycloak login theme.
 COPY infra/keycloak/themes/facoffee/login/resources infra/keycloak/themes/facoffee/login/resources
 COPY web web
 RUN pnpm --filter @facoffee/web build

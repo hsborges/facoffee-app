@@ -3,7 +3,6 @@ import type { Gasto, PedidoDeGasto } from '../domain/gasto.js';
 import { fail, ok, type Result } from '../domain/result.js';
 import type { Clock } from './pagamentos.js';
 
-/** Why a gasto was not saved. */
 /** Why a gasto was not saved: who registers never participated, or the nota was already used. */
 export type SalvarGastoErro = 'nunca-participou' | 'nota-ja-usada';
 

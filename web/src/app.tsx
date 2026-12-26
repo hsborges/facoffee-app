@@ -89,7 +89,9 @@ const EscolhaDaVisao = ({
     </header>
     <main>
       <h1>Olá, {primeiroNome(nome)}. Como quer entrar?</h1>
-      <p className="apoio">Você é participante e gestor. Escolha a tarefa de agora.</p>
+      <p className="apoio">
+        Você é gestor e também pode participar da copa. Escolha a tarefa de agora.
+      </p>
       <div className="visoes">
         <button
           type="button"
@@ -101,7 +103,7 @@ const EscolhaDaVisao = ({
             <Icone nome="pessoas" />
           </span>
           <strong>Como gestor</strong>
-          <span>Participantes, gastos e valor da cota</span>
+          <span>Participantes, gastos, caixinha e valor da cota</span>
           <span className="visao-acao">
             Cuidar da copa <Icone nome="direita" />
           </span>
@@ -230,6 +232,9 @@ export const App = () => {
         }}
       />
     );
+
+  // A page only of the other visão takes the gestor there, to stay: a page of both keeps it too.
+  if (gestor && visao !== escolhida) guardar(visao);
 
   const itens = navegacao(visao);
   const daVisao = paginas(visao);

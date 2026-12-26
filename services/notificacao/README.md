@@ -1,6 +1,6 @@
 # Notificação
 
-Serviço de suporte. Avisos aos participantes por e-mail (Gmail) e WhatsApp.
+Serviço de suporte. Avisos aos participantes, por e-mail (WhatsApp previsto).
 
 - **Consome:** Valor da cota definido, Pagamento recebido, Complemento solicitado, Reembolso feito, Comprovante enviado, Comprovante recusado
 
@@ -23,7 +23,7 @@ Participante sem contato fica sem e-mail, com um aviso no log; sem gestor conhec
 
 ## Cota devida e lembretes aos pendentes
 
-`POST /lembrar-pendentes`, rota interna disparada pelo agendador a cada hora; o gateway não roteia Notificação. Consulta os participantes ativos pendentes em Financeiro (`GET /pendente`, rota interna) e, no horário de Campo Grande:
+`POST /lembrar-pendentes`, rota interna disparada pelo agendador a cada hora; o gateway não roteia Notificação. Consulta os participantes ativos pendentes em Financeiro (`GET /pendente`, rota interna) e, no horário de Brasília ([ADR 0039](../../docs/adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)):
 
 | E-mail | Quem recebe |
 |---|---|
@@ -38,17 +38,17 @@ Um processo à parte envia os e-mails devidos a cada segundo. Falha no envio nã
 
 ## Configuração
 
-| Variável | Exemplo |
+| Variável | Exemplo, no compose |
 |---|---|
 | `SERVICE` | `notification` (nome do contexto nos contratos) |
 | `PORT` | `3000` (padrão; `GET /health` e `POST /lembrar-pendentes`) |
-| `DATABASE_URL` | `postgres://notificacao@localhost:5432/notificacao` |
-| `RABBITMQ_URL` | `amqp://facoffee:facoffee@localhost:5672` |
+| `DATABASE_URL` | `postgres://notificacao@postgres:5432/notificacao` |
+| `RABBITMQ_URL` | `amqp://facoffee:facoffee@rabbitmq:5672` |
 | `USUARIO_URL` | `http://usuario:3000` |
 | `FINANCEIRO_URL` | `http://financeiro:3000` |
-| `SMTP_URL` | `smtp://localhost:1025` (Mailpit); no Gmail, `smtps://<conta>:<senha-de-app>@smtp.gmail.com:465` |
+| `SMTP_URL` | `smtp://mailpit:1025` (Mailpit); no Gmail, `smtps://<conta>:<senha-de-app>@smtp.gmail.com:465` |
 | `SMTP_FROM` | `FACOFFEE <facoffee@localhost>` |
-| `HORA_DOS_LEMBRETES` | `8` (padrão; hora de Campo Grande, de 0 a 23, a partir da qual saem o aviso da cota devida e o lembrete; o teste e2e usa `0`) |
+| `HORA_DOS_LEMBRETES` | `8` (padrão; hora de Brasília, de 0 a 23, a partir da qual saem o aviso da cota devida e o lembrete; o teste e2e usa `0`) |
 
 ## Comandos
 
@@ -56,5 +56,5 @@ Um processo à parte envia os e-mails devidos a cada segundo. Falha no envio nã
 pnpm --filter @facoffee/notificacao test               # unidade
 pnpm --filter @facoffee/notificacao test:integration   # precisa de postgres, rabbitmq e mailpit do compose
 pnpm --filter @facoffee/notificacao db:generate        # gera migration após mudar src/infra/db/schema.ts
-cd infra && docker compose -f docker-compose.dev.yml up -d --wait --build notificacao   # e-mails em http://localhost:8025
+cd infra && docker compose -f docker-compose.dev.yml up -d --wait --build   # tudo: os avisos nascem do que se faz no web; e-mails em http://localhost:8025
 ```

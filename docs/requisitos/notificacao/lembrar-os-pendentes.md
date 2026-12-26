@@ -3,7 +3,7 @@
 - Contexto: Notificação · Para quem: Gestor e participantes pendentes
 - Necessidades: Lembrar quem está pendente sem o gestor cobrar; Avisar o início da cobrança do mês ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Pendente](../../dominio/GLOSSARIO.md#pendente), [Cota](../../dominio/GLOSSARIO.md#cota)
-- Origem: #72, [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md), [Modelos §2.2](../../dominio/MODELOS.md#22-cobrança-e-pagamento)
+- Origem: [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md), [Modelos §2.2](../../dominio/MODELOS.md#22-cobrança-e-pagamento)
 
 ```gherkin
 # language: pt
@@ -20,7 +20,7 @@ Quem está pendente é a leitura *Crédito e pendentes* de Financeiro (RF-FIN-03
 
 ### RN-NOT-07 No início do mês, quem fica com a cota pendente é avisado da cota devida; quem tem a cota abatida do crédito, não
 
-- Termo: [Cota](../../dominio/GLOSSARIO.md#cota) · Origem: #72, [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md)
+- Termo: [Cota](../../dominio/GLOSSARIO.md#cota) · Origem: [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md)
 
 ```gherkin
 # language: pt
@@ -36,7 +36,7 @@ Regra: RN-NOT-07 No início do mês, quem fica com a cota pendente é avisado da
 
 ### RN-NOT-08 A partir do dia 10, cada participante ativo pendente é lembrado uma vez no mês, só da própria situação
 
-- Termo: [Pendente](../../dominio/GLOSSARIO.md#pendente) · Origem: #72, [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md)
+- Termo: [Pendente](../../dominio/GLOSSARIO.md#pendente) · Origem: [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md)
 
 A cota devida avisada do dia 10 em diante já conta como o lembrete do mês: um e-mail só. Quem está pendente só por um complemento também é lembrado.
 
@@ -72,16 +72,16 @@ Regra: RN-NOT-09 Quem saiu com pendência não é lembrado; continua com o gesto
     E o gestor continua vendo a pendência de Ana
 ```
 
-### RN-NOT-10 Nenhum aviso de cobrança sai antes das 8h de Campo Grande
+### RN-NOT-10 Nenhum aviso de cobrança sai antes das 8h de Brasília
 
-- Origem: [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md), [ADR 0015](../../adr/0015-fuso-horario-do-dominio.md)
+- Origem: [ADR 0027](../../adr/0027-lembrete-aos-pendentes.md), [ADR 0039](../../adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)
 
 ```gherkin
 # language: pt
-Regra: RN-NOT-10 Nenhum aviso de cobrança sai antes das 8h de Campo Grande
+Regra: RN-NOT-10 Nenhum aviso de cobrança sai antes das 8h de Brasília
 
   Cenário: madrugada
-    Dado que são 3h em Campo Grande e Ana está pendente
+    Dado que são 3h em Brasília e Ana está pendente
     Quando o lembrete do mês roda
     Então nada é enviado
     E o lembrete espera o próximo disparo depois das 8h

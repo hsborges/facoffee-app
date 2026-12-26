@@ -11,6 +11,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import {
   type CaixinhaDoAno as CaixinhaDoAnoLida,
   type Caixinha as CaixinhaLida,
+  type ChavePix,
   type Comando,
   type ComprovanteEnviado,
   type CreditoEPendente,
@@ -26,12 +27,12 @@ import {
   type ValorDaCota,
 } from './api';
 import {
-  dataEmCampoGrande,
+  dataLocal,
   emCentavos,
   emReais,
   ITENS_DO_TIPO_DE_COTA,
   mascaraDeReais,
-  mesEmCampoGrande,
+  mesEmBrasilia,
   mesPorExtenso,
   NOME_DO_TIPO_DE_COTA,
   NOME_DO_TIPO_DE_GASTO,
@@ -393,7 +394,7 @@ export const MesNavegavel = ({ mes, mudar }: { mes: string; mudar: (mes: string)
       type="button"
       className="fantasma quadrado"
       aria-label="Mês seguinte"
-      disabled={mes >= mesEmCampoGrande(new Date())}
+      disabled={mes >= mesEmBrasilia(new Date())}
       onClick={() => mudar(outroMes(mes, 1))}
     >
       <Icone nome="direita" />
@@ -453,24 +454,39 @@ export const PorTipoDeGasto = ({
   );
 };
 
-/** The year now, in Campo Grande (ADR 0015). */
-export const anoAtual = () => Number(mesEmCampoGrande(new Date()).slice(0, 4));
+/** The year now, in Brasília (ADR 0039). */
+export const anoAtual = () => Number(mesEmBrasilia(new Date()).slice(0, 4));
 
-/** The gastos do ano anterior per tipo de gasto, and their total. */
-export const GastosDoAnoAnterior = ({ caixinha }: { caixinha: CaixinhaLida }) => (
-  <div data-testid="gastos-do-ano-anterior">
-    <h3 className="titulo-com-valor">
-      Gastos de {anoAtual() - 1}
-      <span data-testid="total-do-ano-anterior">
-        {emReais(caixinha.gastosDoAnoAnteriorEmCentavos)}
-      </span>
-    </h3>
-    <PorTipoDeGasto
-      valores={caixinha.gastosDoAnoAnteriorPorTipoEmCentavos}
-      testId={(tipo) => `gasto-do-ano-anterior-${tipo}`}
-    />
-  </div>
-);
+/** The gastos do ano anterior, or do atual up to now, per tipo de gasto, and their total. */
+export const GastosDoAno = ({
+  caixinha,
+  qual,
+}: {
+  caixinha: CaixinhaLida;
+  qual: 'anterior' | 'atual';
+}) => {
+  const [titulo, total, porTipo] =
+    qual === 'anterior'
+      ? [
+          `Gastos de ${anoAtual() - 1}`,
+          caixinha.gastosDoAnoAnteriorEmCentavos,
+          caixinha.gastosDoAnoAnteriorPorTipoEmCentavos,
+        ]
+      : [
+          `Gastos de ${anoAtual()} até agora`,
+          caixinha.gastosDoAnoAtualEmCentavos,
+          caixinha.gastosDoAnoAtualPorTipoEmCentavos,
+        ];
+  return (
+    <div data-testid={`gastos-do-ano-${qual}`}>
+      <h3 className="titulo-com-valor">
+        {titulo}
+        <span data-testid={`total-do-ano-${qual}`}>{emReais(total)}</span>
+      </h3>
+      <PorTipoDeGasto valores={porTipo} testId={(tipo) => `gasto-do-ano-${qual}-${tipo}`} />
+    </div>
+  );
+};
 
 /** The valor of each tipo de cota this year, or that it is not defined yet. */
 export const ValoresDaCota = ({ valores }: { valores: readonly ValorDaCota[] }) =>
@@ -592,7 +608,7 @@ const Comprovantes = ({ token }: { token: string }) => {
       ) : (
         <ul className="cartao lista" data-testid="comprovantes-enviados">
           {comprovantes.valor.map((comprovante) => {
-            const qual = `comprovante de ${emReais(comprovante.valorEmCentavos)} enviado em ${dataEmCampoGrande(comprovante.enviadoEm)}`;
+            const qual = `comprovante de ${emReais(comprovante.valorEmCentavos)} enviado em ${dataLocal(comprovante.enviadoEm)}`;
             return (
               <li
                 key={comprovante.id}
@@ -602,7 +618,7 @@ const Comprovantes = ({ token }: { token: string }) => {
                 <div className="linha">
                   <p>
                     <strong>{emReais(comprovante.valorEmCentavos)}</strong>
-                    <small>Enviado em {dataEmCampoGrande(comprovante.enviadoEm)}</small>
+                    <small>Enviado em {dataLocal(comprovante.enviadoEm)}</small>
                   </p>
                   <Selo situacao={comprovante.situacao} />
                 </div>
@@ -724,7 +740,7 @@ const EntrarNaCopa = ({
               'Ao entrar, você passa a dever a cota de cada mês, a partir deste.'
             ) : (
               <>
-                Ao entrar, você já deve a cota de {nomeDoMes(mesEmCampoGrande(new Date()))}, de{' '}
+                Ao entrar, você já deve a cota de {nomeDoMes(mesEmBrasilia(new Date()))}, de{' '}
                 <strong>{emReais(valor)}</strong>.
               </>
             )}{' '}
@@ -739,24 +755,60 @@ const EntrarNaCopa = ({
   );
 };
 
-const SituacaoEmDestaque = ({ situacao }: { situacao: Situacao }) => {
+/**
+ * What *Em dia* tells in the month `AAAA-MM`: until when it is so, and the next cota, of the tipo in
+ * effect then and with the valor of its year, if defined. No next cota for whoever does not
+ * participate, nor before the cota of this month is devida: that one comes first.
+ */
+export const textosDeEmDia = (
+  mes: string,
+  cotas: Situacao['cotas'],
+  participacao: Participacao | undefined,
+  valores: readonly ValorDaCota[],
+) => {
+  if (!participacao?.participando || !cotas.some((cota) => cota.mes === mes))
+    return { destaque: 'Tudo certo', apoio: 'Nenhum crédito nem pendência.' };
+  const proximo = outroMes(mes, 1);
+  const valor = valorDe(
+    valores.filter(({ ano }) => ano === Number(proximo.slice(0, 4))),
+    participacao.troca?.tipoDeCota ?? participacao.tipoDeCota,
+  );
+  return {
+    destaque: `Tudo certo até ${nomeDoMes(mes)}`,
+    apoio: `A próxima cota${valor === undefined ? '' : `, de ${emReais(valor)},`} fica devida em 1º de ${nomeDoMes(proximo)}.`,
+  };
+};
+
+const SituacaoEmDestaque = ({
+  situacao,
+  participacao,
+  valores,
+}: {
+  situacao: Situacao;
+  participacao: Participacao | undefined;
+  valores: readonly ValorDaCota[];
+}) => {
   const qual = situacaoDe(situacao);
+  const { destaque, apoio } = {
+    pendente: {
+      destaque: emReais(situacao.pendenciaEmCentavos),
+      apoio: 'Sem multa nem juros: acerte quando puder.',
+    },
+    credito: {
+      destaque: emReais(situacao.creditoEmCentavos),
+      apoio: 'De crédito, abatido das próximas cotas e complementos.',
+    },
+    'em-dia': textosDeEmDia(mesEmBrasilia(new Date()), situacao.cotas, participacao, valores),
+  }[qual];
   return (
     <section className="cartao destaque" aria-labelledby="situacao" data-testid={qual}>
       <h2 id="situacao" className="visualmente-oculto">
         Situação
       </h2>
       <Selo situacao={qual} />
-      <p className="valor-grande">
-        {emReais(qual === 'pendente' ? situacao.pendenciaEmCentavos : situacao.creditoEmCentavos)}
-      </p>
-      <p className="apoio">
-        {qual === 'pendente'
-          ? 'Sem multa nem juros: acerte quando puder.'
-          : qual === 'credito'
-            ? 'De crédito, abatido das próximas cotas e complementos.'
-            : 'Nenhum crédito nem pendência.'}
-      </p>
+      {/* A sentence is too long for the size of a valor. */}
+      <p className={qual === 'em-dia' ? 'valor-medio' : 'valor-grande'}>{destaque}</p>
+      <p className="apoio">{apoio}</p>
       <Link className="botao" to="/enviar-comprovante" data-testid="ir-enviar-comprovante">
         <Icone nome="enviar" />
         Enviar comprovante do PIX
@@ -789,7 +841,7 @@ const CotasEComplementos = ({ situacao }: { situacao: Situacao }) =>
           <li key={complemento.id} className="linha" data-testid="complemento">
             <p>
               <strong>Complemento</strong>
-              <small>Solicitado em {dataEmCampoGrande(complemento.solicitadoEm)}</small>
+              <small>Solicitado em {dataLocal(complemento.solicitadoEm)}</small>
             </p>
             <span className="valor">{emReais(complemento.parteEmCentavos)}</span>
           </li>
@@ -849,14 +901,16 @@ export const MinhaSituacao = ({ token }: { token: string }) => {
           }
         : {
             titulo: `Trocar para a cota ${nome(tipoDeCota)}?`,
-            texto: `A cota deste mês continua ${nome(atual.tipoDeCota)}; a partir de ${nomeDoMes(outroMes(mesEmCampoGrande(new Date()), 1))}, ela passa a ser ${nome(tipoDeCota)}.`,
+            texto: `A cota deste mês continua ${nome(atual.tipoDeCota)}; a partir de ${nomeDoMes(outroMes(mesEmBrasilia(new Date()), 1))}, ela passa a ser ${nome(tipoDeCota)}.`,
             acao: 'Trocar o tipo de cota',
           },
     );
     if (sim)
       fazer(
         '/api/participacao/trocar-tipo-de-cota',
-        ['Tipo de cota trocado.', 'Não foi possível trocar o tipo de cota.'],
+        atual.troca
+          ? ['Troca cancelada.', 'Não foi possível cancelar a troca.']
+          : ['Tipo de cota trocado.', 'Não foi possível trocar o tipo de cota.'],
         { tipoDeCota },
       );
   };
@@ -872,7 +926,7 @@ export const MinhaSituacao = ({ token }: { token: string }) => {
           desabilitado={enviando}
           entrar={async (tipoDeCota) => {
             const valor = valorDe(doAno, tipoDeCota);
-            const mes = nomeDoMes(mesEmCampoGrande(new Date()));
+            const mes = nomeDoMes(mesEmBrasilia(new Date()));
             const sim = await confirmar({
               titulo: `Entrar na copa com a cota ${NOME_DO_TIPO_DE_COTA[tipoDeCota].toLowerCase()}?`,
               texto: `Você já passa a dever a cota de ${mes}${valor === undefined ? '' : `, de ${emReais(valor)}`}. Dá para trocar o tipo de cota depois, valendo a partir do mês seguinte.`,
@@ -889,7 +943,7 @@ export const MinhaSituacao = ({ token }: { token: string }) => {
       )}
       <div className="colunas">
         <div className="pilha">
-          {minha && <SituacaoEmDestaque situacao={minha} />}
+          {minha && <SituacaoEmDestaque situacao={minha} participacao={atual} valores={doAno} />}
           {minha && <Comprovantes token={token} />}
         </div>
         <div className="pilha">
@@ -932,9 +986,11 @@ export const MinhaSituacao = ({ token }: { token: string }) => {
                 onClick={trocarTipoDeCota}
               >
                 <Icone nome="trocar" />
-                Trocar para {NOME_DO_TIPO_DE_COTA[outroTipo(tipoDaCota)].toLowerCase()}
+                {atual.troca
+                  ? 'Cancelar a troca'
+                  : `Trocar para ${NOME_DO_TIPO_DE_COTA[outroTipo(tipoDaCota)].toLowerCase()}`}
               </button>
-              <p className="nota">A troca vale a partir do mês seguinte.</p>
+              {!atual.troca && <p className="nota">A troca vale a partir do mês seguinte.</p>}
             </section>
           )}
           {atual?.participando && (
@@ -1008,40 +1064,24 @@ export const DesativarMeuAcesso = ({
       <p className="apoio">Para quem não vai mais usar o FACOFFEE.</p>
       {confirmacao}
       {avisos}
-      <div className="colunas">
-        <div className="pilha">
-          <section className="cartao" aria-labelledby="o-que-acontece">
-            <h2 id="o-que-acontece">O que acontece</h2>
-            <ul className="com-icone">
-              <li>
-                <Icone nome="cafe" />
-                Sua participação na copa termina.
-              </li>
-              <li>
-                <Icone nome="cadeado" />
-                Você não acessa mais o FACOFFEE.
-              </li>
-              <li>
-                <Icone nome="reembolso" />
-                Só o gestor reativa o acesso. Reativado, você pede a entrada na copa de novo.
-              </li>
-            </ul>
-          </section>
-          <div className="acoes">
-            <button
-              type="button"
-              className="perigo"
-              data-testid="desativar-meu-acesso"
-              disabled={enviando}
-              onClick={desativar}
-            >
-              Desativar meu acesso
-            </button>
-            <Link className="botao contorno" to="/">
-              Continuar com o acesso
-            </Link>
-          </div>
-        </div>
+      <div className="colunas desativacao">
+        <section className="cartao" aria-labelledby="o-que-acontece">
+          <h2 id="o-que-acontece">O que acontece</h2>
+          <ul className="com-icone">
+            <li>
+              <Icone nome="cafe" />
+              Sua participação na copa termina.
+            </li>
+            <li>
+              <Icone nome="cadeado" />
+              Você não acessa mais o FACOFFEE.
+            </li>
+            <li>
+              <Icone nome="reembolso" />
+              Só o gestor reativa o acesso. Reativado, você pede a entrada na copa de novo.
+            </li>
+          </ul>
+        </section>
         <div className="pilha">
           {saldo?.participando && (
             <Link className="chamada espuma" to="/" data-testid="ir-sair-da-copa">
@@ -1066,15 +1106,29 @@ export const DesativarMeuAcesso = ({
             </p>
           )}
         </div>
+        <div className="acoes">
+          <button
+            type="button"
+            className="perigo"
+            data-testid="desativar-meu-acesso"
+            disabled={enviando}
+            onClick={desativar}
+          >
+            Desativar meu acesso
+          </button>
+          <Link className="botao contorno" to="/">
+            Continuar com o acesso
+          </Link>
+        </div>
       </div>
     </>
   );
 };
 
 /**
- * *Enviar comprovante*, under *Minha situação*: the comprovante do PIX with the valor pago, which
- * starts at the pendente, with atalhos of the cota (RN-FIN-34) and how the situação stands once
- * the gestor confirms it (RN-FIN-35).
+ * *Enviar comprovante*, under *Minha situação*: the chave PIX to pay (RN-FIN-39), and the
+ * comprovante with the valor pago, which starts at the pendência, with atalhos of the cota
+ * (RN-FIN-34) and how the situação stands once the gestor confirms it (RN-FIN-35).
  */
 export const EnviarComprovante = ({
   token,
@@ -1086,11 +1140,12 @@ export const EnviarComprovante = ({
   const [situacao, recarregar] = useLeitura<Situacao>(token, '/api/financeiro/participante/eu');
   const [participacao] = useLeitura<Participacao>(token, '/api/participacao/participante/eu');
   const [valores] = useLeitura<readonly ValorDaCota[]>(token, '/api/participacao/valor-da-cota');
+  const [pix] = useLeitura<ChavePix>(token, '/api/financeiro/chave-pix');
   const { enviando, fazer, avisos } = useComando(() => {});
   const [valor, setValor] = useState<string>();
   const navigate = useNavigate();
 
-  if (!situacao || !participacao || !valores) return <Carregando />;
+  if (!situacao || !participacao || !valores || !pix) return <Carregando />;
   if (situacao.situacao === 'nao-encontrado')
     return <p>Só quem já pediu entrada na copa envia comprovante.</p>;
   if (situacao.situacao !== 'ok') return <FalhaAoCarregar tentarDeNovo={recarregar} />;
@@ -1100,7 +1155,7 @@ export const EnviarComprovante = ({
   const centavos = emCentavos(campo);
   const tipo = participacao.situacao === 'ok' ? participacao.valor.tipoDeCota : undefined;
   const cota = tipo && valores.situacao === 'ok' ? valorDe(valores.valor, tipo) : undefined;
-  const atalhos = cota ? atalhosDoValorPago(cota, mesEmCampoGrande(new Date())) : [];
+  const atalhos = cota ? atalhosDoValorPago(cota, mesEmBrasilia(new Date())) : [];
   const antes = saldoAntes(saldo);
   const depois = depoisDoPagamento('Você', saldo, centavos);
 
@@ -1120,15 +1175,23 @@ export const EnviarComprovante = ({
   });
 
   return (
-    <form onSubmit={enviar} data-testid="envio-de-comprovante">
+    <form onSubmit={enviar} data-testid="envio-de-comprovante" className="pilha">
       {avisos}
       {saldo.pendenciaEmCentavos > 0 && (
         <p className="apoio">
-          Você deve <strong>{emReais(saldo.pendenciaEmCentavos)}</strong> de cotas vencidas.
+          Você deve <strong>{emReais(saldo.pendenciaEmCentavos)}</strong> de cotas e complementos.
         </p>
       )}
       <div className="colunas">
         <div className="cartao pilha">
+          {pix.situacao === 'ok' && (
+            <p className="campo">
+              <span className="rotulo">Chave PIX da copa</span>
+              <span className="chave-pix" data-testid="chave-pix">
+                {pix.valor.chave}
+              </span>
+            </p>
+          )}
           <CampoArquivo
             rotulo="Comprovante do PIX"
             ajuda="Foto ou PDF, até 5 MB. Dá para tirar uma foto da tela do banco."
@@ -1170,7 +1233,12 @@ export const EnviarComprovante = ({
                 <dd>{emReais(centavos)}</dd>
               </div>
             </dl>
-            <p className="previa-da-situacao" data-situacao={depois.situacao} aria-live="polite">
+            <p
+              className="previa-da-situacao"
+              data-testid="previa-da-situacao"
+              data-situacao={depois.situacao}
+              aria-live="polite"
+            >
               Depois da confirmação: {depois.texto}
             </p>
             <button
@@ -1254,7 +1322,7 @@ export const Caixinha = ({ token }: { token: string }) => {
     `/api/participacao/valor-da-cota?ano=${ano}`,
   );
   const { avisos } = useComando(() => {});
-  const rotulos = rotulosDaCaixinhaDoAno(ano, mesEmCampoGrande(new Date()));
+  const rotulos = rotulosDaCaixinhaDoAno(ano, mesEmBrasilia(new Date()));
   const saiu = doAno?.situacao === 'ok' ? doAno.valor.gastosPorTipoEmCentavos : undefined;
   const totalQueSaiu = saiu ? Object.values(saiu).reduce((a, b) => a + b, 0) : 0;
 
@@ -1332,7 +1400,7 @@ export const Caixinha = ({ token }: { token: string }) => {
                   <summary data-testid="ver-gastos-do-ano-anterior">
                     Ver os gastos de {ano - 1}
                   </summary>
-                  <GastosDoAnoAnterior caixinha={caixinha.valor} />
+                  <GastosDoAno caixinha={caixinha.valor} qual="anterior" />
                 </details>
               )}
             </div>

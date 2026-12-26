@@ -1,6 +1,6 @@
 # 0015. Fuso horário do domínio
 
-- Status: Aceito
+- Status: Substituído por 0039
 - Data: 2026-10-25
 
 ## Contexto
@@ -9,12 +9,12 @@ Regras de Participação dependem do mês e do ano: a troca de tipo de cota só 
 
 Forças em jogo:
 
-- A copa fica na FACOM, em Campo Grande (MS), UTC-4, sem horário de verão desde 2019.
+- A copa fica na Faculdade de Computação (FACOM), numa cidade em UTC-4, uma hora atrás de Brasília.
 - O agendador ([issue #17](https://github.com/hsborges/facoffee-app/issues/17)) e o Financeiro também vão falar de meses.
 
 ## Decisão
 
-- Meses e anos do domínio viram à meia-noite de `America/Campo_Grande`.
+- Meses e anos do domínio viram à meia-noite do fuso da cidade da copa, pelo nome IANA dele.
 - Instantes continuam em UTC; só a conversão para mês (`AAAA-MM`) e ano usa o fuso, com `Intl.DateTimeFormat`, sem dependência nova.
 - Em Participação, a conversão fica em `services/participacao/src/domain/calendario.ts`.
 

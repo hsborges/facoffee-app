@@ -16,7 +16,7 @@ Forças em jogo:
 
 ## Decisão
 
-**Comprovante enviado**: um agregado novo em Financeiro, tabela `comprovantes_enviados`, com o valor informado, o comprovante (o arquivo) e a situação: *a confirmar*, *confirmado* (com o valor confirmado) ou *recusado* (com o motivo). O cancelado é apagado. Enviar, editar, cancelar e recusar não geram evento.
+**Comprovante enviado**: um agregado novo em Financeiro, tabela `comprovantes_enviados`, com o valor informado, o comprovante (o arquivo) e a situação: *a confirmar*, *confirmado* (com o valor confirmado) ou *recusado* (com o motivo). O cancelado é apagado. Enviar, editar, cancelar e recusar não geram evento (substituído pelo [ADR 0031](0031-avisos-do-comprovante-enviado.md): enviar e recusar geram).
 
 **Confirmação**: *Confirmar comprovante* recebe o pagamento por PIX com o comprovante e o valor confirmado, na mesma transação que marca o comprovante como confirmado, e publica *Pagamento recebido* pela outbox, sem mudar o contrato. Para o resto do FACOFFEE, é um pagamento como o recebido diretamente: entra em *Crédito e pendentes* e no *Saldo da caixinha*. Antes disso, o comprovante enviado não aparece em nenhuma das duas leituras.
 
@@ -47,9 +47,9 @@ Ganhos:
 Custos:
 
 - Um agregado, uma tabela e sete rotas a mais em Financeiro.
-- O gestor precisa abrir o FACOFFEE para ver se há comprovante novo; o aviso fica para depois.
+- O gestor precisa abrir o FACOFFEE para ver se há comprovante novo; o aviso fica para depois (resolvido pelo [ADR 0031](0031-avisos-do-comprovante-enviado.md)).
 
 Riscos:
 
 - Arquivos de comprovantes cancelados, ou trocados na edição, ficam no bucket sem limpeza, como no ADR 0018.
-- O participante não recebe aviso da recusa; vê o motivo ao abrir o FACOFFEE.
+- O participante não recebe aviso da recusa; vê o motivo ao abrir o FACOFFEE (resolvido pelo [ADR 0031](0031-avisos-do-comprovante-enviado.md)).

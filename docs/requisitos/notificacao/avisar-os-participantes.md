@@ -19,7 +19,7 @@ Cada aviso vai só a quem ele diz respeito, pelo e-mail registrado em Usuário (
 ### RN-NOT-01 Os participantes são avisados quando o valor da cota é definido
 
 - Termo: [Valor da cota](../../dominio/GLOSSARIO.md#valor-da-cota) · Origem: glossário, evento *Valor da cota definido*
-- Verificação: revisão. Ainda não implementado: Notificação recebe *Valor da cota definido* e não envia e-mail (o teste "Valor da cota definido ainda não avisa ninguém" registra a lacuna). Ao implementar, cite esta regra no teste e remova esta linha.
+- Verificação: revisão. Ainda não implementado: Notificação recebe *Valor da cota definido* e não envia e-mail (o teste "Valor da cota definido ainda não avisa ninguém" registra a lacuna). Previsto na [issue #114](https://github.com/hsborges/facoffee-app/issues/114); ao implementar, cite esta regra no teste e remova esta linha.
 
 ```gherkin
 # language: pt
@@ -74,7 +74,7 @@ Regra: RN-NOT-04 Reembolso feito avisa quem pagou o gasto do próprio bolso
 
 ### RN-NOT-05 Comprovante enviado avisa cada gestor, com quem enviou e o valor
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: #88, [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
 Sem gestor conhecido em Usuário, não há e-mail; fica um aviso no log.
 
@@ -89,13 +89,13 @@ Regra: RN-NOT-05 Comprovante enviado avisa cada gestor, com quem enviou e o valo
 
 ### RN-NOT-06 Comprovante recusado avisa o participante, com o valor e o motivo
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: #88, [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
 ```gherkin
 # language: pt
 Regra: RN-NOT-06 Comprovante recusado avisa o participante, com o valor e o motivo
 
   Cenário: comprovante recusado
-    Quando o gestor recusa o comprovante de R$ 60,00 de Ana com o motivo "comprovante de outro mês"
+    Quando o gestor recusa o comprovante de R$ 60,00 de Ana com o motivo "comprovante antigo"
     Então Ana recebe um e-mail com R$ 60,00 e o motivo
 ```

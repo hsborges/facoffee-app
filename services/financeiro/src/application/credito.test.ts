@@ -27,7 +27,7 @@ describe('listarCreditoEPendentes', () => {
   });
 
   it('RN-FIN-19: refuses whoever is not the gestor', async () => {
-    expect(await listarCreditoEPendentes(buscarTotais)({ perfis: ['participante'] })).toEqual({
+    expect(await listarCreditoEPendentes(buscarTotais)({ perfis: [] })).toEqual({
       ok: false,
       error: 'sem-permissao',
     });

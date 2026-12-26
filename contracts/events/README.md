@@ -26,13 +26,13 @@ Os testes em `contracts/src/eventos.test.ts` validam os schemas e os exemplos e 
 - `type`: `<context>.<event>`, em inglês e kebab-case.
 - `version`: versão major do contrato.
 - `occurredAt`: quando o fato aconteceu, em ISO 8601 com fuso.
-- `payload`: dados do evento, com campos em camelCase. Valores em dinheiro são inteiros em centavos (`amountInCents`); pessoas são identificadas por `participantId`, o mesmo identificador do contexto Usuário.
+- `payload`: dados do evento, com campos em camelCase. Valores em dinheiro são inteiros em centavos (`amountInCents`); pessoas são identificadas por `participantId` (em *Usuário desativado*, `userId`), o mesmo identificador do contexto Usuário.
 
 ## Exchange, routing keys e filas
 
 - **Exchange**: um só, `facoffee.events`, do tipo `topic` e durável.
 - **Routing key**: `<type>.v<version>`, igual ao nome do arquivo do schema (ex.: `participation.contribution-due.v1`).
-- **Filas**: uma fila durável por contexto consumidor, `<context>.events`, ligada às routing keys que ele consome. Uma fila só por consumidor mantém a ordem dos eventos de um mesmo publicador. Cada fila tem a sua fila de mensagens mortas, `<context>.events.dead-letter` ([ADR 0005](../../docs/adr/0005-template-de-servico.md)).
+- **Filas**: uma fila durável, do tipo *quorum*, por contexto consumidor, `<context>.events`, ligada às routing keys que ele consome. Uma fila só por consumidor mantém a ordem dos eventos de um mesmo publicador. Cada fila tem a sua fila de mensagens mortas, `<context>.events.dead-letter` ([ADR 0005](../../docs/adr/0005-template-de-servico.md); nome no [ADR 0006](../../docs/adr/0006-contratos-dos-eventos-em-ingles.md)).
 - Mensagens persistentes, em JSON (`content-type: application/json`).
 
 | Evento | Routing key | Publicador | Filas consumidoras |

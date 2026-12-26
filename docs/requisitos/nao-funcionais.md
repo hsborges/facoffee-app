@@ -27,24 +27,33 @@ Cenário: RNF-02 contraste dos pares de cor
   Então cada par alcança o contraste mínimo do WCAG AA
 ```
 
-### RNF-03 Meses e anos viram à meia-noite de Campo Grande
+### RNF-03 Meses e anos viram à meia-noite de Brasília
 
-- Origem: [ADR 0015](../adr/0015-fuso-horario-do-dominio.md)
+- Origem: [ADR 0039](../adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)
 
-Instantes ficam em UTC; só a conversão para mês e ano usa `America/Campo_Grande`, em todo contexto que fala de meses.
+Instantes ficam em UTC; só a conversão para mês e ano usa `America/Sao_Paulo`, em todo contexto que fala de meses. As datas nas telas seguem o fuso do navegador (RNF-13).
 
 ```gherkin
 # language: pt
 Cenário: RNF-03 virada do mês
-  Dado que são 22h de 31 de outubro em Campo Grande
+  Dado que são 22h de 31 de outubro em Brasília
   Quando Ana troca de tipo de cota
   Então a troca é de outubro e vale a partir de novembro
 ```
 
 ### RNF-04 Ninguém é exposto
 
-- Origem: [Visão, princípio 3](../produto/VISAO.md#princípios-de-produto)
-- Verificação: revisão. Garantida por RN-FIN-19, RN-FIN-20, RN-FIN-32 e RN-NOT-08: cada participante vê só a própria situação, e a lista de pendentes é só do gestor.
+- Origem: [Visão, princípio 3](../produto/VISAO.md#princípios-de-produto), [ADR 0020](../adr/0020-envio-de-e-mails-da-notificacao.md), [ADR 0027](../adr/0027-lembrete-aos-pendentes.md)
+
+Garantida também por RN-FIN-19, RN-FIN-20, RN-FIN-32 e RN-NOT-08: cada participante vê só a própria situação, e a lista de pendentes é só do gestor. As consultas internas, de um serviço a outro, não existem para quem vem de fora.
+
+```gherkin
+# language: pt
+Cenário: RNF-04 consulta interna
+  Dado que Ana acessou o FACOFFEE
+  Quando tenta abrir uma consulta interna, como os contatos dos gestores ou a lista de pendentes
+  Então a resposta é que ela não existe
+```
 
 ### RNF-05 Gatilhos de tempo repetidos não duplicam nada, e uma falha é refeita na hora seguinte
 
@@ -65,7 +74,7 @@ Cenário: RNF-05 disparo repetido
 - Origem: [Visão, princípio 1](../produto/VISAO.md#princípios-de-produto)
 - Verificação: revisão. Garantida por RN-FIN-17: sem multa nem juros; bloqueio de quem está pendente fica fora do escopo.
 
-### RNF-07 Leve: não dá mais trabalho ao gestor nem ao pessoal do que hoje
+### RNF-07 Leve: não dá mais trabalho ao gestor nem ao pessoal do que antes do FACOFFEE
 
 - Origem: [Visão, princípio 2](../produto/VISAO.md#princípios-de-produto)
 - Verificação: revisão. Acompanhada pelas métricas da visão (horas do gestor por mês).
@@ -92,9 +101,9 @@ Cenário: RNF-05 disparo repetido
 
 ### RNF-12 Ação crítica pede confirmação
 
-- Origem: [Design System, Confirmação](../design/DESIGN_SYSTEM.md#confirmação)
+- Origem: [protótipo](../design/PROTOTYPE.md)
 
-São críticas: entrar na copa (RN-PAR-01), trocar o tipo de cota (RN-PAR-05), sair da copa (RN-PAR-07), desativar o acesso, o próprio ou o de outra pessoa (RN-USU-01), cancelar o envio de um comprovante (RN-FIN-11), reembolsar (RN-FIN-24), solicitar complemento (RN-FIN-27) e definir o valor da cota (RN-PAR-13). A confirmação diz quem e o quê e o que acontece depois; o foco começa em *Voltar*, para Enter não confirmar por acidente.
+São críticas: entrar na copa (RN-PAR-01), trocar o tipo de cota (RN-PAR-05), sair da copa (RN-PAR-07), desativar o acesso, o próprio ou o de outra pessoa (RN-USU-01), cancelar o envio de um comprovante (RN-FIN-11), reembolsar (RN-FIN-25), solicitar complemento (RN-FIN-27) e definir o valor da cota (RN-PAR-13). A confirmação diz quem e o quê e o que acontece depois; o foco começa em *Voltar*, para Enter não confirmar por acidente.
 
 ```gherkin
 # language: pt
@@ -107,4 +116,20 @@ Cenário: RNF-12 voltar da confirmação
   Dado que Ana participa da copa
   Quando Ana pede a saída e volta, por Voltar ou por Esc
   Então Ana continua participando
+```
+
+### RNF-13 As telas mostram as datas no fuso do navegador
+
+- Origem: [ADR 0039](../adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)
+
+Vale para o dia de um acontecimento: comprovante enviado, gasto registrado, complemento solicitado. O mês e o ano que vêm de uma regra, como os da cota, são os de Brasília para todos (RNF-03).
+
+```gherkin
+# language: pt
+Cenário: RNF-13 a mesma data vista de outro fuso
+  Dado que Ana enviou um comprovante às 23h de 20 de novembro em Brasília
+  Quando Ana abre Minha situação num navegador no fuso de Brasília
+  Então vê o comprovante enviado em 20/11
+  Quando Ana abre Minha situação num navegador no fuso de Lisboa
+  Então vê o comprovante enviado em 21/11
 ```

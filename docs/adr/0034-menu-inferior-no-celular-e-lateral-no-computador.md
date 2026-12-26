@@ -1,6 +1,6 @@
 # 0034. Menu inferior no celular e lateral no computador
 
-- Status: Aceito
+- Status: Aceito; subpágina de uma visão só substituída por 0037
 - Data: 2026-10-26
 
 ## Contexto
@@ -15,7 +15,7 @@ Substitui, no ADR 0029, só a posição do menu principal e do menu da conta; as
 - **Computador** (a partir de `48rem`, [ADR 0028](0028-mobile-first.md)): o menu vira uma coluna à esquerda, com a logo e o selo no alto e, no pé, o avatar com o nome e o perfil, que abre o mesmo menu da conta.
 - **Uma marcação só**: o mesmo `<nav>` e o mesmo botão da conta nos dois tamanhos; só o CSS muda.
 - **Página atual**: fundo e sublinhado, não só cor (WCAG 1.4.1).
-- **Subpáginas**: cada tarefa longa tem endereço próprio sob a página de onde sai (`/enviar-comprovante`, `/participantes/conferir-comprovante`, `/participantes/receber-pagamento`, `/gastos/registrar-gasto`, `/gastos/solicitar-complemento`, `/caixinha/registrar-gasto`), com um link de volta; o menu marca a página de origem. Como as páginas, cada subpágina é de uma visão só.
+- **Subpáginas**: cada tarefa longa tem endereço próprio sob a página de onde sai (`/enviar-comprovante`, `/participantes/conferir-comprovante`, `/participantes/receber-pagamento`, `/gastos/registrar-gasto`, `/gastos/solicitar-complemento`, `/caixinha/registrar-gasto`), com um link de volta; o menu marca a página de origem. Como as páginas, cada subpágina é de uma visão só (substituído pelo [ADR 0037](0037-caixinha-tambem-na-visao-do-gestor.md): *Registrar gasto*, da *Caixinha*, é das duas).
 
 ## Consequências
 

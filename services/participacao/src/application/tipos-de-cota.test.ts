@@ -69,7 +69,7 @@ describe('definirValor', () => {
 
   it('RN-PAR-13: refuses and saves nothing for a participante who is not the gestor', async () => {
     const { salvos, definir } = inMemory();
-    expect(await definir({ perfis: ['participante'] }, valor)).toEqual({
+    expect(await definir({ perfis: [] }, valor)).toEqual({
       ok: false,
       error: 'sem-permissao',
     });
@@ -98,7 +98,7 @@ describe('iniciarAno', () => {
 });
 
 describe('consultarValoresDaCota', () => {
-  it('RN-PAR-16: gives the valor of each tipo de cota defined for the current year, in Campo Grande', async () => {
+  it('RN-PAR-16: gives the valor of each tipo de cota defined for the current year, in Brasília', async () => {
     const { salvos, consultar } = inMemory();
     expect(await consultar()).toEqual([]);
     salvos.push(

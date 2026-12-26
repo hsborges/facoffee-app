@@ -3,7 +3,7 @@
 - Contexto: Participação · Para quem: Participante e gestor
 - Necessidade: Saber quem está pendente, sem caçar comprovante ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Cota](../../dominio/GLOSSARIO.md#cota), [Valor da cota](../../dominio/GLOSSARIO.md#valor-da-cota)
-- Origem: [Modelos §2.2](../../dominio/MODELOS.md#22-cobrança-e-pagamento), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
+- Origem: [Modelos §2.2](../../dominio/MODELOS.md#22-cobrança-e-pagamento), agregado Participante (Participação), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
 
 ```gherkin
 # language: pt
@@ -70,7 +70,7 @@ Regra: RN-PAR-11 O valor da cota é o do tipo de cota do participante naquele m�
     Dado que o tipo de cota completa não tem valor definido para o ano
     Quando abril começa
     Então Ana, do tipo completa, ainda não deve a cota de abril
-    E passa a devê-la assim que o valor for definido
+    E passa a devê-la no próximo disparo depois que o valor for definido
 ```
 
 ### RN-PAR-12 Depois de devida, a cota não muda

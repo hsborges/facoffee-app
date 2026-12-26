@@ -20,7 +20,7 @@
         "participantId": {
           "type": "string",
           "format": "uuid",
-          "description": "Participante cujas cotas o pagamento quita, mesmo que outra pessoa tenha pago; o mesmo identificador do contexto Usuário (sub do Passaporte UFMS)."
+          "description": "Participante cujas cotas o pagamento quita, mesmo que outra pessoa tenha pago; o mesmo identificador do contexto Usuário (sub do login da universidade)."
         },
         "amountInCents": {
           "type": "integer",

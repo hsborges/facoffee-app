@@ -1,8 +1,8 @@
 # Template de serviço
 
-Esqueleto copiável dos serviços do FACOFFEE. Decisão em [ADR 0005](../../docs/adr/0005-template-de-servico.md); stack no [ADR 0002](../../docs/adr/0002-stack.md); eventos no [ADR 0006](../../docs/adr/0006-contratos-dos-eventos-em-ingles.md). O código do template é em inglês; o código de cada serviço usa a linguagem ubíqua do [glossário](../../docs/dominio/GLOSSARIO.md).
+Esqueleto copiável dos serviços do FACOFFEE. Decisão em [ADR 0005](../../docs/adr/0005-template-de-servico.md); stack no [ADR 0002](../../docs/adr/0002-stack.md); eventos no [ADR 0006](../../docs/adr/0006-contratos-dos-eventos-em-ingles.md). O código do template é em inglês, menos as rotas e os códigos de erro da API, que seguem o [ADR 0016](../../docs/adr/0016-nomenclatura-das-rotas-http.md) e o [ADR 0035](../../docs/adr/0035-normalizacao-da-api-publica.md); o código de cada serviço usa a linguagem ubíqua do [glossário](../../docs/dominio/GLOSSARIO.md).
 
-O exemplo registra um *Example* (`POST /examples`), publica `example.example-registered.v1` pelo outbox e consome o próprio evento para confirmar o *Example*.
+O exemplo registra um *Example* (`POST /registrar-exemplo`), publica `example.example-registered.v1` pelo outbox e consome o próprio evento para confirmar o *Example*.
 
 ## Estrutura
 
@@ -42,8 +42,12 @@ O template não sobe no compose ([ADR 0026](../../docs/adr/0026-dockerfile-por-s
 
 ## Criar um serviço
 
-1. `cp -r templates/service services/<contexto>` (sem `node_modules` e `dist`).
+Na raiz do monorepo:
+
+1. Copie os arquivos versionados do template, sem `node_modules` nem `dist`: `git archive --prefix=services/<contexto>/ HEAD:templates/service | tar -xf -`.
 2. No `package.json`, troque o nome para `@facoffee/<contexto>`; no `Dockerfile`, troque `@facoffee/service-template` pelo novo nome e `templates/service` por `services/<contexto>`.
-3. Troque o exemplo pelo domínio do contexto, com a linguagem ubíqua: `domain/`, `application/`, `api/`, `infra/db/schema.ts` e os `handlers` em `service.ts`. Apague `drizzle/` e gere a migration inicial.
-4. Valide os eventos publicados e consumidos contra os schemas de `contracts/events/`.
-5. Adicione o serviço, o banco e o usuário em `infra/` (`docker-compose.dev.yml` apontando para `services/<contexto>/Dockerfile` e `postgres/init.sh`).
+3. Rode `pnpm install`, que põe o serviço no `pnpm-lock.yaml`. Sem isso, a CI e o `Dockerfile`, que instalam com `--frozen-lockfile`, falham.
+4. Troque o exemplo pelo domínio do contexto, com a linguagem ubíqua: `domain/`, `application/`, `api/`, `infra/db/schema.ts` e os `handlers` em `service.ts`. Apague `drizzle/` e gere a migration inicial.
+5. Valide os eventos publicados e consumidos contra os schemas de `contracts/events/`. Parta de `src/domain/contracts.test.ts`, que confere só o envelope, porque o evento de exemplo não tem schema.
+6. Adicione o serviço, o banco e o usuário em `infra/` (`docker-compose.dev.yml` apontando para `services/<contexto>/Dockerfile` e `postgres/init.sh`). O `init.sh` só roda num volume novo: num ambiente que já existe, rode antes `docker compose -f docker-compose.dev.yml down -v`, que apaga os dados locais.
+7. Adicione a rota `/api/<contexto>` em `gateway/traefik/dynamic.yml`, menos as rotas internas; sem ela, o gateway responde 404. Rota pública também entra em `gateway/openapi.yaml`.

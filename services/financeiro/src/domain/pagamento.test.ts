@@ -9,7 +9,7 @@ const contrato = JSON.parse(
   ),
 ).examples[0];
 
-const gestor = { perfis: ['participante', 'gestor'] };
+const gestor = { perfis: ['gestor'] };
 const contexto = {
   pagamentoId: contrato.payload.paymentId,
   eventId: contrato.id,
@@ -54,7 +54,7 @@ describe('receber', () => {
   });
 
   it('RN-FIN-01: only the gestor receives pagamentos', () => {
-    expect(receber({ perfis: ['participante'] }, porPix, contexto)).toEqual({
+    expect(receber({ perfis: [] }, porPix, contexto)).toEqual({
       ok: false,
       error: 'sem-permissao',
     });

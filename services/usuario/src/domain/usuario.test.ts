@@ -70,7 +70,7 @@ describe('desativar', () => {
         readFileSync(new URL(`../../../../contracts/events/${arquivo}`, import.meta.url), 'utf8'),
       );
     const ajv = new Ajv({ strict: false });
-    addFormats(ajv);
+    addFormats.default(ajv);
     ajv.addSchema(ler('envelope.v1.json'));
     const validar = ajv.compile(ler('user.user-deactivated.v1.json'));
     const resultado = desativar({ id: gestor, perfis: ['gestor'] }, participante, contexto);

@@ -23,8 +23,8 @@ const emMemoria = () => {
 };
 
 const newId = () => 'arquivo-1';
-const gestor = { id: 'gestor-1', perfis: ['participante', 'gestor'] };
-const participante = { id: 'participante-1', perfis: ['participante'] };
+const gestor = { id: 'gestor-1', perfis: ['gestor'] };
+const participante = { id: 'participante-1', perfis: [] };
 
 describe('guardarComprovante', () => {
   it('RN-FIN-13: guarda the comprovante of the participante, sent by the gestor', async () => {
@@ -83,7 +83,7 @@ describe('baixarComprovante', () => {
 
   it('RN-FIN-04: hides it from other participantes as if it did not exist', async () => {
     const baixar = await guardado();
-    const outro = { id: 'outro', perfis: ['participante'] };
+    const outro = { id: 'outro', perfis: [] };
     expect(await baixar(outro, 'arquivo-1')).toEqual({ ok: false, error: 'nao-encontrado' });
     expect(await baixar(gestor, 'outro-arquivo')).toEqual({ ok: false, error: 'nao-encontrado' });
   });
@@ -106,6 +106,13 @@ describe('nota', () => {
     const { armazem } = emMemoria();
     await guardarNota(armazem, newId)(participante, PDF);
     expect(await baixarComprovante(armazem)(gestor, 'arquivo-1')).toEqual({
+      ok: false,
+      error: 'nao-encontrado',
+    });
+
+    const { armazem: comComprovante } = emMemoria();
+    await guardarComprovante(comComprovante, newId)(gestor, participante.id, PDF);
+    expect(await baixarNota(comComprovante)('arquivo-1')).toEqual({
       ok: false,
       error: 'nao-encontrado',
     });

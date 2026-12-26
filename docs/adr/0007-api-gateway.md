@@ -1,6 +1,6 @@
 # 0007. API Gateway
 
-- Status: Aceito
+- Status: Aceito; entradas do gateway ampliadas por 0022
 - Data: 2026-10-25
 
 ## Contexto
@@ -10,13 +10,13 @@ O [ADR 0001](0001-arquitetura-servicos.md) põe só o API Gateway na rede públi
 Forças em jogo:
 
 - O Traefik open source não valida JWT; o middleware nativo de JWT é do Traefik Hub (pago).
-- O Passaporte UFMS é um Keycloak compartilhado por outros sistemas da universidade: um token do mesmo emissor pode ter sido emitido para outro client.
+- O login da universidade é um Keycloak compartilhado por outros sistemas dela: um token do mesmo emissor pode ter sido emitido para outro client.
 - No ambiente local, o navegador recebe tokens de `http://localhost:8080` (o `iss`), mas os containers alcançam o Keycloak em `http://keycloak:8080`.
 - Os serviços precisam saber quem fez a requisição e com quais papéis, sem cada um validar o token.
 
 ## Decisão
 
-**Roteamento**: Traefik com provider de arquivo (sem acesso ao socket do Docker), configurado em `gateway/traefik/`.
+**Roteamento**: Traefik com provider de arquivo (sem acesso ao socket do Docker), configurado em `gateway/traefik/`. Substitui, no ADR 0002, só a configuração do gateway pelo docker compose; o resto continua valendo.
 
 | Rota pública | Serviço |
 |---|---|
@@ -26,13 +26,13 @@ Forças em jogo:
 
 O prefixo `/api/<contexto>` é removido antes de encaminhar. O gateway não compõe respostas.
 
-**HTTPS**: só a entrada `:443`, com TLS. No ambiente local, o certificado autoassinado padrão do Traefik.
+**HTTPS**: só a entrada `:443`, com TLS (ampliado pelo [ADR 0022](0022-http-no-ambiente-local.md): no ambiente local, também a `:80`, em HTTP). No ambiente local, o certificado autoassinado padrão do Traefik.
 
 **Validação do token**: um verificador próprio, `gateway/` (Hono e [`jose`](https://github.com/panva/jose)), chamado pelo middleware ForwardAuth do Traefik antes de cada requisição. Ele exige `Authorization: Bearer <token>` e confere:
 
 - assinatura, pelas chaves públicas (JWKS) do emissor;
 - emissor (`iss`) e expiração (`exp`);
-- `azp` igual ao client do FACOFFEE, para recusar tokens emitidos a outros sistemas do Passaporte UFMS.
+- `azp` igual ao client do FACOFFEE, para recusar tokens emitidos a outros sistemas que usam o login da universidade.
 
 Token ausente ou inválido → 401, e a requisição não chega ao serviço. Token válido → o Traefik encaminha com os headers `X-User-Id` (o `sub`) e `X-User-Roles` (papéis do realm, separados por vírgula), sobrescrevendo qualquer valor enviado pelo cliente.
 

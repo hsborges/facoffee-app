@@ -41,7 +41,7 @@ const inMemory = (conhecidos = [p1]) => {
 };
 
 describe('receberPagamento', () => {
-  it('RN-FIN-03: saves the pagamento together with Pagamento recebido', async () => {
+  it('RN-FIN-03, RN-FIN-05: saves the pagamento, with its comprovante, together with Pagamento recebido', async () => {
     const { salvos, events, receber } = inMemory();
     expect(await receber(gestor, porPix)).toEqual({ ok: true, value: 'id-1' });
     expect(salvos).toEqual([{ ...porPix, id: 'id-1', recebidoEm: now }]);

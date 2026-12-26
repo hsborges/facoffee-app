@@ -16,8 +16,10 @@ export type ApiDependencies = {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * HTTP API: `GET /health` (200 or 503 with each dependency), `POST /examples` and
- * `GET /examples/:id`. Logs every request except health probes; unhandled errors become 500.
+ * HTTP API: `GET /health` (200 or 503 with each dependency), `POST /registrar-exemplo` and
+ * `GET /exemplo/:id`. Routes, status and error codes follow ADR 0016 and ADR 0035.
+ * Identity comes from the gateway in `X-User-Id` (ADR 0007); without it, 401.
+ * Logs every request except health probes; unhandled errors become 500.
  */
 export const createApp = ({ register, find, health, logger }: ApiDependencies) =>
   new Hono()
@@ -35,21 +37,25 @@ export const createApp = ({ register, find, health, logger }: ApiDependencies) =
     })
     .onError((error, c) => {
       logger.error('unhandled error', { error });
-      return c.json({ error: 'internal-error' }, 500);
+      return c.json({ error: 'erro-interno' }, 500);
     })
     .get('/health', async (c) => {
       const dependencies = await health();
       const healthy = Object.values(dependencies).every(Boolean);
       return c.json({ status: healthy ? 'ok' : 'unhealthy', dependencies }, healthy ? 200 : 503);
     })
-    .post('/examples', async (c) => {
+    .post('/registrar-exemplo', async (c) => {
+      if (!c.req.header('x-user-id')) return c.json({ error: 'nao-autenticado' }, 401);
       const body = await c.req.json().catch(() => null);
-      if (typeof body?.name !== 'string') return c.json({ error: 'name-required' }, 400);
+      if (typeof body?.name !== 'string') return c.json({ error: 'pedido-invalido' }, 400);
       const result = await register({ name: body.name });
-      return result.ok ? c.json(result.value, 201) : c.json({ error: result.error }, 422);
+      return result.ok
+        ? c.json({ id: result.value.id }, 201)
+        : c.json({ error: result.error }, 400);
     })
-    .get('/examples/:id', async (c) => {
+    .get('/exemplo/:id', async (c) => {
+      if (!c.req.header('x-user-id')) return c.json({ error: 'nao-autenticado' }, 401);
       const id = c.req.param('id');
       const example = UUID.test(id) ? await find(id) : undefined;
-      return example ? c.json(example) : c.json({ error: 'not-found' }, 404);
+      return example ? c.json(example) : c.json({ error: 'exemplo-nao-encontrado' }, 404);
     });

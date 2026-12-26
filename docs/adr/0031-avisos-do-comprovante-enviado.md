@@ -1,6 +1,6 @@
 # 0031. Avisos do comprovante enviado
 
-- Status: Aceito
+- Status: Aceito; perfis substituídos por 0035
 - Data: 2026-10-26
 
 ## Contexto
@@ -16,7 +16,7 @@ Forças em jogo:
 
 ## Decisão
 
-Complementa os ADRs 0012 e 0020 e substitui, no ADR 0030, só a regra de que enviar e recusar não geram evento.
+Complementa os ADRs 0001 (lista de eventos), 0012 e 0020 e substitui, no ADR 0030, só a regra de que enviar e recusar não geram evento.
 
 **Eventos**: Financeiro publica, pela outbox e na mesma transação que muda o comprovante enviado:
 
@@ -25,7 +25,7 @@ Complementa os ADRs 0012 e 0020 e substitui, no ADR 0030, só a regra de que env
 
 Editar e cancelar continuam sem evento. Os nomes nos contratos (`receipt`, `reason`) entram no [glossário](../dominio/GLOSSARIO.md#nomes-nos-contratos-de-eventos).
 
-**Gestores em Usuário**: o `GET /acesso`, que o gateway chama antes de toda requisição, passa a guardar também os perfis do token (`gestor`, `participante`) na tabela `usuarios`, junto com nome e e-mail, e a atualizá-los quando mudam. Usuário ganha a rota interna `GET /contato/gestor`, que responde `[{ id, nome, email }]` dos usuários com o perfil `gestor` no último acesso e o acesso ativo. Como `GET /contato/{id}`, fica fora do gateway e responde 404 a requisições com `X-User-Id`.
+**Gestores em Usuário**: o `GET /acesso`, que o gateway chama antes de toda requisição, passa a guardar também os perfis do token (`gestor`, `participante`) na tabela `usuarios`, junto com nome e e-mail, e a atualizá-los quando mudam (perfis substituídos pelo [ADR 0035](0035-normalizacao-da-api-publica.md): só `gestor`). Usuário ganha a rota interna `GET /contato/gestor`, que responde `[{ id, nome, email }]` dos usuários com o perfil `gestor` no último acesso e o acesso ativo. Como `GET /contato/{id}`, fica fora do gateway e responde 404 a requisições com `X-User-Id`.
 
 **Avisos em Notificação**, com o envio, a idempotência e as tentativas do ADR 0020:
 
@@ -40,7 +40,7 @@ Ganhos:
 
 - O gestor sabe do comprovante enviado sem abrir o FACOFFEE, e o participante sabe da recusa e do motivo.
 - Quem é gestor continua decidido só no Keycloak; uma troca de gestor não exige mudança no FACOFFEE.
-- Nome, e-mail e perfis ficam só em Usuário.
+- Nome, e-mail e perfis são mantidos só em Usuário; Notificação só guarda o endereço e o texto de cada e-mail ([ADR 0020](0020-envio-de-e-mails-da-notificacao.md)).
 
 Custos:
 

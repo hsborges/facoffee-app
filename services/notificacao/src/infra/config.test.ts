@@ -8,7 +8,7 @@ const env = {
   USUARIO_URL: 'http://usuario:3000',
   FINANCEIRO_URL: 'http://financeiro:3000',
   SMTP_URL: 'smtp://mailpit:1025',
-  SMTP_FROM: 'FACOFFEE <facoffee@ufms.br>',
+  SMTP_FROM: 'FACOFFEE <facoffee@facoffee.local>',
 };
 
 describe('readConfig', () => {

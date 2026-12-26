@@ -11,7 +11,7 @@ const ler = (arquivo: string) =>
     readFileSync(new URL(`../../../../contracts/events/${arquivo}`, import.meta.url), 'utf8'),
   );
 const ajv = new Ajv({ strict: false });
-addFormats(ajv);
+addFormats.default(ajv);
 ajv.addSchema(ler('envelope.v1.json'));
 
 const contexto = {

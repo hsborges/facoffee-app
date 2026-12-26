@@ -1,6 +1,6 @@
 import { type Contato, type Email, email } from '../domain/aviso.js';
 import {
-  diaEmCampoGrande,
+  diaEmBrasilia,
   lembretesDevidos,
   type Pendente,
   type Registro,
@@ -26,7 +26,7 @@ export type Registrar = (
  * Policy *Lembrar os pendentes*, fired by the agendador (ADR 0027): avisa the cota devida and
  * lembra each pendente once a month, only them and only about their own pendência. Resolves with
  * how many lembretes were registered and the participantes left without e-mail for having no
- * contato. Before `horaDosLembretes`, in Campo Grande, none is due.
+ * contato. Before `horaDosLembretes`, in Brasília, none is due.
  */
 export const lembrarPendentes =
   (
@@ -37,7 +37,7 @@ export const lembrarPendentes =
     horaDosLembretes?: number,
   ) =>
   async (agora: Date) => {
-    const quando = diaEmCampoGrande(agora);
+    const quando = diaEmBrasilia(agora);
     const [pendentes, registrados] = await Promise.all([
       buscarPendentes(),
       buscarRegistrados(quando.mes),

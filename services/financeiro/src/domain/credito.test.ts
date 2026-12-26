@@ -27,12 +27,16 @@ describe('situacao', () => {
     });
   });
 
-  it('RN-FIN-18, RN-FIN-29: keeps crédito and pendência of whoever left', () => {
+  it('RN-FIN-18: keeps crédito and pendência of whoever left', () => {
     expect(situacao({ ...totais, ativo: false, pagoEmCentavos: 9000 })).toEqual({
       id: 'p-1',
       participando: false,
       creditoEmCentavos: 3000,
       pendenciaEmCentavos: 0,
+    });
+    expect(situacao({ ...totais, ativo: false, pagoEmCentavos: 1000 })).toMatchObject({
+      creditoEmCentavos: 0,
+      pendenciaEmCentavos: 5000,
     });
   });
 });
