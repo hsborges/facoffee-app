@@ -9,7 +9,7 @@ import {
   registrarCotaDevida,
   registrarSaida,
 } from './application/participantes.js';
-import { anoAnterior, type CaixinhaDoAno } from './domain/caixinha.js';
+import { anoDe, type CaixinhaDoAno } from './domain/caixinha.js';
 import { confirmar } from './domain/comprovante-enviado.js';
 import type { Event } from './domain/event.js';
 import { queues } from './infra/consumer.js';
@@ -455,7 +455,7 @@ it('RN-FIN-24, RN-FIN-25: reembolsa a gasto do próprio bolso once and publishes
   ]);
 });
 
-it('RN-FIN-24, RN-FIN-30, RN-FIN-33, RNF-03: keeps Saldo da caixinha and Gastos do ano anterior, with gastos pela caixinha and do próprio bolso', async () => {
+it('RN-FIN-24, RN-FIN-30, RN-FIN-33, RN-FIN-38, RNF-03: keeps Saldo da caixinha and the gastos do ano anterior and do ano atual, with gastos pela caixinha and do próprio bolso', async () => {
   const participante = randomUUID();
   publicar(entrou(participante));
   expect(await eventually(async () => (await repository.buscar(participante)) !== undefined)).toBe(
@@ -468,6 +468,8 @@ it('RN-FIN-24, RN-FIN-30, RN-FIN-33, RNF-03: keeps Saldo da caixinha and Gastos 
       saldoEmCentavos: number;
       gastosDoAnoAnteriorEmCentavos: number;
       gastosDoAnoAnteriorPorTipoEmCentavos: Record<string, number>;
+      gastosDoAnoAtualEmCentavos: number;
+      gastosDoAnoAtualPorTipoEmCentavos: Record<string, number>;
     };
   const registrar = async (origem: string, valorEmCentavos: number) => {
     const form = new FormData();
@@ -504,9 +506,10 @@ it('RN-FIN-24, RN-FIN-30, RN-FIN-33, RNF-03: keeps Saldo da caixinha and Gastos 
   const depois = await caixinha();
   expect(depois.saldoEmCentavos - antes.saldoEmCentavos).toBe(4500);
   expect(depois.gastosDoAnoAnteriorEmCentavos).toBe(antes.gastosDoAnoAnteriorEmCentavos);
+  expect(depois.gastosDoAnoAtualEmCentavos - antes.gastosDoAnoAtualEmCentavos).toBe(5500);
 
   // No route registers a gasto in the past, so these go straight to the table.
-  const ano = anoAnterior(new Date());
+  const ano = anoDe(new Date()) - 1;
   const gasto = (
     valorEmCentavos: number,
     origem: 'caixinha' | 'proprio-bolso',
@@ -529,11 +532,15 @@ it('RN-FIN-24, RN-FIN-30, RN-FIN-33, RNF-03: keeps Saldo da caixinha and Gastos 
   ]);
   const doAno = await caixinha();
   expect(doAno.gastosDoAnoAnteriorEmCentavos - antes.gastosDoAnoAnteriorEmCentavos).toBe(750);
-  const porTipo = (tipo: string) =>
-    (doAno.gastosDoAnoAnteriorPorTipoEmCentavos[tipo] ?? 0) -
-    (antes.gastosDoAnoAnteriorPorTipoEmCentavos[tipo] ?? 0);
-  expect(porTipo('cafe')).toBe(700);
-  expect(porTipo('reposicao')).toBe(50);
+  expect(doAno.gastosDoAnoAtualEmCentavos - antes.gastosDoAnoAtualEmCentavos).toBe(5511);
+  const porTipo = (
+    ano: 'gastosDoAnoAnteriorPorTipoEmCentavos' | 'gastosDoAnoAtualPorTipoEmCentavos',
+    tipo: string,
+  ) => (doAno[ano][tipo] ?? 0) - (antes[ano][tipo] ?? 0);
+  expect(porTipo('gastosDoAnoAnteriorPorTipoEmCentavos', 'cafe')).toBe(700);
+  expect(porTipo('gastosDoAnoAnteriorPorTipoEmCentavos', 'reposicao')).toBe(50);
+  expect(porTipo('gastosDoAnoAtualPorTipoEmCentavos', 'outros-itens')).toBe(5500);
+  expect(porTipo('gastosDoAnoAtualPorTipoEmCentavos', 'reposicao')).toBe(11);
 });
 
 it('RN-FIN-24, RN-FIN-31, RN-FIN-32, RNF-03: sums the Caixinha do ano per tipo de gasto, matching the Saldo da caixinha', async () => {
@@ -548,7 +555,7 @@ it('RN-FIN-24, RN-FIN-31, RN-FIN-32, RNF-03: sums the Caixinha do ano per tipo d
     (await (
       await fetch(`${url}${caminho}`, { headers: { 'x-user-id': participante } })
     ).json()) as T;
-  const ano = anoAnterior(new Date()) + 1;
+  const ano = anoDe(new Date());
   const doAno = () => ler<CaixinhaDoAno>(`/caixinha/${ano}`);
   const registrar = async (origem: string, tipo: string, valorEmCentavos: number) => {
     const form = new FormData();

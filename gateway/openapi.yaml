@@ -1019,11 +1019,11 @@ paths:
       operationId: consultarCaixinha
       summary: Caixinha
       description: |
-        Saldo da caixinha e gastos do ano anterior, no total e por tipo de gasto. Qualquer usuário
-        logado consulta; mostra só os totais, sem a situação de ninguém.
+        Saldo da caixinha e gastos do ano anterior e do ano atual, no total e por tipo de gasto.
+        Qualquer usuário logado consulta; mostra só os totais, sem a situação de ninguém.
       responses:
         '200':
-          description: Saldo e gastos do ano anterior.
+          description: Saldo e gastos do ano anterior e do ano atual.
           content:
             application/json:
               schema:
@@ -1033,6 +1033,8 @@ paths:
                     saldoEmCentavos,
                     gastosDoAnoAnteriorEmCentavos,
                     gastosDoAnoAnteriorPorTipoEmCentavos,
+                    gastosDoAnoAtualEmCentavos,
+                    gastosDoAnoAtualPorTipoEmCentavos,
                   ]
                 properties:
                   saldoEmCentavos:
@@ -1051,6 +1053,15 @@ paths:
                   gastosDoAnoAnteriorPorTipoEmCentavos:
                     $ref: '#/components/schemas/PorTipoDeGasto'
                     description: Os mesmos gastos do ano anterior, por tipo de gasto, em centavos de real.
+                  gastosDoAnoAtualEmCentavos:
+                    type: integer
+                    minimum: 0
+                    description: |
+                      Soma dos gastos registrados no ano atual, até agora, contados como os do ano
+                      anterior, em centavos de real. É a base para o valor da cota do ano seguinte.
+                  gastosDoAnoAtualPorTipoEmCentavos:
+                    $ref: '#/components/schemas/PorTipoDeGasto'
+                    description: Os mesmos gastos do ano atual, por tipo de gasto, em centavos de real.
               example:
                 saldoEmCentavos: 4500
                 gastosDoAnoAnteriorEmCentavos: 384000
@@ -1059,6 +1070,12 @@ paths:
                   outros-itens: 108000
                   conserto-e-manutencao: 30000
                   reposicao: 6000
+                gastosDoAnoAtualEmCentavos: 351000
+                gastosDoAnoAtualPorTipoEmCentavos:
+                  cafe: 225000
+                  outros-itens: 99000
+                  conserto-e-manutencao: 27000
+                  reposicao: 0
         '401':
           $ref: '#/components/responses/NaoAutenticado'
         '403':

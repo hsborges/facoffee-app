@@ -187,11 +187,11 @@ O complemento é dividido entre todos os participantes ativos no momento da soli
 %%{init: {"theme": "neutral"}}%%
 flowchart LR
 
-    R1["👁 Gastos do ano anterior (Financeiro)"] --> A1["👤 Gestor, antes de o ano começar"] --> C1["▶ Definir valor da cota"] --> G1["▣ Tipo de cota (Participação)"] --> E1["⚡ Valor da cota definido"]
+    R1["👁 Gastos do ano anterior e do ano atual (Financeiro)"] --> A1["👤 Gestor, antes de o ano começar"] --> C1["▶ Definir valor da cota"] --> G1["▣ Tipo de cota (Participação)"] --> E1["⚡ Valor da cota definido"]
     P1["⚙ Todo início de ano, repetir o valor que o gestor não definiu"] --> G1
 ```
 
-O gestor consulta os gastos do ano anterior em Financeiro e define o valor em Participação, antes de o ano começar; no primeiro ano de uso, a qualquer momento. Os participantes veem as mesmas leituras, *Gastos do ano anterior* e *Valores da cota*, para entender de onde vem o valor. Nenhum contexto consulta o outro diretamente. Se o gestor não define o valor de um tipo de cota até o início do ano, a política repete o valor do ano anterior e publica *Valor da cota definido*.
+O gestor consulta em Financeiro os gastos do ano atual, até agora, e os do ano anterior, e define o valor em Participação, antes de o ano começar; no primeiro ano de uso, a qualquer momento. Os participantes veem as mesmas leituras, *Gastos do ano anterior* e *Valores da cota*, para entender de onde vem o valor. Nenhum contexto consulta o outro diretamente. Se o gestor não define o valor de um tipo de cota até o início do ano, a política repete o valor do ano anterior e publica *Valor da cota definido*.
 
 ### Eventos
 
@@ -225,6 +225,7 @@ O contexto Participação também recebe um evento do contexto Usuário:
 | **Saldo da caixinha** | Financeiro | Pagamentos recebidos menos gastos pagos pela caixinha e reembolsos feitos. | O gestor, para decidir se precisa pedir complemento; os participantes, para acompanhar. |
 | **Caixinha do ano** | Financeiro | Saldo da caixinha no início do ano, pagamentos recebidos no ano, o que saiu no ano por tipo de gasto (gastos pagos pela caixinha e reembolsos feitos) e o saldo no fim do ano, que é o do início mais o que entrou menos o que saiu. | Todos os participantes, para acompanhar quanto entrou, quanto saiu com cada coisa e quanto sobrou. Mostra só totais, sem a situação de ninguém. |
 | **Gastos do ano anterior** | Financeiro | Soma dos gastos feitos no ano anterior, no total e por tipo de gasto. | O gestor, para definir o valor da cota; todos os participantes, para entender de onde vem o valor de cada tipo de cota. Mostra só totais, sem a situação de ninguém. |
+| **Gastos do ano atual** | Financeiro | Soma dos gastos feitos no ano atual, até agora, contados como os do ano anterior. | O gestor, para definir o valor da cota do ano seguinte (RN-FIN-38). |
 | **Valores da cota** | Participação | O valor de cada tipo de cota no ano atual, ou num ano pedido. | Todos os participantes, para saber quanto custa cada tipo de cota e compará-lo com os gastos do ano anterior; o gestor, para ver o que já definiu para o ano seguinte. |
 | **Comprovantes enviados** | Financeiro | Os comprovantes enviados pelos participantes, com a situação de cada um: a confirmar, confirmado (com o valor confirmado) ou recusado (com o motivo). | O gestor, só os a confirmar, para analisar; o participante, só os próprios, para acompanhar. |
 | **Participantes ativos** | Financeiro | Quem entrou e ainda não saiu, segundo os eventos de Participação. | O complemento, para ser dividido em partes iguais. |
@@ -321,4 +322,4 @@ Nenhum no momento.
 | 2.14 | 2026-10-27 | A leitura *Valores da cota* também responde por um ano pedido, para o gestor ver o que já definiu para o ano seguinte (RN-PAR-16). |
 | 2.15 | 2026-10-28 | Nova leitura *Participantes* (Participação), só para o gestor, com o tipo de cota de cada um (RN-PAR-17, [ADR 0035](../adr/0035-normalizacao-da-api-publica.md)). O diagrama da arquitetura passa à [v2](../arquitetura/visao-geral-v2.png). |
 | 2.16 | 2026-10-29 | A leitura *Caixinha do ano* substitui a *Caixinha do mês*: o que entrou, o que saiu por tipo de gasto e o saldo no início e no fim do ano ([ADR 0036](../adr/0036-caixinha-do-ano.md)). |
-| 2.17 | 2026-12-26 | Revisão de coerência. O gestor deixa de ser papel de um participante: também pode ser participante. A compra é um dos gastos, não um tipo de gasto. No mapa conceitual, só o gasto pago pela caixinha sai dela direto. O gestor define o valor da cota antes de o ano começar, e *Valor da cota definido* é de um tipo de cota. Base atualizada para o glossário 2.11 e o diagrama v2. |
+| 2.17 | 2026-12-26 | Revisão de coerência. O gestor deixa de ser papel de um participante: também pode ser participante. A compra é um dos gastos, não um tipo de gasto. No mapa conceitual, só o gasto pago pela caixinha sai dela direto. O gestor define o valor da cota antes de o ano começar, e *Valor da cota definido* é de um tipo de cota. Nova leitura *Gastos do ano atual*, para o gestor definir o valor do ano seguinte (RN-FIN-38). Base atualizada para o glossário 2.11 e o diagrama v2. |

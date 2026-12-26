@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { consultarCaixinha, consultarCaixinhaDoAno } from './caixinha.js';
 
 describe('consultarCaixinha', () => {
-  it('gives the saldo and the gastos of the year before the current one in Brasília', async () => {
-    const anos: number[] = [];
+  it('RN-FIN-33, RN-FIN-38: gives the saldo and the gastos of the year before and of the current one, in Brasília', async () => {
     const consultar = consultarCaixinha(
       {
         totais: async () => ({
@@ -14,13 +13,15 @@ describe('consultarCaixinha', () => {
           ],
           reembolsadoEmCentavos: 4590,
         }),
-        gastosDoAno: async (ano) => {
-          anos.push(ano);
-          return [
-            { tipo: 'cafe', valorEmCentavos: 100000 },
-            { tipo: 'outros-itens', valorEmCentavos: 23456 },
-          ];
-        },
+        gastosDoAno: async (ano) =>
+          ano === 2025
+            ? [
+                { tipo: 'cafe', valorEmCentavos: 100000 },
+                { tipo: 'outros-itens', valorEmCentavos: 23456 },
+              ]
+            : ano === 2026
+              ? [{ tipo: 'reposicao', valorEmCentavos: 700 }]
+              : [],
         movimento: async () => ({ recebidoEmCentavos: 0, saidas: [] }),
       },
       { now: () => new Date('2027-01-01T02:00:00Z') },
@@ -34,8 +35,14 @@ describe('consultarCaixinha', () => {
         'conserto-e-manutencao': 0,
         reposicao: 0,
       },
+      gastosDoAnoAtualEmCentavos: 700,
+      gastosDoAnoAtualPorTipoEmCentavos: {
+        cafe: 0,
+        'outros-itens': 0,
+        'conserto-e-manutencao': 0,
+        reposicao: 700,
+      },
     });
-    expect(anos).toEqual([2025]);
   });
 });
 

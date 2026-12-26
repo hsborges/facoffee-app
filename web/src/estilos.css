@@ -791,6 +791,11 @@ main [role="alert"] {
   margin-bottom: 1rem;
 }
 
+/* O total continua à direita quando o título quebra no celular. */
+.titulo-com-valor > span {
+  margin-left: auto;
+}
+
 .titulo-com-valor small {
   color: var(--mocha-texto);
   font-family: var(--fonte-corpo);

@@ -17,7 +17,7 @@ Funcionalidade: RF-PAR-05 Definir o valor da cota
 
 O valor que o gestor não define até a virada do ano repete o do ano anterior (RN-PAR-15) e não muda mais durante o ano (RN-PAR-14). No primeiro ano de uso não há valor para repetir, e o gestor define a qualquer momento.
 
-Os gastos do ano anterior, que embasam o valor, estão em RN-FIN-33. O aviso aos participantes está em RN-NOT-01.
+Os gastos que embasam o valor estão em RN-FIN-33, os do ano anterior, e em RN-FIN-38, os do ano atual até agora. O aviso aos participantes está em RN-NOT-01.
 
 ## Regras
 

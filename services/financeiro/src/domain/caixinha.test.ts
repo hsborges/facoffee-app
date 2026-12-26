@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { anoAnterior, caixinha, caixinhaDoAno, saldoDaCaixinha } from './caixinha.js';
+import { anoDe, caixinha, caixinhaDoAno, saldoDaCaixinha } from './caixinha.js';
 
 describe('saldoDaCaixinha', () => {
   it('RN-FIN-30: takes out gastos pagos pela caixinha and reembolsos, but not gastos do próprio bolso', () => {
@@ -27,13 +27,17 @@ describe('saldoDaCaixinha', () => {
 });
 
 describe('caixinha', () => {
-  it('RN-FIN-33: sums the gastos do ano anterior in total and per tipo de gasto, besides the saldo', () => {
+  it('RN-FIN-33, RN-FIN-38: sums the gastos do ano anterior and do ano atual in total and per tipo de gasto, besides the saldo', () => {
     expect(
-      caixinha({ recebidoEmCentavos: 5000, gastos: [], reembolsadoEmCentavos: 0 }, [
-        { tipo: 'cafe', valorEmCentavos: 60000 },
-        { tipo: 'reposicao', valorEmCentavos: 4000 },
-        { tipo: 'cafe', valorEmCentavos: 500 },
-      ]),
+      caixinha(
+        { recebidoEmCentavos: 5000, gastos: [], reembolsadoEmCentavos: 0 },
+        [
+          { tipo: 'cafe', valorEmCentavos: 60000 },
+          { tipo: 'reposicao', valorEmCentavos: 4000 },
+          { tipo: 'cafe', valorEmCentavos: 500 },
+        ],
+        [{ tipo: 'outros-itens', valorEmCentavos: 1200 }],
+      ),
     ).toEqual({
       saldoEmCentavos: 5000,
       gastosDoAnoAnteriorEmCentavos: 64500,
@@ -42,6 +46,13 @@ describe('caixinha', () => {
         'outros-itens': 0,
         'conserto-e-manutencao': 0,
         reposicao: 4000,
+      },
+      gastosDoAnoAtualEmCentavos: 1200,
+      gastosDoAnoAtualPorTipoEmCentavos: {
+        cafe: 0,
+        'outros-itens': 1200,
+        'conserto-e-manutencao': 0,
+        reposicao: 0,
       },
     });
   });
@@ -77,9 +88,9 @@ describe('caixinhaDoAno', () => {
   });
 });
 
-describe('anoAnterior', () => {
+describe('anoDe', () => {
   it('RNF-03: turns the year at midnight in Brasília, not in UTC', () => {
-    expect(anoAnterior(new Date('2027-01-01T02:59:59Z'))).toBe(2025);
-    expect(anoAnterior(new Date('2027-01-01T03:00:00Z'))).toBe(2026);
+    expect(anoDe(new Date('2027-01-01T02:59:59Z'))).toBe(2026);
+    expect(anoDe(new Date('2027-01-01T03:00:00Z'))).toBe(2027);
   });
 });

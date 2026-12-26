@@ -136,7 +136,7 @@ Cada necessidade aponta para onde o domínio a trata. As funcionalidades e as re
 | Registrar gastos com nota e reembolsar quem pagou | Gestor | [Gasto](../dominio/GLOSSARIO.md#gasto), [Nota](../dominio/GLOSSARIO.md#nota), [Reembolso](../dominio/GLOSSARIO.md#reembolso) |
 | Resumo do ano: entrou, saiu e sobrou | Todos | Leitura *Caixinha do ano* (Financeiro), com o que saiu por [Tipo de gasto](../dominio/GLOSSARIO.md#tipo-de-gasto) |
 | Pedir complemento quando a caixinha não dá conta | Gestor | [Complemento](../dominio/GLOSSARIO.md#complemento) |
-| Embasar o valor da cota do ano | Gestor e participantes | Leituras *Gastos do ano anterior* (Financeiro), por [Tipo de gasto](../dominio/GLOSSARIO.md#tipo-de-gasto), e *Valores da cota* (Participação), visíveis a todos |
+| Embasar o valor da cota do ano | Gestor e participantes | Leituras *Gastos do ano anterior* e *Gastos do ano atual* (Financeiro), por [Tipo de gasto](../dominio/GLOSSARIO.md#tipo-de-gasto), e *Valores da cota* (Participação), visíveis a todos |
 
 ## Fora do escopo
 
@@ -171,4 +171,4 @@ Cada necessidade aponta para onde o domínio a trata. As funcionalidades e as re
 | 1.4 | 2026-10-26 | Decidida a questão dos lembretes (#72): aviso da cota devida no início do mês e um lembrete por mês, a partir do dia 10, aos pendentes ativos. |
 | 1.5 | 2026-10-26 | O participante envia o próprio comprovante, que só vale como pagamento quando o gestor confirma (#87). |
 | 1.6 | 2026-10-29 | O resumo passa a ser do ano: a leitura *Caixinha do ano* substitui a *Caixinha do mês* ([ADR 0036](../adr/0036-caixinha-do-ano.md)). |
-| 1.7 | 2026-12-26 | Revisão de coerência. As regras são apontadas em [docs/requisitos/](../requisitos/README.md). A prestação de contas do mês é atendida pelo resumo do ano. As metas contam a partir do uso. O aviso do valor da cota consta como ainda não enviado. Base atualizada para o glossário 2.11 e os modelos 2.17. |
+| 1.7 | 2026-12-26 | Revisão de coerência. As regras são apontadas em [docs/requisitos/](../requisitos/README.md). A prestação de contas do mês é atendida pelo resumo do ano. As metas contam a partir do uso. O aviso do valor da cota consta como ainda não enviado. As pessoas são proto-personas, fictícias. O gestor vê também os gastos do ano atual ao definir o valor da cota. Base atualizada para o glossário 2.11 e os modelos 2.17. |

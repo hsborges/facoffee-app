@@ -171,6 +171,7 @@ Dois termos aparecem em mais de um contexto:
 - [RN-FIN-24](../requisitos/financeiro/registrar-gasto-e-reembolsar.md#rn-fin-24-gasto-pago-do-próprio-bolso-gera-reembolso-e-só-sai-da-caixinha-no-reembolso) Gasto pago do próprio bolso gera reembolso, e só sai da caixinha no reembolso
 - [RN-FIN-22](../requisitos/financeiro/registrar-gasto-e-reembolsar.md#rn-fin-22-todo-gasto-tem-um-só-tipo-de-gasto) Todo gasto tem um só tipo de gasto
 - [RN-FIN-33](../requisitos/financeiro/acompanhar-a-caixinha.md#rn-fin-33-os-gastos-do-ano-anterior-por-tipo-de-gasto-ficam-visíveis-a-todos) Os gastos do ano anterior, por tipo de gasto, ficam visíveis a todos
+- [RN-FIN-38](../requisitos/financeiro/acompanhar-a-caixinha.md#rn-fin-38-os-gastos-do-ano-atual-até-agora-embasam-a-cota-do-ano-seguinte) Os gastos do ano atual, até agora, embasam a cota do ano seguinte
 
 **O gestor também diz:** "despesa", "o que saiu".
 
@@ -329,6 +330,7 @@ Dois termos aparecem em mais de um contexto:
 - [RN-PAR-14](../requisitos/participacao/definir-o-valor-da-cota.md#rn-par-14-o-valor-da-cota-não-muda-durante-o-ano) O valor da cota não muda durante o ano
 - [RN-PAR-15](../requisitos/participacao/definir-o-valor-da-cota.md#rn-par-15-sem-definição-até-o-início-do-ano-repete-se-o-valor-do-ano-anterior) Sem definição até o início do ano, repete-se o valor do ano anterior
 - [RN-PAR-16](../requisitos/participacao/definir-o-valor-da-cota.md#rn-par-16-todos-veem-o-valor-de-cada-tipo-de-cota-do-ano) Todos veem o valor de cada tipo de cota do ano
+- [RN-FIN-38](../requisitos/financeiro/acompanhar-a-caixinha.md#rn-fin-38-os-gastos-do-ano-atual-até-agora-embasam-a-cota-do-ano-seguinte) Os gastos do ano atual, até agora, embasam a cota do ano seguinte
 - [RN-NOT-01](../requisitos/notificacao/avisar-os-participantes.md#rn-not-01-os-participantes-são-avisados-quando-o-valor-da-cota-é-definido) Os participantes são avisados quando o valor da cota é definido
 
 **Relacionados:** [Tipo de cota](#tipo-de-cota), [Cota](#cota), [Gasto](#gasto), [Gestor](#gestor).

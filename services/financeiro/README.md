@@ -3,7 +3,7 @@
 Contexto de negócio. Pagamentos, comprovantes enviados, crédito, pendências, complementos, gastos, reembolsos e caixinha.
 
 - **Agregados:** Participante, Comprovante enviado, Caixinha, Complemento
-- **Leituras:** Crédito e pendentes, Saldo da caixinha, Caixinha do ano, Gastos do ano anterior, Participantes ativos, Comprovantes enviados
+- **Leituras:** Crédito e pendentes, Saldo da caixinha, Caixinha do ano, Gastos do ano anterior, Gastos do ano atual, Participantes ativos, Comprovantes enviados
 - **Publica:** Pagamento recebido, Complemento solicitado, Reembolso feito, Comprovante enviado, Comprovante recusado
 - **Consome:** Cota devida, Participante entrou, Participante saiu
 - **Arquivos:** Comprovante, Nota
@@ -121,11 +121,12 @@ O valor é dividido em partes iguais entre os participantes ativos no momento, i
 
 | Rota pública | Resposta |
 |---|---|
-| `GET /api/financeiro/caixinha` | `{ saldoEmCentavos, gastosDoAnoAnteriorEmCentavos, gastosDoAnoAnteriorPorTipoEmCentavos: { cafe, outros-itens, conserto-e-manutencao, reposicao } }`, para qualquer usuário logado: 200 |
+| `GET /api/financeiro/caixinha` | `{ saldoEmCentavos, gastosDoAnoAnteriorEmCentavos, gastosDoAnoAnteriorPorTipoEmCentavos: { cafe, outros-itens, conserto-e-manutencao, reposicao }, gastosDoAnoAtualEmCentavos, gastosDoAnoAtualPorTipoEmCentavos: { … } }`, para qualquer usuário logado: 200 |
 | `GET /api/financeiro/caixinha/<ano>` | `{ ano, saldoNoInicioEmCentavos, recebidoEmCentavos, gastosPorTipoEmCentavos: { cafe, outros-itens, conserto-e-manutencao, reposicao }, saldoNoFimEmCentavos }`, a leitura *Caixinha do ano*, para qualquer usuário logado: 200, ou 400 se o ano não está em `AAAA` |
 
 - *Saldo da caixinha*: pagamentos recebidos − gastos pagos pela caixinha − reembolsos. O gasto do próprio bolso só sai no reembolso. Fica negativo quando os gastos passam do que entrou.
 - *Gastos do ano anterior*: soma de todos os gastos, de qualquer origem, feitos no ano anterior pelo horário de Brasília ([ADR 0039](../../docs/adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)), no total e por tipo de gasto. Só totais: não mostra a situação de ninguém.
+- *Gastos do ano atual*: a mesma soma, do ano atual até agora; embasa o valor da cota do ano seguinte.
 - *Caixinha do ano*: o que saiu por tipo são os gastos pagos pela caixinha e os reembolsos feitos no ano, cada um pelo tipo do seu gasto; assim saldo no fim = saldo no início + recebido − gastos, e no ano atual é o saldo da caixinha. O ano vira pelo horário de Brasília. Só totais: não mostra a situação de ninguém.
 
 ### Crédito e pendentes

@@ -456,21 +456,36 @@ export const PorTipoDeGasto = ({
 /** The year now, in Brasília (ADR 0039). */
 export const anoAtual = () => Number(mesEmBrasilia(new Date()).slice(0, 4));
 
-/** The gastos do ano anterior per tipo de gasto, and their total. */
-export const GastosDoAnoAnterior = ({ caixinha }: { caixinha: CaixinhaLida }) => (
-  <div data-testid="gastos-do-ano-anterior">
-    <h3 className="titulo-com-valor">
-      Gastos de {anoAtual() - 1}
-      <span data-testid="total-do-ano-anterior">
-        {emReais(caixinha.gastosDoAnoAnteriorEmCentavos)}
-      </span>
-    </h3>
-    <PorTipoDeGasto
-      valores={caixinha.gastosDoAnoAnteriorPorTipoEmCentavos}
-      testId={(tipo) => `gasto-do-ano-anterior-${tipo}`}
-    />
-  </div>
-);
+/** The gastos do ano anterior, or do atual up to now, per tipo de gasto, and their total. */
+export const GastosDoAno = ({
+  caixinha,
+  qual,
+}: {
+  caixinha: CaixinhaLida;
+  qual: 'anterior' | 'atual';
+}) => {
+  const [titulo, total, porTipo] =
+    qual === 'anterior'
+      ? [
+          `Gastos de ${anoAtual() - 1}`,
+          caixinha.gastosDoAnoAnteriorEmCentavos,
+          caixinha.gastosDoAnoAnteriorPorTipoEmCentavos,
+        ]
+      : [
+          `Gastos de ${anoAtual()} até agora`,
+          caixinha.gastosDoAnoAtualEmCentavos,
+          caixinha.gastosDoAnoAtualPorTipoEmCentavos,
+        ];
+  return (
+    <div data-testid={`gastos-do-ano-${qual}`}>
+      <h3 className="titulo-com-valor">
+        {titulo}
+        <span data-testid={`total-do-ano-${qual}`}>{emReais(total)}</span>
+      </h3>
+      <PorTipoDeGasto valores={porTipo} testId={(tipo) => `gasto-do-ano-${qual}-${tipo}`} />
+    </div>
+  );
+};
 
 /** The valor of each tipo de cota this year, or that it is not defined yet. */
 export const ValoresDaCota = ({ valores }: { valores: readonly ValorDaCota[] }) =>
@@ -1375,7 +1390,7 @@ export const Caixinha = ({ token }: { token: string }) => {
                   <summary data-testid="ver-gastos-do-ano-anterior">
                     Ver os gastos de {ano - 1}
                   </summary>
-                  <GastosDoAnoAnterior caixinha={caixinha.valor} />
+                  <GastosDoAno caixinha={caixinha.valor} qual="anterior" />
                 </details>
               )}
             </div>

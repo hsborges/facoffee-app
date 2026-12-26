@@ -1,5 +1,5 @@
 import {
-  anoAnterior,
+  anoDe,
   type Caixinha,
   type CaixinhaDoAno,
   caixinha,
@@ -21,14 +21,16 @@ export type BuscarCaixinha = {
   readonly movimento: (ano: number, periodo: 'antes' | 'no-ano') => Promise<Movimento>;
 };
 
-/** Leituras *Saldo da caixinha* and *Gastos do ano anterior*; any participante sees them. */
+/** Leituras *Saldo da caixinha* and *Gastos do ano anterior* and *do ano atual*; anyone sees them. */
 export const consultarCaixinha =
   (buscar: BuscarCaixinha, clock: Pick<Clock, 'now'>) => async (): Promise<Caixinha> => {
-    const [totais, gastosDoAnoAnterior] = await Promise.all([
+    const ano = anoDe(clock.now());
+    const [totais, gastosDoAnoAnterior, gastosDoAnoAtual] = await Promise.all([
       buscar.totais(),
-      buscar.gastosDoAno(anoAnterior(clock.now())),
+      buscar.gastosDoAno(ano - 1),
+      buscar.gastosDoAno(ano),
     ]);
-    return caixinha(totais, gastosDoAnoAnterior);
+    return caixinha(totais, gastosDoAnoAnterior, gastosDoAnoAtual);
   };
 
 /** Leitura *Caixinha do ano*; any participante sees it, as it shows no one's situação. */

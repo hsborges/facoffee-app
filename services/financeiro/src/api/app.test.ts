@@ -158,6 +158,13 @@ const app = (deps: Partial<ApiDependencies> = {}) => {
         'conserto-e-manutencao': 10000,
         reposicao: 0,
       },
+      gastosDoAnoAtualEmCentavos: 700,
+      gastosDoAnoAtualPorTipoEmCentavos: {
+        cafe: 700,
+        'outros-itens': 0,
+        'conserto-e-manutencao': 0,
+        reposicao: 0,
+      },
     }),
     consultarCaixinhaDoAno: async (ano) => ({
       ano,
@@ -779,6 +786,8 @@ describe('GET /caixinha', () => {
       saldoEmCentavos: -1500,
       gastosDoAnoAnteriorEmCentavos: 90000,
       gastosDoAnoAnteriorPorTipoEmCentavos: { cafe: 60000 },
+      gastosDoAnoAtualEmCentavos: 700,
+      gastosDoAnoAtualPorTipoEmCentavos: { cafe: 700 },
     });
     expect((await app().request('/caixinha')).status).toBe(401);
   });

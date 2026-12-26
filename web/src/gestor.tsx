@@ -37,7 +37,7 @@ import {
   Carregando,
   depoisDoPagamento,
   FalhaAoCarregar,
-  GastosDoAnoAnterior,
+  GastosDoAno,
   MesNavegavel,
   Selo,
   situacaoDe,
@@ -1314,8 +1314,9 @@ export const definirValoresDaCota = async (
 
 /**
  * *Valor da cota* (gestor): the valores of this year and of the next, once defined; the gastos do
- * ano anterior they come from; and definir the valor of each tipo de cota still missing, for this
- * year while one is, or else for the next (`definicaoDoValorDaCota`).
+ * ano anterior and do atual they come from (RN-FIN-33, RN-FIN-38); and definir the valor of each
+ * tipo de cota still missing, for this year while one is, or else for the next
+ * (`definicaoDoValorDaCota`).
  */
 export const ValorDaCota = ({ token }: { token: string }) => {
   const ano = anoAtual();
@@ -1449,7 +1450,10 @@ export const ValorDaCota = ({ token }: { token: string }) => {
           </section>
         )}
         <section className="cartao">
-          <GastosDoAnoAnterior caixinha={caixinha.valor} />
+          <GastosDoAno caixinha={caixinha.valor} qual="atual" />
+        </section>
+        <section className="cartao">
+          <GastosDoAno caixinha={caixinha.valor} qual="anterior" />
         </section>
       </div>
     </div>

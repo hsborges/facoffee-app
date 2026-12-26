@@ -30,7 +30,7 @@ Os termos seguem o [glossário](docs/dominio/GLOSSARIO.md).
 
 - Ver todos os participantes, com crédito e pendências.
 - Receber pagamentos por PIX (com comprovante) ou em dinheiro, ou confirmar o comprovante enviado pelo participante, corrigindo o valor se preciso, avisado por e-mail de cada comprovante enviado. O que for pago a mais vira crédito e abate as próximas cotas sozinho.
-- Reembolsar gastos, solicitar complemento e definir o valor da cota.
+- Reembolsar gastos, solicitar complemento e definir o valor da cota, com os gastos do ano atual e do anterior à vista.
 - Desativar e reativar o acesso de um participante.
 
 **Sozinho**

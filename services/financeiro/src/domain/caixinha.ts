@@ -10,7 +10,7 @@ export type TotaisDaCaixinha = {
   readonly reembolsadoEmCentavos: number;
 };
 
-/** Leituras *Saldo da caixinha* and *Gastos do ano anterior*. */
+/** Leituras *Saldo da caixinha*, *Gastos do ano anterior* and *Gastos do ano atual*. */
 export type Caixinha = {
   /** Negative when the gastos pela caixinha passed what was received. */
   readonly saldoEmCentavos: number;
@@ -18,6 +18,10 @@ export type Caixinha = {
   readonly gastosDoAnoAnteriorEmCentavos: number;
   /** The same gastos, per tipo de gasto. */
   readonly gastosDoAnoAnteriorPorTipoEmCentavos: Readonly<Record<TipoDeGasto, number>>;
+  /** The gastos of this year up to now, counted alike: the base for the valor of the next year. */
+  readonly gastosDoAnoAtualEmCentavos: number;
+  /** The same gastos, per tipo de gasto. */
+  readonly gastosDoAnoAtualPorTipoEmCentavos: Readonly<Record<TipoDeGasto, number>>;
 };
 
 /**
@@ -61,14 +65,17 @@ const porTipo = (valores: ValorPorTipo) =>
     TIPOS_DE_GASTO.map((tipo) => [tipo, soma(valores.filter((valor) => valor.tipo === tipo))]),
   ) as Record<TipoDeGasto, number>;
 
-/** *Saldo da caixinha* and *Gastos do ano anterior*, from the gastos feitos that year. */
+/** The {@link Caixinha}, from its totais and the gastos feitos in the year before and in this one. */
 export const caixinha = (
   totais: TotaisDaCaixinha,
   gastosDoAnoAnterior: ValorPorTipo,
+  gastosDoAnoAtual: ValorPorTipo,
 ): Caixinha => ({
   saldoEmCentavos: saldoDaCaixinha(totais),
   gastosDoAnoAnteriorEmCentavos: soma(gastosDoAnoAnterior),
   gastosDoAnoAnteriorPorTipoEmCentavos: porTipo(gastosDoAnoAnterior),
+  gastosDoAnoAtualEmCentavos: soma(gastosDoAnoAtual),
+  gastosDoAnoAtualPorTipoEmCentavos: porTipo(gastosDoAnoAtual),
 });
 
 /**
@@ -91,5 +98,5 @@ export const FUSO = 'America/Sao_Paulo';
 
 const formatoDoAno = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO, year: 'numeric' });
 
-/** The year before the one of `agora`, in Brasília time. */
-export const anoAnterior = (agora: Date): number => Number(formatoDoAno.format(agora)) - 1;
+/** The year of an instant in Brasília time. */
+export const anoDe = (instante: Date): number => Number(formatoDoAno.format(instante));

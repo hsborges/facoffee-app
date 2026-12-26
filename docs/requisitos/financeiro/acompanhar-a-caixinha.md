@@ -3,7 +3,7 @@
 - Contexto: Financeiro · Para quem: Todos
 - Necessidades: Resumo do ano: entrou, saiu e sobrou; Embasar o valor da cota do ano ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Caixinha](../../dominio/GLOSSARIO.md#caixinha), [Saldo da caixinha](../../dominio/GLOSSARIO.md#saldo-da-caixinha), [Tipo de gasto](../../dominio/GLOSSARIO.md#tipo-de-gasto)
-- Origem: leituras *Saldo da caixinha*, *Caixinha do ano* e *Gastos do ano anterior* ([Modelos](../../dominio/MODELOS.md#leituras)), [ADR 0036](../../adr/0036-caixinha-do-ano.md)
+- Origem: leituras *Saldo da caixinha*, *Caixinha do ano*, *Gastos do ano anterior* e *Gastos do ano atual* ([Modelos](../../dominio/MODELOS.md#leituras)), [ADR 0036](../../adr/0036-caixinha-do-ano.md)
 
 ```gherkin
 # language: pt
@@ -81,4 +81,22 @@ Regra: RN-FIN-33 Os gastos do ano anterior, por tipo de gasto, ficam visíveis a
     Dado que em 2025 foram registrados gastos de R$ 1.200,00 em café e de R$ 300,00 em conserto e manutenção
     Quando Ana, participante, consulta a caixinha em 2026
     Então vê o total de R$ 1.500,00 e o valor de cada tipo de gasto em 2025
+```
+
+### RN-FIN-38 Os gastos do ano atual, até agora, embasam a cota do ano seguinte
+
+- Termo: [Gasto](../../dominio/GLOSSARIO.md#gasto), [Valor da cota](../../dominio/GLOSSARIO.md#valor-da-cota) · Origem: leitura *Gastos do ano atual* ([Modelos](../../dominio/MODELOS.md#leituras))
+
+O gestor define a cota do ano seguinte antes de o ano atual acabar (RF-PAR-05). Por isso vê, em *Valor da cota*, os gastos do ano atual até agora, contados como os do ano anterior (RN-FIN-33), e os do ano anterior, que já está completo.
+
+```gherkin
+# language: pt
+Regra: RN-FIN-38 Os gastos do ano atual, até agora, embasam a cota do ano seguinte
+
+  Cenário: gestor vai definir a cota do ano seguinte
+    Dado que em 2025 foram registrados gastos de R$ 1.500,00
+    E que em 2026, até agora, foram registrados gastos de R$ 1.000,00 em café e de R$ 200,00 em reposição
+    Quando o gestor vai definir o valor da cota de 2027
+    Então vê o total de R$ 1.200,00 em 2026 até agora, com o valor de cada tipo de gasto
+    E vê o total de R$ 1.500,00 em 2025
 ```
