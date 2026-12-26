@@ -157,7 +157,7 @@ describe('listaDeConferencia', () => {
     expect(listaDeConferencia(3000)).toEqual([
       'É um comprovante de PIX, legível',
       'O valor é R$\u00a030,00',
-      'A data é deste mês',
+      'A data é recente',
     ]);
     expect(listaDeConferencia(2550)[1]).toBe('O valor é R$\u00a025,50');
   });
@@ -167,7 +167,7 @@ describe('conferidosComOValor', () => {
   it('RN-FIN-36: correcting the valor unchecks its step, even when the valor goes back to the one before', () => {
     const todos = new Set(listaDeConferencia(3000));
     const corrigido = conferidosComOValor(todos, 2500);
-    expect([...corrigido]).toEqual(['É um comprovante de PIX, legível', 'A data é deste mês']);
+    expect([...corrigido]).toEqual(['É um comprovante de PIX, legível', 'A data é recente']);
     expect([...conferidosComOValor(corrigido, 3000)]).toEqual([...corrigido]);
     expect(conferidosComOValor(todos, 3000)).toEqual(todos);
   });

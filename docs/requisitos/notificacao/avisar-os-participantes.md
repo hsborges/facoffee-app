@@ -96,6 +96,6 @@ Regra: RN-NOT-05 Comprovante enviado avisa cada gestor, com quem enviou e o valo
 Regra: RN-NOT-06 Comprovante recusado avisa o participante, com o valor e o motivo
 
   Cenário: comprovante recusado
-    Quando o gestor recusa o comprovante de R$ 60,00 de Ana com o motivo "comprovante de outro mês"
+    Quando o gestor recusa o comprovante de R$ 60,00 de Ana com o motivo "comprovante antigo"
     Então Ana recebe um e-mail com R$ 60,00 e o motivo
 ```

@@ -121,7 +121,7 @@ export const creditoOuPendencia = (situacao: CreditoEPendente) =>
 export const listaDeConferencia = (valorEmCentavos: number) => [
   'É um comprovante de PIX, legível',
   `O valor é ${emReais(valorEmCentavos)}`,
-  'A data é deste mês',
+  'A data é recente',
 ];
 
 /**
@@ -135,7 +135,7 @@ export const conferidosComOValor = (conferidos: ReadonlySet<string>, valorEmCent
 
 /** RN-FIN-36: the motivos that fill the motivo da recusa. */
 export const MOTIVOS_COMUNS = [
-  'Comprovante de outro mês',
+  'Comprovante antigo',
   'Valor diferente do informado',
   'Arquivo ilegível',
   'Não é um comprovante de PIX',

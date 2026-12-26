@@ -85,7 +85,7 @@ Regra: RN-FIN-10 A recusa tem motivo, que o participante vê
 
   Cenário: gestor recusa
     Dado que Ana enviou um comprovante de R$ 60,00
-    Quando o gestor recusa o comprovante com o motivo "comprovante de outro mês"
+    Quando o gestor recusa o comprovante com o motivo "comprovante antigo"
     Então Ana vê o comprovante recusado com o motivo
     E nenhum pagamento é recebido
     E Comprovante recusado é publicado
@@ -202,7 +202,7 @@ Regra: RN-FIN-34 No envio, o valor pago começa na pendência, com atalhos de um
 
 - Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: [protótipo](../../design/PROTOTYPE.md)
 
-A lista *Confira no comprovante* tem passos curtos, cada um o contrário de um motivo comum: é um comprovante de PIX legível, o valor é o que o gestor vai confirmar e a data é deste mês. *Confirmar* só fica disponível com todos marcados; corrigir o valor desmarca o passo do valor, que passa a dizer o novo, mesmo quando o valor volta ao de antes. *Recusar* não depende da lista. Os motivos comuns preenchem o motivo da recusa (RN-FIN-10), que o gestor ainda pode mudar.
+A lista *Confira no comprovante* tem passos curtos, cada um o contrário de um motivo comum: é um comprovante de PIX legível, o valor é o que o gestor vai confirmar e a data é recente. A data não precisa ser do mês atual: quem paga no fim do mês pode enviar no começo do seguinte. *Confirmar* só fica disponível com todos marcados; corrigir o valor desmarca o passo do valor, que passa a dizer o novo, mesmo quando o valor volta ao de antes. *Recusar* não depende da lista. Os motivos comuns preenchem o motivo da recusa (RN-FIN-10), que o gestor ainda pode mudar.
 
 ```gherkin
 # language: pt
@@ -211,7 +211,7 @@ Regra: RN-FIN-36 O gestor só confirma o comprovante depois de conferir a lista,
   Cenário: confirmar depois de conferir a lista
     Dado que Ana enviou um comprovante de R$ 30,00
     Quando o gestor confere o comprovante de Ana
-    Então o gestor só confirma depois de marcar que é um comprovante de PIX legível, de R$ 30,00 e deste mês
+    Então o gestor só confirma depois de marcar que é um comprovante de PIX legível, de R$ 30,00 e de data recente
 
   Cenário: valor corrigido
     Dado que o gestor marcou todos os passos do comprovante de R$ 30,00 de Ana
@@ -226,6 +226,6 @@ Regra: RN-FIN-36 O gestor só confirma o comprovante depois de conferir a lista,
 
   Cenário: recusa com motivo comum
     Dado que Ana enviou um comprovante de R$ 30,00
-    Quando o gestor recusa o comprovante com o motivo comum "Comprovante de outro mês"
-    Então Ana vê o comprovante recusado com o motivo "Comprovante de outro mês"
+    Quando o gestor recusa o comprovante com o motivo comum "Comprovante antigo"
+    Então Ana vê o comprovante recusado com o motivo "Comprovante antigo"
 ```

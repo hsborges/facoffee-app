@@ -291,7 +291,7 @@ test.describe('RF-FIN-02 Enviar comprovante', () => {
       await expect(conferencia.getByTestId('confirmar')).toBeDisabled();
       await expect(desmarcados).toHaveCount(1);
     });
-    await recusarComprovante(gestor, pessoa.nome, '13,00', 'Comprovante de outro mês', {
+    await recusarComprovante(gestor, pessoa.nome, '13,00', 'Comprovante antigo', {
       comum: true,
     });
 
@@ -299,7 +299,7 @@ test.describe('RF-FIN-02 Enviar comprovante', () => {
       await participante.reload();
       const recusado = enviadoDe(participante, '13,00');
       await expect(recusado).toHaveAttribute('data-situacao', 'recusado');
-      await expect(recusado.getByTestId('situacao')).toContainText('Comprovante de outro mês');
+      await expect(recusado.getByTestId('situacao')).toContainText('Comprovante antigo');
     });
   });
 });
