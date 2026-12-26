@@ -114,14 +114,15 @@ describe('service', () => {
     const running = await startService({ ...config, service: `${service}-svc`, port: 0 }, logger);
     try {
       const url = `http://127.0.0.1:${running.port}`;
-      const created = await fetch(`${url}/examples`, {
+      const headers = { 'content-type': 'application/json', 'x-user-id': randomUUID() };
+      const { id } = await fetch(`${url}/registrar-exemplo`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers,
         body: JSON.stringify({ name: 'Coffee' }),
       }).then((r) => r.json());
 
       const confirmed = await eventually(async () => {
-        const example = await fetch(`${url}/examples/${created.id}`).then((r) => r.json());
+        const example = await fetch(`${url}/exemplo/${id}`, { headers }).then((r) => r.json());
         return example.confirmedAt ? example : undefined;
       });
       expect(confirmed.name).toBe('Coffee');

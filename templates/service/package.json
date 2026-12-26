@@ -10,8 +10,8 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/main.js",
-    "test": "vitest run --exclude 'src/**/*.integration.test.ts'",
-    "test:integration": "vitest run integration",
+    "test": "vitest run --dir src --exclude '**/*.integration.test.ts'",
+    "test:integration": "vitest run --dir src integration",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
@@ -24,6 +24,8 @@
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "drizzle-kit": "^0.31.11"
   }
 }

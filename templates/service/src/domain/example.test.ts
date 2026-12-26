@@ -27,7 +27,7 @@ describe('register', () => {
   });
 
   it('rejects an empty name', () => {
-    expect(register({ name: '  ' }, { ...ids, now })).toEqual({ ok: false, error: 'empty-name' });
+    expect(register({ name: '  ' }, { ...ids, now })).toEqual({ ok: false, error: 'nome-vazio' });
   });
 });
 
