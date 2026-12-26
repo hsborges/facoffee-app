@@ -53,7 +53,9 @@ Fila `participation.events`. *Usuário desativado* (`user.user-deactivated.v1`) 
 pnpm --filter @facoffee/participacao test               # unidade
 pnpm --filter @facoffee/participacao test:integration   # precisa de postgres e rabbitmq do compose
 pnpm --filter @facoffee/participacao db:generate        # gera migration após mudar src/infra/db/schema.ts
-cd infra && docker compose -f docker-compose.dev.yml up -d --wait --build participacao gateway
+cd infra && docker compose -f docker-compose.dev.yml up -d --wait --build keycloak web participacao gateway
 curl -k -X POST https://localhost/api/participacao/entrar -H "Authorization: Bearer $TOKEN" \
   -H 'content-type: application/json' -d '{"tipoDeCota":"completa"}'
 ```
+
+`$TOKEN` é o access token de uma sessão do FACOFFEE web, em https://localhost: o [README do gateway](../../gateway/README.md) diz onde achá-lo.

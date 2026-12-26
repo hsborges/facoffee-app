@@ -53,7 +53,7 @@ Regra: RN-USU-02 Quem está desativado não acessa o FACOFFEE
   Cenário: acesso barrado
     Dado que o acesso de Ana está desativado
     Quando Ana abre o FACOFFEE
-    Então nenhum pedido de Ana passa do gateway
+    Então nenhum pedido de Ana é atendido
 ```
 
 ### RN-USU-03 Desativar de novo não publica outra vez
@@ -95,7 +95,7 @@ Regra: RN-USU-04 Só o gestor reativa o acesso, e reativar não devolve a partic
 
 - Origem: [ADR 0012](../../adr/0012-registro-do-usuario-no-primeiro-acesso.md), [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
-Nome, e-mail e perfis ficam só em Usuário; Notificação os consulta para avisar (RF-NOT-01).
+Nome, e-mail e perfis são registrados só em Usuário. Para avisar (RF-NOT-01), Notificação consulta o nome e o e-mail e guarda cada mensagem, com o endereço e o texto, que traz o nome.
 
 ```gherkin
 # language: pt

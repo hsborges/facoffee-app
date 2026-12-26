@@ -29,14 +29,14 @@ O pagamento normalmente quita de uma vez as cotas de um semestre ou de um ano, n
 Regra: RN-FIN-15 O que for pago a mais vira crédito
 
   Cenário: pagamento adiantado
-    Dado que Ana deve só a cota de março de R$ 60,00
+    Dado que Ana deve só a cota de março de R$ 30,00
     Quando o gestor recebe R$ 180,00 de Ana
-    Então Ana tem R$ 120,00 de crédito
+    Então Ana tem R$ 150,00 de crédito
     E não está pendente
 
   Cenário: pagamento exato
-    Dado que Ana deve só a cota de março de R$ 60,00
-    Quando o gestor recebe R$ 60,00 de Ana
+    Dado que Ana deve só a cota de março de R$ 30,00
+    Quando o gestor recebe R$ 30,00 de Ana
     Então Ana está em dia, sem crédito nem pendência
 ```
 
@@ -49,11 +49,16 @@ Regra: RN-FIN-15 O que for pago a mais vira crédito
 Regra: RN-FIN-16 O crédito abate automaticamente as próximas cotas e complementos
 
   Cenário: cota abatida do crédito
-    Dado que Ana tem R$ 120,00 de crédito
-    Quando abril começa e Ana deve a cota de R$ 60,00
-    Então Ana tem R$ 60,00 de crédito
+    Dado que Ana tem R$ 150,00 de crédito
+    Quando abril começa e Ana deve a cota de R$ 30,00
+    Então Ana tem R$ 120,00 de crédito
     E não está pendente
     E não é avisada da cota devida
+
+  Cenário: crédito abate um complemento
+    Dado que Ana tem crédito de R$ 30,00
+    Quando Ana passa a dever R$ 20,00 de um complemento
+    Então Ana fica com crédito de R$ 10,00
 ```
 
 ### RN-FIN-17 Pendente é quem tem cota ou complemento não pago nem abatido, sem multa nem juros
@@ -67,9 +72,9 @@ As cotas não pagas se acumulam, mês a mês. O pendente continua usando a copa 
 Regra: RN-FIN-17 Pendente é quem tem cota ou complemento não pago nem abatido, sem multa nem juros
 
   Cenário: cotas acumuladas
-    Dado que Ana deve as cotas de março e abril, de R$ 60,00 cada
+    Dado que Ana deve as cotas de março e abril, de R$ 30,00 cada
     E pagou R$ 10,00
-    Então Ana está pendente em exatamente R$ 110,00
+    Então Ana está pendente em exatamente R$ 50,00
 
   Cenário: pendente só por um complemento
     Dado que Ana está em dia com as cotas
@@ -127,7 +132,7 @@ Regra: RN-FIN-20 Cada participante vê só a própria situação
   Cenário: minha situação
     Dado que Ana deve a cota de março e a parte de um complemento
     Quando Ana consulta a própria situação
-    Então vê o que está pendente, com as cotas e os complementos devidos
+    Então vê a própria pendência, com as cotas e os complementos devidos
     E não vê a situação de mais ninguém
 ```
 

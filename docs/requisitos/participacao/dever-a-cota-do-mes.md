@@ -70,7 +70,7 @@ Regra: RN-PAR-11 O valor da cota é o do tipo de cota do participante naquele m�
     Dado que o tipo de cota completa não tem valor definido para o ano
     Quando abril começa
     Então Ana, do tipo completa, ainda não deve a cota de abril
-    E passa a devê-la assim que o valor for definido
+    E passa a devê-la no próximo disparo depois que o valor for definido
 ```
 
 ### RN-PAR-12 Depois de devida, a cota não muda

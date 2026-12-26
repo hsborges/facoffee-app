@@ -74,7 +74,7 @@ Regra: RN-NOT-04 Reembolso feito avisa quem pagou o gasto do próprio bolso
 
 ### RN-NOT-05 Comprovante enviado avisa cada gestor, com quem enviou e o valor
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: #88, [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
 Sem gestor conhecido em Usuário, não há e-mail; fica um aviso no log.
 
@@ -89,7 +89,7 @@ Regra: RN-NOT-05 Comprovante enviado avisa cada gestor, com quem enviou e o valo
 
 ### RN-NOT-06 Comprovante recusado avisa o participante, com o valor e o motivo
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: #88, [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
 ```gherkin
 # language: pt

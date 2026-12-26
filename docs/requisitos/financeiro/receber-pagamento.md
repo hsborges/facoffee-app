@@ -56,7 +56,7 @@ Regra: RN-FIN-02 O pagamento por PIX é acompanhado de comprovante; em dinheiro,
 
 ### RN-FIN-03 O pagamento pertence ao participante cujas cotas ele quita
 
-- Termo: [Pagamento](../../dominio/GLOSSARIO.md#pagamento) · Origem: #74, [Modelos §1](../../dominio/MODELOS.md#decisões-de-modelagem)
+- Termo: [Pagamento](../../dominio/GLOSSARIO.md#pagamento) · Origem: [Modelos §1](../../dominio/MODELOS.md#decisões-de-modelagem), [Visão, decididas](../../produto/VISAO.md#decididas)
 
 Quem entregou o dinheiro não é guardado e não precisa ser participante; no PIX, o nome aparece no comprovante. Cada pagamento quita as cotas de um participante só: se alguém paga por mais de uma pessoa, o gestor registra um pagamento para cada uma.
 

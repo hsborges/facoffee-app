@@ -2,7 +2,7 @@
   "asyncapi": "3.0.0",
   "info": {
     "title": "Eventos de domínio do FACOFFEE",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "Eventos trocados entre os contextos via RabbitMQ. Convenções e versionamento em README.md e no ADR 0006."
   },
   "defaultContentType": "application/json",
@@ -236,7 +236,7 @@
     },
     "participation.events": {
       "address": "participation.events",
-      "description": "Fila de Participação, ligada ao exchange facoffee.events pelas routing keys: user.user-deactivated.v1.",
+      "description": "Fila de Participação, ligada ao exchange facoffee.events pelas routing keys: user.user-deactivated.v1. É do tipo quorum (x-queue-type); a mensagem inválida, ou com as tentativas esgotadas, vai para a fila de mensagens mortas participation.events.dead-letter, também quorum (x-dead-letter-exchange vazio, x-dead-letter-routing-key com o nome dela).",
       "messages": {
         "user.user-deactivated.v1": {
           "$ref": "#/components/messages/user.user-deactivated.v1"
@@ -258,7 +258,7 @@
     },
     "finance.events": {
       "address": "finance.events",
-      "description": "Fila de Financeiro, ligada ao exchange facoffee.events pelas routing keys: participation.participant-joined.v1, participation.participant-left.v1, participation.contribution-due.v1.",
+      "description": "Fila de Financeiro, ligada ao exchange facoffee.events pelas routing keys: participation.participant-joined.v1, participation.participant-left.v1, participation.contribution-due.v1. É do tipo quorum (x-queue-type); a mensagem inválida, ou com as tentativas esgotadas, vai para a fila de mensagens mortas finance.events.dead-letter, também quorum (x-dead-letter-exchange vazio, x-dead-letter-routing-key com o nome dela).",
       "messages": {
         "participation.participant-joined.v1": {
           "$ref": "#/components/messages/participation.participant-joined.v1"
@@ -286,7 +286,7 @@
     },
     "notification.events": {
       "address": "notification.events",
-      "description": "Fila de Notificação, ligada ao exchange facoffee.events pelas routing keys: participation.contribution-amount-set.v1, finance.payment-received.v1, finance.top-up-requested.v1, finance.reimbursement-made.v1, finance.receipt-sent.v1, finance.receipt-rejected.v1.",
+      "description": "Fila de Notificação, ligada ao exchange facoffee.events pelas routing keys: participation.contribution-amount-set.v1, finance.payment-received.v1, finance.top-up-requested.v1, finance.reimbursement-made.v1, finance.receipt-sent.v1, finance.receipt-rejected.v1. É do tipo quorum (x-queue-type); a mensagem inválida, ou com as tentativas esgotadas, vai para a fila de mensagens mortas notification.events.dead-letter, também quorum (x-dead-letter-exchange vazio, x-dead-letter-routing-key com o nome dela).",
       "messages": {
         "participation.contribution-amount-set.v1": {
           "$ref": "#/components/messages/participation.contribution-amount-set.v1"
@@ -501,7 +501,7 @@
       "participation.contribution-amount-set.v1": {
         "name": "participation.contribution-amount-set",
         "title": "Valor da cota definido",
-        "summary": "O gestor definiu o valor de um tipo de cota para o ano.",
+        "summary": "O gestor definiu o valor de um tipo de cota para um ano, ou a política repetiu o do ano anterior.",
         "contentType": "application/json",
         "payload": { "$ref": "./participation.contribution-amount-set.v1.json" }
       },

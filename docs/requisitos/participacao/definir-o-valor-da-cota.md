@@ -10,10 +10,12 @@
 Funcionalidade: RF-PAR-05 Definir o valor da cota
   Para a cota de cada ano cobrir os gastos,
   como gestor,
-  quero definir o valor de cada tipo de cota no início do ano,
+  quero definir o valor de cada tipo de cota antes de o ano começar,
   com base nos gastos do ano anterior,
   e todos veem o valor.
 ```
+
+O valor que o gestor não define até a virada do ano repete o do ano anterior (RN-PAR-15) e não muda mais durante o ano (RN-PAR-14). No primeiro ano de uso não há valor para repetir, e o gestor define a qualquer momento.
 
 Os gastos do ano anterior, que embasam o valor, estão em RN-FIN-33. O aviso aos participantes está em RN-NOT-01.
 

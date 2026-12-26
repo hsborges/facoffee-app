@@ -3,7 +3,7 @@
 - Contexto: Financeiro · Para quem: Gestor e participantes
 - Necessidade: Registrar gastos com nota e reembolsar quem pagou ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Gasto](../../dominio/GLOSSARIO.md#gasto), [Tipo de gasto](../../dominio/GLOSSARIO.md#tipo-de-gasto), [Compra](../../dominio/GLOSSARIO.md#compra), [Nota](../../dominio/GLOSSARIO.md#nota), [Reembolso](../../dominio/GLOSSARIO.md#reembolso)
-- Origem: [Modelos §2.3](../../dominio/MODELOS.md#23-gastos), agregado Caixinha (Financeiro), #73
+- Origem: [Modelos §2.3](../../dominio/MODELOS.md#23-gastos), agregado Caixinha (Financeiro)
 
 ```gherkin
 # language: pt
@@ -14,13 +14,13 @@ Funcionalidade: RF-FIN-04 Registrar gasto e reembolsar
   e ser reembolsado pelo gestor quando paguei do próprio bolso.
 ```
 
-Todo gasto e todo reembolso saem da caixinha (RN-FIN-30). Quem pagou é avisado do reembolso (RN-NOT-04).
+Todo gasto sai da caixinha, o do próprio bolso só no reembolso (RN-FIN-30). Quem pagou é avisado do reembolso (RN-NOT-04).
 
 ## Regras
 
 ### RN-FIN-22 Todo gasto tem um só tipo de gasto
 
-- Termo: [Tipo de gasto](../../dominio/GLOSSARIO.md#tipo-de-gasto) · Origem: #73
+- Termo: [Tipo de gasto](../../dominio/GLOSSARIO.md#tipo-de-gasto) · Origem: [Visão, decididas](../../produto/VISAO.md#decididas)
 
 O tipo é escolhido por quem registra: café, outros itens da copa, conserto e manutenção ou reposição. Uma nota com itens de tipos diferentes fica com o tipo da maior parte do valor. O café fica separado dos outros itens porque é o que os dois tipos de cota têm em comum.
 
@@ -105,7 +105,7 @@ Regra: RN-FIN-25 Só o gestor reembolsa, uma vez por gasto
 
 - Termo: [Compra](../../dominio/GLOSSARIO.md#compra) · Origem: glossário
 
-Normalmente quem compra é o gestor; às vezes, outro participante.
+Normalmente quem compra é o gestor; às vezes, outro participante. Registra quem já entrou na copa, ainda que tenha saído; quem nunca entrou, mesmo sendo gestor (RN-PAR-04), tem o pedido recusado (409 `nunca-participou`).
 
 ```gherkin
 # language: pt
