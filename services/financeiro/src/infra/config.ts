@@ -8,6 +8,8 @@ export type Config = {
   readonly databaseUrl: string;
   readonly rabbitmqUrl: string;
   readonly s3: S3Config;
+  /** Where the participantes pay por PIX (RN-FIN-39). */
+  readonly chavePix: string;
 };
 
 const OBRIGATORIAS = [
@@ -18,11 +20,12 @@ const OBRIGATORIAS = [
   'S3_ACCESS_KEY',
   'S3_SECRET_KEY',
   'S3_BUCKET',
+  'CHAVE_PIX',
 ];
 
 /**
  * Reads `SERVICE`, `DATABASE_URL`, `RABBITMQ_URL`, `S3_ENDPOINT`, `S3_ACCESS_KEY`,
- * `S3_SECRET_KEY`, `S3_BUCKET` (required) and `PORT` (default 3000).
+ * `S3_SECRET_KEY`, `S3_BUCKET`, `CHAVE_PIX` (required) and `PORT` (default 3000).
  * Fails with every problem found, not just the first.
  */
 export const readConfig = (
@@ -46,5 +49,6 @@ export const readConfig = (
       secretKey: env.S3_SECRET_KEY as string,
       bucket: env.S3_BUCKET as string,
     },
+    chavePix: env.CHAVE_PIX as string,
   });
 };

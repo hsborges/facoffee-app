@@ -33,6 +33,7 @@ const config = {
     secretKey: process.env.S3_SECRET_KEY ?? 'facoffee-secret',
     bucket: 'financeiro',
   },
+  chavePix: 'pix@facoffee.local',
 };
 vi.setConfig({ testTimeout: 20_000, hookTimeout: 20_000 });
 

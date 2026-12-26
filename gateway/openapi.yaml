@@ -1082,6 +1082,33 @@ paths:
           $ref: '#/components/responses/AcessoDesativado'
         '500':
           $ref: '#/components/responses/ErroInterno'
+  /api/financeiro/chave-pix:
+    get:
+      tags: [financeiro]
+      operationId: consultarChavePix
+      summary: Chave PIX
+      description: |
+        A chave que recebe os pagamentos por PIX da copa, a mesma para todos. Qualquer usuário
+        logado consulta.
+      responses:
+        '200':
+          description: Chave PIX da copa.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [chave]
+                properties:
+                  chave:
+                    type: string
+              example:
+                chave: pix@facoffee.local
+        '401':
+          $ref: '#/components/responses/NaoAutenticado'
+        '403':
+          $ref: '#/components/responses/AcessoDesativado'
+        '500':
+          $ref: '#/components/responses/ErroInterno'
   /api/financeiro/caixinha/{ano}:
     get:
       tags: [financeiro]

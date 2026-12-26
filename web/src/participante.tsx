@@ -11,6 +11,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import {
   type CaixinhaDoAno as CaixinhaDoAnoLida,
   type Caixinha as CaixinhaLida,
+  type ChavePix,
   type Comando,
   type ComprovanteEnviado,
   type CreditoEPendente,
@@ -1125,9 +1126,9 @@ export const DesativarMeuAcesso = ({
 };
 
 /**
- * *Enviar comprovante*, under *Minha situação*: the comprovante do PIX with the valor pago, which
- * starts at the pendência, with atalhos of the cota (RN-FIN-34) and how the situação stands once
- * the gestor confirms it (RN-FIN-35).
+ * *Enviar comprovante*, under *Minha situação*: the chave PIX to pay (RN-FIN-39), and the
+ * comprovante with the valor pago, which starts at the pendência, with atalhos of the cota
+ * (RN-FIN-34) and how the situação stands once the gestor confirms it (RN-FIN-35).
  */
 export const EnviarComprovante = ({
   token,
@@ -1139,11 +1140,12 @@ export const EnviarComprovante = ({
   const [situacao, recarregar] = useLeitura<Situacao>(token, '/api/financeiro/participante/eu');
   const [participacao] = useLeitura<Participacao>(token, '/api/participacao/participante/eu');
   const [valores] = useLeitura<readonly ValorDaCota[]>(token, '/api/participacao/valor-da-cota');
+  const [pix] = useLeitura<ChavePix>(token, '/api/financeiro/chave-pix');
   const { enviando, fazer, avisos } = useComando(() => {});
   const [valor, setValor] = useState<string>();
   const navigate = useNavigate();
 
-  if (!situacao || !participacao || !valores) return <Carregando />;
+  if (!situacao || !participacao || !valores || !pix) return <Carregando />;
   if (situacao.situacao === 'nao-encontrado')
     return <p>Só quem já pediu entrada na copa envia comprovante.</p>;
   if (situacao.situacao !== 'ok') return <FalhaAoCarregar tentarDeNovo={recarregar} />;
@@ -1182,6 +1184,14 @@ export const EnviarComprovante = ({
       )}
       <div className="colunas">
         <div className="cartao pilha">
+          {pix.situacao === 'ok' && (
+            <p className="campo">
+              <span className="rotulo">Chave PIX da copa</span>
+              <span className="chave-pix" data-testid="chave-pix">
+                {pix.valor.chave}
+              </span>
+            </p>
+          )}
           <CampoArquivo
             rotulo="Comprovante do PIX"
             ajuda="Foto ou PDF, até 5 MB. Dá para tirar uma foto da tela do banco."

@@ -37,7 +37,7 @@ A coluna **Contexto** indica em qual contexto do FACOFFEE o termo é tratado. Os
 |---|---|---|
 | Participação | [Participante](#participante), [Gestor](#gestor) | Participação |
 | Cotas | [Cota](#cota), [Tipo de cota](#tipo-de-cota), [Valor da cota](#valor-da-cota) | Participação |
-| Pagamento | [Pagamento](#pagamento), [Comprovante](#comprovante), [Crédito](#crédito), [Pendente](#pendente) | Financeiro |
+| Pagamento | [Pagamento](#pagamento), [Chave PIX](#chave-pix), [Comprovante](#comprovante), [Crédito](#crédito), [Pendente](#pendente) | Financeiro |
 | Gastos | [Gasto](#gasto), [Tipo de gasto](#tipo-de-gasto), [Compra](#compra), [Nota](#nota), [Reembolso](#reembolso) | Financeiro |
 | Caixinha | [Caixinha](#caixinha), [Saldo da caixinha](#saldo-da-caixinha), [Complemento](#complemento) | Financeiro |
 | Uso da copa | [Copa](#copa), [Consumo](#consumo) | Fora do sistema: o uso da copa não é registrado. |
@@ -63,6 +63,15 @@ Dois termos aparecem em mais de um contexto:
 **O gestor também diz:** "reserva", "fundo".
 
 **Relacionados:** [Saldo da caixinha](#saldo-da-caixinha), [Pagamento](#pagamento), [Gasto](#gasto), [Complemento](#complemento).
+
+### Chave PIX
+
+**Definição:** A chave que recebe os pagamentos por PIX da copa, a mesma para todos os participantes.
+
+**Regras:**
+- [RN-FIN-39](../requisitos/financeiro/enviar-comprovante.md#rn-fin-39-no-envio-o-participante-vê-a-chave-pix-da-copa) No envio, o participante vê a chave PIX da copa
+
+**Relacionados:** [Pagamento](#pagamento), [Comprovante](#comprovante).
 
 ### Complemento
 
@@ -111,7 +120,7 @@ Dois termos aparecem em mais de um contexto:
 - [RN-NOT-05](../requisitos/notificacao/avisar-os-participantes.md#rn-not-05-comprovante-enviado-avisa-cada-gestor-com-quem-enviou-e-o-valor) Comprovante enviado avisa cada gestor, com quem enviou e o valor
 - [RN-NOT-06](../requisitos/notificacao/avisar-os-participantes.md#rn-not-06-comprovante-recusado-avisa-o-participante-com-o-valor-e-o-motivo) Comprovante recusado avisa o participante, com o valor e o motivo
 
-**Relacionados:** [Pagamento](#pagamento), [Nota](#nota).
+**Relacionados:** [Pagamento](#pagamento), [Chave PIX](#chave-pix), [Nota](#nota).
 
 ### Consumo
 
@@ -226,7 +235,7 @@ Dois termos aparecem em mais de um contexto:
 
 **O gestor também diz:** "acertar", "quitar", "acerto", "repasse".
 
-**Relacionados:** [Cota](#cota), [Crédito](#crédito), [Complemento](#complemento), [Comprovante](#comprovante), [Pendente](#pendente), [Caixinha](#caixinha).
+**Relacionados:** [Cota](#cota), [Crédito](#crédito), [Complemento](#complemento), [Comprovante](#comprovante), [Chave PIX](#chave-pix), [Pendente](#pendente), [Caixinha](#caixinha).
 
 ### Participante
 
@@ -441,4 +450,4 @@ Nenhuma.
 | 2.8 | 2026-10-26 | Validado com o gestor: o participante envia o próprio [comprovante](#comprovante), que fica a confirmar até o gestor confirmar, com o valor corrigido se preciso, ou recusar, com o motivo; enquanto a confirmar, o participante edita ou cancela o envio. [Pagamento](#pagamento) e [Gestor](#gestor) ganham a confirmação do comprovante. "Aprovar" e "rejeitar" comprovante entram nos termos a evitar ([ADR 0030](../adr/0030-pagamento-iniciado-pelo-participante.md), #87). |
 | 2.9 | 2026-10-26 | [Comprovante](#comprovante): o FACOFFEE avisa o gestor de cada comprovante enviado e o participante da confirmação ou da recusa. Novos nomes nos contratos: comprovante (`receipt`), motivo (`reason`) e os eventos *Comprovante enviado* e *Comprovante recusado* ([ADR 0031](../adr/0031-avisos-do-comprovante-enviado.md), #88). |
 | 2.10 | 2026-10-26 | As seções **Regras** passam a apontar para as regras de negócio em [docs/requisitos/](../requisitos/README.md), por ID, sem repetir o texto ([ADR 0032](../adr/0032-requisitos-rastreaveis-em-bdd.md), #96). |
-| 2.11 | 2026-12-26 | Revisão de coerência. Novo termo [Visão](#visão). Definidos *participante ativo*, *a confirmar*, *pendência* e *em dia*. [Gestor](#gestor) deixa de ser papel de um participante: também pode ser participante. O [valor da cota](#valor-da-cota) é definido antes de o ano começar. As listas de **Regras** ficam completas. |
+| 2.11 | 2026-12-26 | Revisão de coerência. Novos termos [Chave PIX](#chave-pix) e [Visão](#visão). Definidos *participante ativo*, *a confirmar*, *pendência* e *em dia*. [Gestor](#gestor) deixa de ser papel de um participante: também pode ser participante. O [valor da cota](#valor-da-cota) é definido antes de o ano começar. As listas de **Regras** ficam completas. |

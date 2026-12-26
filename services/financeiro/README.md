@@ -29,6 +29,7 @@ Guardados num bucket S3 ([ADR 0018](../../docs/adr/0018-armazenamento-de-comprov
 
 | Rota pública | Resposta |
 |---|---|
+| `GET /api/financeiro/chave-pix` | `{ chave }`, a chave PIX da copa (`CHAVE_PIX`), para qualquer usuário logado: 200 |
 | `POST /api/financeiro/receber-pagamento` | Com `{ participanteId, valorEmCentavos, forma, comprovanteId }`, o gestor recebe o pagamento e publica *Pagamento recebido*: 204 |
 
 `participanteId` é quem tem as cotas quitadas, mesmo que outra pessoa tenha pago: um pagamento por participante. `forma` é `pix` ou `dinheiro`; `comprovanteId`, o `id` de `/guardar-comprovante`, vai só no PIX. Todo pagamento entra na caixinha (ver [Caixinha](#caixinha)).
@@ -169,6 +170,7 @@ A tabela `participantes` guarda quem Participação já informou e se está ativ
 | `S3_ENDPOINT` | `http://localhost:8333` |
 | `S3_ACCESS_KEY` / `S3_SECRET_KEY` | `facoffee` / `facoffee-secret` |
 | `S3_BUCKET` | `financeiro` (criado no startup se não existir) |
+| `CHAVE_PIX` | `pix@facoffee.local` (a chave que recebe os pagamentos; qualquer pessoa logada a vê, então prefira uma chave aleatória a CPF, telefone ou e-mail) |
 
 ## Comandos
 

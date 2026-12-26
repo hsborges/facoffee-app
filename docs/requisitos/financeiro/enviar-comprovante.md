@@ -2,7 +2,7 @@
 
 - Contexto: Financeiro · Para quem: Participante e gestor
 - Necessidade: Enviar o comprovante do PIX sem depender do WhatsApp, e o gestor só conferir ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
-- Termos: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Pagamento](../../dominio/GLOSSARIO.md#pagamento), [Gestor](../../dominio/GLOSSARIO.md#gestor)
+- Termos: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Chave PIX](../../dominio/GLOSSARIO.md#chave-pix), [Pagamento](../../dominio/GLOSSARIO.md#pagamento), [Gestor](../../dominio/GLOSSARIO.md#gestor)
 - Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md), agregado Comprovante enviado (Financeiro)
 
 ```gherkin
@@ -228,4 +228,20 @@ Regra: RN-FIN-36 O gestor só confirma o comprovante depois de conferir a lista,
     Dado que Ana enviou um comprovante de R$ 30,00
     Quando o gestor recusa o comprovante com o motivo comum "Comprovante antigo"
     Então Ana vê o comprovante recusado com o motivo "Comprovante antigo"
+```
+
+### RN-FIN-39 No envio, o participante vê a chave PIX da copa
+
+- Termo: [Chave PIX](../../dominio/GLOSSARIO.md#chave-pix) · Origem: glossário
+
+Assim ninguém precisa pedir a chave ao gestor. Ela vem da configuração do FACOFFEE, e só quem está logado a vê.
+
+```gherkin
+# language: pt
+Regra: RN-FIN-39 No envio, o participante vê a chave PIX da copa
+
+  Cenário: participante vai pagar
+    Dado que a chave PIX da copa é "pix@facoffee.local"
+    Quando Ana vai enviar um comprovante
+    Então vê a chave PIX "pix@facoffee.local"
 ```

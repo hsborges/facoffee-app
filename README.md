@@ -23,7 +23,7 @@ Os termos seguem o [glossário](docs/dominio/GLOSSARIO.md).
 - Ver se está em dia, pendente ou com crédito, sem perguntar ao gestor.
 - Ver o saldo da caixinha, o valor de cada tipo de cota do ano ao lado dos gastos do ano anterior por tipo de gasto, e a caixinha do ano: o que entrou, o que saiu com cada tipo de gasto e quanto sobrou.
 - Registrar um gasto com o tipo e a nota e, se pagou do próprio bolso, receber o reembolso.
-- Enviar o comprovante do PIX ao gestor e acompanhar se foi confirmado ou recusado.
+- Ver a chave PIX da copa, enviar o comprovante ao gestor e acompanhar se foi confirmado ou recusado.
 - Receber avisos por e-mail: cota devida, pagamento recebido, complemento solicitado, reembolso feito, comprovante recusado, com o motivo, e o lembrete de quem está pendente.
 
 **Para o gestor**

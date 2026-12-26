@@ -9,6 +9,7 @@ const env = {
   S3_ACCESS_KEY: 'chave',
   S3_SECRET_KEY: 'segredo',
   S3_BUCKET: 'financeiro',
+  CHAVE_PIX: 'pix@facoffee.local',
 };
 
 describe('readConfig', () => {
@@ -26,6 +27,7 @@ describe('readConfig', () => {
           secretKey: env.S3_SECRET_KEY,
           bucket: env.S3_BUCKET,
         },
+        chavePix: env.CHAVE_PIX,
       },
     });
   });
@@ -41,6 +43,7 @@ describe('readConfig', () => {
         'S3_ACCESS_KEY is not set',
         'S3_SECRET_KEY is not set',
         'S3_BUCKET is not set',
+        'CHAVE_PIX is not set',
         'PORT is invalid',
       ],
     });

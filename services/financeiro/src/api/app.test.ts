@@ -166,6 +166,7 @@ const app = (deps: Partial<ApiDependencies> = {}) => {
         reposicao: 0,
       },
     }),
+    chavePix: 'pix@facoffee.local',
     consultarCaixinhaDoAno: async (ano) => ({
       ano,
       saldoNoInicioEmCentavos: 1000,
@@ -790,6 +791,15 @@ describe('GET /caixinha', () => {
       gastosDoAnoAtualPorTipoEmCentavos: { cafe: 700 },
     });
     expect((await app().request('/caixinha')).status).toBe(401);
+  });
+});
+
+describe('GET /chave-pix', () => {
+  it('RN-FIN-39: gives the chave PIX to anyone logged in, and only to them', async () => {
+    const response = await app().request('/chave-pix', { headers: doParticipante });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ chave: 'pix@facoffee.local' });
+    expect((await app().request('/chave-pix')).status).toBe(401);
   });
 });
 

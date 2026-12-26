@@ -36,6 +36,7 @@ No modo Play, os botões e menus levam de uma tela à outra.
 | *Desativar meu acesso* numa página própria, pelo menu da conta, só na visão do participante | RN-USU-01 |
 | Valor da cota mostra os valores do ano seguinte já definidos e só pede os tipos de cota que faltam | RN-PAR-14, RN-PAR-16 |
 | Valor da cota mostra os gastos do ano atual, até agora, junto dos do ano anterior | RN-FIN-38 |
+| Chave PIX da copa em Enviar comprovante | RN-FIN-39 |
 
 ## O que ficou de fora
 

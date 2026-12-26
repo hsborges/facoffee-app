@@ -302,4 +302,20 @@ test.describe('RF-FIN-02 Enviar comprovante', () => {
       await expect(recusado.getByTestId('situacao')).toContainText('Comprovante antigo');
     });
   });
+
+  test('RN-FIN-39: no envio, o participante vê a chave PIX da copa', {
+    tag: '@celular',
+  }, async ({ browser }) => {
+    const { participante } = await participanteEGestor(browser);
+    const { chave } = await lerApi<{ readonly chave: string }>(
+      participante,
+      '/api/financeiro/chave-pix',
+    );
+
+    const irEnviar = participante.getByTestId('ir-enviar-comprovante');
+    await recarregarAte(participante, irEnviar);
+    await irEnviar.click();
+    await expect(participante.getByTestId('chave-pix')).toHaveText(chave);
+    await semRolagemHorizontal(participante);
+  });
 });

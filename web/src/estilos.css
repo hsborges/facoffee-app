@@ -367,6 +367,12 @@ legend {
   font-size: 0.875rem;
 }
 
+/* Um toque seleciona a chave inteira; a chave aleatória, de 36 caracteres, quebra no celular. */
+.chave-pix {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 fieldset {
   min-width: 0;
   margin: 0;

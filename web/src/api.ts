@@ -114,6 +114,9 @@ export type Caixinha = {
   readonly gastosDoAnoAtualPorTipoEmCentavos: Readonly<Record<TipoDeGasto, number>>;
 };
 
+/** The chave that receives the pagamentos por PIX, as answered by `GET /api/financeiro/chave-pix`. */
+export type ChavePix = { readonly chave: string };
+
 /** The valor of a tipo de cota in a year, as listed by `GET /api/participacao/valor-da-cota`. */
 export type ValorDaCota = {
   readonly tipoDeCota: TipoDeCota;

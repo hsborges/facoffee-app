@@ -95,6 +95,7 @@ export type ApiDependencies = {
   ) => Promise<Result<unknown, SolicitarErro>>;
   readonly consultarCaixinha: () => Promise<Caixinha>;
   readonly consultarCaixinhaDoAno: (ano: number) => Promise<CaixinhaDoAno>;
+  readonly chavePix: string;
   readonly listarGastos: (
     solicitante: Pick<Solicitante, 'perfis'>,
   ) => Promise<Result<readonly GastoListado[], 'sem-permissao'>>;
@@ -257,7 +258,8 @@ const baixado = (
  * nota they guardaram).
  * The gestor reembolsa a gasto pago do próprio bolso with `POST /gasto/:id/reembolsar` and
  * solicita a complemento with `POST /solicitar-complemento` (JSON, the valor total).
- * Leituras *Saldo da caixinha* and *Gastos do ano anterior*: `GET /caixinha`, for anyone logged in.
+ * Leituras *Saldo da caixinha* and *Gastos do ano anterior* and *do ano atual*: `GET /caixinha`,
+ * for anyone logged in, like `GET /chave-pix`, the chave PIX that receives the pagamentos.
  * Leitura *Caixinha do ano*: `GET /caixinha/:ano` (`AAAA`), for anyone logged in.
  * Leitura *Gastos*: `GET /gasto`, every gasto with whether it was reembolsado, only for the gestor.
  * Leitura *Crédito e pendentes*: `GET /participante` lists every participante, only for the
@@ -286,6 +288,7 @@ export const createApp = ({
   solicitarComplemento,
   consultarCaixinha,
   consultarCaixinhaDoAno,
+  chavePix,
   listarGastos,
   listarCreditoEPendentes,
   consultarCreditoEPendente,
@@ -445,6 +448,9 @@ export const createApp = ({
       if (!ANO.test(ano)) return c.json({ error: 'pedido-invalido' }, 400);
       return c.json(await consultarCaixinhaDoAno(Number(ano)));
     })
+    .get('/chave-pix', (c) =>
+      solicitante(c) ? c.json({ chave: chavePix }) : c.json({ error: 'nao-autenticado' }, 401),
+    )
     .get('/gasto', async (c) => {
       const quem = solicitante(c);
       if (!quem) return c.json({ error: 'nao-autenticado' }, 401);
