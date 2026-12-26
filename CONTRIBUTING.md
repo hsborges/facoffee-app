@@ -87,7 +87,7 @@ Workspaces: `services/*`, `templates/*`, `web`, `contracts` e `gateway`, declara
 
 1. Crie uma branch curta a partir de `main`: `feat/32-entrada-na-copa`, `fix/41-partes-do-complemento`.
 2. Abra um Pull Request para `main` vinculado à issue (`Closes #N`).
-3. O merge exige revisão e CI verde. `main` é protegida: nada de commit direto.
+3. O merge exige CI verde, e o GitHub confere. A revisão é um combinado, que ele não confere: ninguém aprova a própria PR. `main` é protegida: nada de commit direto.
 
 A CI ([ADR 0024](docs/adr/0024-ci-no-github-actions.md)) roda `pnpm lint`, os testes dos contratos e dos scripts da raiz e, só nos workspaces afetados, testes e build. Integração, ponta a ponta e imagens Docker não rodam na CI: antes do PR, rode localmente `pnpm test:integration` quando mexer no banco ou na mensageria, e `pnpm test:e2e` quando mexer no fluxo de eventos ou nas telas do web.
 
@@ -116,4 +116,4 @@ O que trocar numa cópia:
 - **Login:** no gateway, as variáveis `OIDC_*` do [compose](infra/docker-compose.dev.yml); ele lê os papéis em `realm_access`, formato do Keycloak, e outro provedor pede mudança em [`app.ts`](gateway/src/app.ts). No web, as variáveis `VITE_OIDC_*` só valem no `pnpm dev`; na imagem, vale o padrão de [`main.tsx`](web/src/main.tsx).
 - **Fuso das regras** ([ADR 0039](docs/adr/0039-horario-de-brasilia-e-fuso-do-navegador.md)), se não for o de Brasília: `America/Sao_Paulo`, em [Participação](services/participacao/src/domain/calendario.ts), [Financeiro](services/financeiro/src/domain/caixinha.ts), [Notificação](services/notificacao/src/domain/lembrete.ts) e no [web](web/src/formato.ts).
 - **Chave PIX:** a variável `CHAVE_PIX` de Financeiro, no [compose](infra/docker-compose.dev.yml).
-- **GitHub:** a proteção da `main`, as issues e os milestones não são arquivos e precisam ser refeitos.
+- **GitHub:** a proteção da `main`, com o check `ci` obrigatório, as issues e os milestones não são arquivos e precisam ser refeitos.

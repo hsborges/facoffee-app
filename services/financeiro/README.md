@@ -23,7 +23,7 @@ Guardados num bucket S3 ([ADR 0018](../../docs/adr/0018-armazenamento-de-comprov
 | `POST /api/financeiro/guardar-comprovante` | Com `participanteId`, o gestor guarda para qualquer participante, e o participante, só para si ([ADR 0030](../../docs/adr/0030-pagamento-iniciado-pelo-participante.md)): 201 com `{ id }`, ou 403 |
 | `POST /api/financeiro/guardar-nota` | Qualquer usuário logado guarda; só um participante registra o gasto com ela: 201 com `{ id }` |
 | `GET /api/financeiro/comprovante/<id>` | O arquivo, para o participante do comprovante e o gestor; outros recebem 404 (`comprovante-nao-encontrado`) |
-| `GET /api/financeiro/nota/<id>` | O arquivo, para qualquer usuário logado; inexistente, 404 (`nota-nao-encontrada`) |
+| `GET /api/financeiro/nota/<id>` | O arquivo, para qualquer usuário logado que tenha o id, embora só o gestor liste os gastos com as notas; inexistente, 404 (`nota-nao-encontrada`) |
 
 ### Receber pagamento
 

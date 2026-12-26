@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FACOFFEE API
-  version: 0.1.0
+  version: 1.0.0
   description: |
     API do FACOFFEE.
 
@@ -1294,7 +1294,9 @@ paths:
       tags: [financeiro]
       operationId: baixarNota
       summary: Baixar nota
-      description: O arquivo da nota de um gasto. Qualquer usuário logado vê as notas.
+      description: |
+        O arquivo da nota de um gasto. O gestor acha as notas na lista de gastos; os demais usuários
+        logados abrem a nota da qual receberam o identificador.
       parameters:
         - $ref: '#/components/parameters/IdDoArquivo'
       responses:

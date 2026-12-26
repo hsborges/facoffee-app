@@ -6,7 +6,8 @@ Práticas de engenharia do FACOFFEE. Valem para pessoas e agentes de IA.
 
 - `main` está sempre estável e pronta para deploy.
 - Todo trabalho parte de uma branch curta criada a partir de `main` (ex.: `feat/32-entrada-na-copa`, `fix/41-partes-do-complemento`).
-- Toda mudança entra via Pull Request vinculado à issue (`Closes #N`), com CI verde e revisão.
+- Toda mudança entra via Pull Request vinculado à issue (`Closes #N`), com CI verde, que o GitHub exige.
+- Quem revisa é outra pessoa: ninguém aprova a própria PR. É um combinado; o GitHub não o exige.
 - Nunca faça commit direto em `main`.
 
 ## Commits — Conventional Commits

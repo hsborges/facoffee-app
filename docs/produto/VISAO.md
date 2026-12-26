@@ -18,9 +18,9 @@ Os termos do domínio seguem o [Glossário](../dominio/GLOSSARIO.md).
 
 ## Fontes e método
 
-- Entrevista com o gestor da copa (proto-persona *Andrew*), focada em rotina, dores, prioridades e limites.
+- Dinâmica com proto-personas, que são fictícias: entrevista com o gestor da copa, *Andrew*, focada em rotina, dores, prioridades e limites.
 - Fatos já registrados no glossário e nos modelos de domínio.
-- Os números da seção [Situação atual](#situação-atual) são estimativas do gestor, não medições. A seção e todo "hoje" deste documento falam da copa antes do FACOFFEE.
+- Os números da seção [Situação atual](#situação-atual) são estimativas dadas na entrevista, não medições. A seção e todo "hoje" deste documento falam da copa antes do FACOFFEE.
 
 ## Problema
 
@@ -39,7 +39,7 @@ Isso gera:
 
 ### Gestor (persona principal)
 
-Andrew, responsável pela copa dos servidores da Faculdade de Computação (FACOM). Também é participante, com tipo de cota como os demais.
+Andrew, personagem fictício, responsável pela copa dos servidores da Faculdade de Computação (FACOM). Também é participante, com tipo de cota como os demais.
 
 - **Perfil:** prático, objetivo, prefere processos rápidos e fáceis de conferir. Centraliza tudo porque isso lhe dá controle, mas a carga fica com ele.
 - **Ferramentas hoje:** principalmente o celular (WhatsApp); às vezes o computador. Anotações em arquivos e mensagens, sem um lugar só.
@@ -164,7 +164,7 @@ Cada necessidade aponta para onde o domínio a trata. As funcionalidades e as re
 
 | Versão | Data | Alterações |
 |---|---|---|
-| 1.0 | 2026-10-25 | Primeira versão, a partir de entrevista com o gestor da copa. |
+| 1.0 | 2026-10-25 | Primeira versão, a partir de uma entrevista com a proto-persona do gestor da copa. |
 | 1.1 | 2026-10-26 | Decidida a questão do gasto por tipo (#73): o resumo do mês é a leitura *Caixinha do mês*. |
 | 1.2 | 2026-10-26 | Decidida a questão do pagamento feito por outra pessoa (#74): o pagamento é do participante cujas cotas ele quita. |
 | 1.3 | 2026-10-26 | Fechada a lacuna da explicação dos valores (#77): todos veem os gastos do ano anterior por tipo de gasto e o valor de cada tipo de cota do ano. |

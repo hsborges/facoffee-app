@@ -15,9 +15,8 @@ Este glossário define a linguagem ubíqua usada na divisão de custos da copa d
 
 ## Fontes e método
 
-- Entrevistas com o gestor da copa (proto-persona).
-- Glossários entregues na atividade *System Design com Domain-Driven Design (DDD)*: 23 glossários distintos, entre individuais e de duplas.
-- Entraram os termos que aparecem em pelo menos 6 dos 23 glossários. As definições foram conferidas com os fatos do domínio.
+- O glossário nasceu de uma dinâmica com proto-personas, que são fictícias: o gestor da copa, *Andrew* ([Visão de produto](../produto/VISAO.md#pessoas)), foi entrevistado como especialista do domínio.
+- Entraram os termos recorrentes na dinâmica. As definições foram conferidas com os fatos do domínio.
 - Os termos [Crédito](#crédito) e [Complemento](#complemento) foram definidos para responder às questões levantadas durante a consolidação.
 - A versão 2.0 incorpora as decisões tomadas no desenho da arquitetura do FACOFFEE ([arquitetura/visao-geral.png](../arquitetura/visao-geral.png)): a divisão em contextos, a saída por desativação do acesso e a divisão do complemento entre todos os participantes ativos.
 
@@ -437,7 +436,7 @@ Nenhuma.
 
 | Versão | Data | Alterações |
 |---|---|---|
-| 1.0 | 2026-10-09 | Primeira versão, consolidada a partir dos glossários da atividade. |
+| 1.0 | 2026-10-09 | Primeira versão, consolidada a partir de uma dinâmica com proto-personas. |
 | 1.1 | 2026-10-09 | [Reembolso](#reembolso) e [Nota](#nota) passam a valer para qualquer [gasto](#gasto), não só para compras, alinhando o glossário aos modelos de domínio. |
 | 2.0 | 2026-10-24 | Revisão a partir da arquitetura do FACOFFEE. A [Visão por área](#visão-por-área) indica o contexto de cada termo. [Participante](#participante) também sai quando o acesso é desativado. [Complemento](#complemento) é dividido entre os participantes do momento da solicitação. [Gestor](#gestor) passa a ser descrito como papel de um participante, com as ações que só ele faz. [Cota](#cota) ganha regras sobre o valor do mês. "Usuário", "administrador" e "pagamento realizado" entram nos termos a evitar. Abertas as questões 1 e 2. |
 | 2.1 | 2026-10-24 | Decisões: o [crédito](#crédito) é abatido automaticamente; o [complemento](#complemento) é dividido entre todos os participantes ativos; o acesso é desativado pelo [gestor](#gestor) ou a pedido do [participante](#participante), e isso encerra a participação. Questões 1 e 2 fechadas. |

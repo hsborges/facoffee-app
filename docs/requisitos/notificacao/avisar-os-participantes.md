@@ -19,7 +19,7 @@ Cada aviso vai só a quem ele diz respeito, pelo e-mail registrado em Usuário (
 ### RN-NOT-01 Os participantes são avisados quando o valor da cota é definido
 
 - Termo: [Valor da cota](../../dominio/GLOSSARIO.md#valor-da-cota) · Origem: glossário, evento *Valor da cota definido*
-- Verificação: revisão. Ainda não implementado: Notificação recebe *Valor da cota definido* e não envia e-mail (o teste "Valor da cota definido ainda não avisa ninguém" registra a lacuna). Ao implementar, cite esta regra no teste e remova esta linha.
+- Verificação: revisão. Ainda não implementado: Notificação recebe *Valor da cota definido* e não envia e-mail (o teste "Valor da cota definido ainda não avisa ninguém" registra a lacuna). Previsto na [issue #114](https://github.com/hsborges/facoffee-app/issues/114); ao implementar, cite esta regra no teste e remova esta linha.
 
 ```gherkin
 # language: pt

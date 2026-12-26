@@ -3,11 +3,11 @@
 Divisão de custos da copa da Faculdade de Computação (FACOM) de uma universidade federal.
 
 > [!NOTE]
-> Aplicação educativa, desenvolvida na disciplina Técnicas Avançadas de Desenvolvimento de Software para aplicar as técnicas e ferramentas vistas em aula. O problema e as pessoas são reais, mas o FACOFFEE é antes de tudo um exercício de engenharia: [Domain-Driven Design](docs/dominio/MODELOS.md), [arquitetura de serviços](docs/adr/0001-arquitetura-servicos.md) com [eventos](contracts/events/README.md), [TDD](AGENTS.md#tdd), [ADRs](docs/adr/README.md), [CI](.github/workflows/ci.yml) e [teste ponta a ponta](e2e/).
+> Aplicação educativa, desenvolvida na disciplina Técnicas Avançadas de Desenvolvimento de Software para aplicar as técnicas e ferramentas vistas em aula. O problema é real, e as pessoas são [proto-personas](docs/produto/VISAO.md#pessoas), fictícias. O FACOFFEE é antes de tudo um exercício de engenharia: [Domain-Driven Design](docs/dominio/MODELOS.md), [arquitetura de serviços](docs/adr/0001-arquitetura-servicos.md) com [eventos](contracts/events/README.md), [TDD](AGENTS.md#tdd), [ADRs](docs/adr/README.md), [CI](.github/workflows/ci.yml) e [teste ponta a ponta](e2e/).
 
 Professores e técnicos administrativos da FACOM dividem, por vontade própria, o custo do café e dos demais itens da copa. Um colega, o gestor, cobra, recebe, confere, compra, reembolsa e presta contas pelo WhatsApp, com anotações soltas e de memória. O FACOFFEE tira esse peso dele: organiza quem participa, quem pagou e quanto tem na caixinha, sem transformar o combinado entre colegas em cobrança formal.
 
-> "Eu só quero manter as cotas da copa organizadas, com uma divisão justa, uma reserva para eventualidades e sem precisar ficar cobrando todo mundo o tempo inteiro." — gestor da copa
+> "Eu só quero manter as cotas da copa organizadas, com uma divisão justa, uma reserva para eventualidades e sem precisar ficar cobrando todo mundo o tempo inteiro." — Andrew, proto-persona do gestor da copa
 
 ## Como funciona
 
@@ -63,3 +63,7 @@ O que esta página descreve está pronto, com um teste ponta a ponta por funcion
 - [Requisitos](docs/requisitos/README.md): funcionalidades e regras de negócio em BDD, rastreadas por ID até os testes
 - [Contribuindo](CONTRIBUTING.md): estrutura, ambiente local, comandos, branch e PR, commits
 - [Práticas de engenharia](AGENTS.md): fluxo, versionamento, TDD, DDD, ADRs e estilo
+
+## Licença
+
+[MIT](LICENSE). As fontes Inter e Montserrat, usadas nas telas, seguem a SIL Open Font License ([licenças](infra/keycloak/themes/facoffee/login/resources/fonts/)).
