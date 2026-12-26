@@ -20,7 +20,7 @@ Os avisos do comprovante enviado e recusado estão em RN-NOT-05 e RN-NOT-06. A c
 
 ### RN-FIN-07 Comprovante a confirmar não é pagamento
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md), [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Pagamento](../../dominio/GLOSSARIO.md#pagamento) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md), [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
 ```gherkin
 # language: pt
@@ -37,7 +37,7 @@ Regra: RN-FIN-07 Comprovante a confirmar não é pagamento
 
 ### RN-FIN-08 O gestor confirma ou recusa o comprovante enviado, uma vez só
 
-- Termo: [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md)
 
 ```gherkin
 # language: pt
@@ -57,7 +57,7 @@ Regra: RN-FIN-08 O gestor confirma ou recusa o comprovante enviado, uma vez só
 
 ### RN-FIN-09 Ao confirmar, o gestor recebe o pagamento e vale o valor confirmado
 
-- Termo: [Pagamento](../../dominio/GLOSSARIO.md#pagamento) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Pagamento](../../dominio/GLOSSARIO.md#pagamento) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md)
 
 ```gherkin
 # language: pt

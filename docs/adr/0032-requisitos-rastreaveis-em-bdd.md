@@ -1,6 +1,6 @@
 # 0032. Requisitos rastreáveis em BDD
 
-- Status: Aceito
+- Status: Aceito; ligação do glossário e dos modelos com as regras substituída por 0040
 - Data: 2026-10-26
 
 ## Contexto
@@ -16,7 +16,7 @@ Forças em jogo:
 
 ## Decisão
 
-**Fonte única em `docs/requisitos/`**, um arquivo por funcionalidade, em subpasta por contexto delimitado, com índice em [`docs/requisitos/README.md`](../requisitos/README.md). O glossário e os modelos passam a apontar para as regras, sem repetir o texto. Sem versão nem histórico por arquivo: o histórico é o do git.
+**Fonte única em `docs/requisitos/`**, um arquivo por funcionalidade, em subpasta por contexto delimitado, com índice em [`docs/requisitos/README.md`](../requisitos/README.md). O glossário e os modelos passam a apontar para as regras, sem repetir o texto (substituído pelo [ADR 0040](0040-precedencia-entre-os-documentos.md): só a regra aponta para eles). Sem versão nem histórico por arquivo: o histórico é o do git.
 
 **IDs**: `RF-<CTX>-NN` para requisito funcional (uma `Funcionalidade`), `RN-<CTX>-NN` para regra de negócio (uma `Regra`, com um ou mais `Cenário`) e `RNF-NN` para requisito não funcional. `<CTX>` é o contexto: `PAR`, `FIN`, `USU`, `NOT`, `AGE` ou `WEB`. A numeração é por contexto, sequencial e nunca reutilizada. Uma regra usada por mais de uma funcionalidade fica no arquivo da principal; as demais apontam para ela.
 

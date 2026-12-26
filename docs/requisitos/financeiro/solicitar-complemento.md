@@ -19,7 +19,7 @@ O complemento pago entra na caixinha (RN-FIN-30), é abatido do crédito (RN-FIN
 
 ### RN-FIN-27 Só o gestor solicita o complemento
 
-- Termo: [Gestor](../../dominio/GLOSSARIO.md#gestor), [Saldo da caixinha](../../dominio/GLOSSARIO.md#saldo-da-caixinha) · Origem: glossário
+- Termo: [Complemento](../../dominio/GLOSSARIO.md#complemento), [Gestor](../../dominio/GLOSSARIO.md#gestor), [Saldo da caixinha](../../dominio/GLOSSARIO.md#saldo-da-caixinha) · Origem: glossário
 
 O gestor solicita quando o saldo da caixinha não basta: calcula quanto falta olhando o saldo (RN-FIN-30) e decide. O FACOFFEE não solicita sozinho nem confere o saldo.
 

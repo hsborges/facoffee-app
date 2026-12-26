@@ -3,7 +3,7 @@
 - Contexto: Participação · Para quem: Participante e gestor
 - Necessidade: Saber quem está pendente, sem caçar comprovante ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Cota](../../dominio/GLOSSARIO.md#cota), [Valor da cota](../../dominio/GLOSSARIO.md#valor-da-cota)
-- Origem: [Modelos §2.2](../../dominio/MODELOS.md#22-cobrança-e-pagamento), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
+- Origem: [Modelos §2.2](../../dominio/MODELOS.md#22-cobrança-e-pagamento), agregado Participante (Participação), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
 
 ```gherkin
 # language: pt

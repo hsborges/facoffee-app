@@ -10,6 +10,12 @@ Fonte única dos requisitos e das regras de negócio do FACOFFEE, especificados 
 
 `<CTX>`: `PAR` (Participação), `FIN` (Financeiro), `USU` (Usuário), `NOT` (Notificação), `AGE` (Agendador), `WEB` (Web). Os testes citam o ID da regra no nome (`it('RN-FIN-07: ...')`). Cada funcionalidade tem o seu teste de aceitação em `e2e/`, no mesmo caminho trocando `.md` por `.spec.ts` (`e2e/participacao/entrar-na-copa.spec.ts`), com o ID no `test.describe` ([ADR 0033](../adr/0033-e2e-como-teste-de-aceitacao-da-funcionalidade.md)): funcionalidade nova vem com o seu spec. `node scripts/check-requisitos.ts --matriz` gera a matriz de rastreabilidade.
 
+Cada regra indica em **Termo** os termos do glossário de que trata e em **Origem** de onde veio. O glossário e os modelos não citam as regras ([ADR 0040](../adr/0040-precedencia-entre-os-documentos.md)); para listar as de um termo, como *Complemento*:
+
+```sh
+grep -rhB2 '^- Termo:.*#complemento)' docs/requisitos | grep '^###'
+```
+
 | ID | Funcionalidade | Contexto | Regras |
 |---|---|---|---|
 | [RF-PAR-01](participacao/entrar-na-copa.md) | Entrar na copa | Participação | RN-PAR-01, RN-PAR-02, RN-PAR-03, RN-PAR-04, RN-PAR-17 |

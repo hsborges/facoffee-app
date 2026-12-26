@@ -20,7 +20,7 @@ Todo gasto sai da caixinha, o do próprio bolso só no reembolso (RN-FIN-30). Qu
 
 ### RN-FIN-22 Todo gasto tem um só tipo de gasto
 
-- Termo: [Tipo de gasto](../../dominio/GLOSSARIO.md#tipo-de-gasto) · Origem: [Visão, decididas](../../produto/VISAO.md#decididas)
+- Termo: [Gasto](../../dominio/GLOSSARIO.md#gasto), [Tipo de gasto](../../dominio/GLOSSARIO.md#tipo-de-gasto) · Origem: [Visão, decididas](../../produto/VISAO.md#decididas)
 
 O tipo é escolhido por quem registra: café, outros itens da copa, conserto e manutenção ou reposição. Uma nota com itens de tipos diferentes fica com o tipo da maior parte do valor. O café fica separado dos outros itens porque é o que os dois tipos de cota têm em comum.
 
@@ -85,7 +85,7 @@ Regra: RN-FIN-24 Gasto pago do próprio bolso gera reembolso, e só sai da caixi
 
 ### RN-FIN-25 Só o gestor reembolsa, uma vez por gasto
 
-- Termo: [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: glossário
+- Termo: [Reembolso](../../dominio/GLOSSARIO.md#reembolso), [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: glossário
 
 ```gherkin
 # language: pt

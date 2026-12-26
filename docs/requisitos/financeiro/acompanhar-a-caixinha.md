@@ -18,7 +18,7 @@ Funcionalidade: RF-FIN-06 Acompanhar a caixinha
 
 ### RN-FIN-30 Todo pagamento entra na caixinha; todo gasto sai dela, o do próprio bolso só no reembolso
 
-- Termo: [Caixinha](../../dominio/GLOSSARIO.md#caixinha) · Origem: glossário
+- Termo: [Caixinha](../../dominio/GLOSSARIO.md#caixinha), [Pagamento](../../dominio/GLOSSARIO.md#pagamento), [Gasto](../../dominio/GLOSSARIO.md#gasto), [Reembolso](../../dominio/GLOSSARIO.md#reembolso), [Complemento](../../dominio/GLOSSARIO.md#complemento) · Origem: glossário, agregado Caixinha (Financeiro)
 
 O saldo da caixinha é tudo o que entrou menos tudo o que saiu: pagamentos recebidos, de cotas ou de complementos, menos gastos pagos pela caixinha e reembolsos feitos. O gasto pago do próprio bolso só sai no reembolso (RN-FIN-24).
 

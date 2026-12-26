@@ -3,6 +3,7 @@
 - Contexto: Participação · Para quem: Participante
 - Necessidade: Saber quem participa e com qual tipo de cota ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Tipo de cota](../../dominio/GLOSSARIO.md#tipo-de-cota), [Cota](../../dominio/GLOSSARIO.md#cota)
+- Origem: [Modelos §2.1](../../dominio/MODELOS.md#21-participação), agregado Participante (Participação)
 
 ```gherkin
 # language: pt

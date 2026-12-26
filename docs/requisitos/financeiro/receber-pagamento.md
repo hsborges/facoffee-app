@@ -34,7 +34,7 @@ Regra: RN-FIN-01 Só o gestor recebe pagamentos
 
 ### RN-FIN-02 O pagamento por PIX é acompanhado de comprovante; em dinheiro, não
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: glossário
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Pagamento](../../dominio/GLOSSARIO.md#pagamento) · Origem: glossário
 
 ```gherkin
 # language: pt

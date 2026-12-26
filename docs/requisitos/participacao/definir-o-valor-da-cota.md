@@ -3,7 +3,7 @@
 - Contexto: Participação · Para quem: Gestor e participantes
 - Necessidades: Avisar o valor da cota do ano; Embasar o valor da cota do ano ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Valor da cota](../../dominio/GLOSSARIO.md#valor-da-cota), [Tipo de cota](../../dominio/GLOSSARIO.md#tipo-de-cota), [Gestor](../../dominio/GLOSSARIO.md#gestor)
-- Origem: [Modelos §2.5](../../dominio/MODELOS.md#25-valor-da-cota), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
+- Origem: [Modelos §2.5](../../dominio/MODELOS.md#25-valor-da-cota), agregado Tipo de cota (Participação), [ADR 0017](../../adr/0017-gatilhos-de-tempo-do-agendador.md)
 
 ```gherkin
 # language: pt

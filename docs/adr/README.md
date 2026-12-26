@@ -35,7 +35,7 @@ Registros de decisões de arquitetura. Um arquivo por decisão: `NNNN-titulo.md`
 | [0029](0029-visoes-do-gestor-e-do-participante.md) | Visões do gestor e do participante | Aceito; posição dos menus substituída por 0034; páginas da visão do gestor e endereço substituídos por 0037 |
 | [0030](0030-pagamento-iniciado-pelo-participante.md) | Pagamento iniciado pelo participante | Aceito; envio e recusa sem evento substituídos por 0031 |
 | [0031](0031-avisos-do-comprovante-enviado.md) | Avisos do comprovante enviado | Aceito; perfis substituídos por 0035 |
-| [0032](0032-requisitos-rastreaveis-em-bdd.md) | Requisitos rastreáveis em BDD | Aceito |
+| [0032](0032-requisitos-rastreaveis-em-bdd.md) | Requisitos rastreáveis em BDD | Aceito; ligação do glossário e dos modelos com as regras substituída por 0040 |
 | [0033](0033-e2e-como-teste-de-aceitacao-da-funcionalidade.md) | E2E como teste de aceitação da funcionalidade | Aceito |
 | [0034](0034-menu-inferior-no-celular-e-lateral-no-computador.md) | Menu inferior no celular e lateral no computador | Aceito; subpágina de uma visão só substituída por 0037 |
 | [0035](0035-normalizacao-da-api-publica.md) | Normalização da API pública | Aceito; rota da caixinha do mês substituída por 0036 |
@@ -43,3 +43,4 @@ Registros de decisões de arquitetura. Um arquivo por decisão: `NNNN-titulo.md`
 | [0037](0037-caixinha-tambem-na-visao-do-gestor.md) | Caixinha também na visão do gestor | Aceito |
 | [0038](0038-compose-so-de-desenvolvimento.md) | Compose só de desenvolvimento | Aceito |
 | [0039](0039-horario-de-brasilia-e-fuso-do-navegador.md) | Horário de Brasília no domínio e fuso do navegador nas telas | Aceito |
+| [0040](0040-precedencia-entre-os-documentos.md) | Precedência entre os documentos | Aceito |

@@ -54,7 +54,7 @@ Contratos de eventos em `contracts/events/` também seguem SemVer: mudança inco
 - **Funcionalidade nova vem com o seu spec em `e2e/`**, o teste de aceitação dela ([ADR 0033](docs/adr/0033-e2e-como-teste-de-aceitacao-da-funcionalidade.md)): mesmo caminho do arquivo em `docs/requisitos/`, trocando `.md` por `.spec.ts`, com o ID no `test.describe('RF-PAR-01 Entrar na copa', ...)` e um teste por regra observável de ponta a ponta, começando pelo ID. Os elementos são achados pelo `data-testid` (português, kebab-case, termos do glossário), e o estado pelos atributos `data-*`, nunca pelo texto, rótulo ou papel; o que se repete, como as linhas de uma tabela, é filtrado pelos dados do próprio teste (o nome, o valor).
 - Antes de implementar, leia as regras da funcionalidade; mudança de comportamento que contraria um cenário é mudança de regra, e o cenário muda junto.
 - Regra que deixa de valer é removida do arquivo e do índice; o ID não volta a ser usado.
-- O glossário e MODELOS.md apontam para as regras por ID, sem repetir o texto: termo novo entra no glossário, regra nova entra em `docs/requisitos/`.
+- A regra aponta para o seu termo e a sua origem; o glossário e MODELOS.md não citam regras: termo novo entra no glossário, regra nova entra em `docs/requisitos/`.
 - `pnpm lint` falha com ID fora do formato ou duplicado, ID citado em teste que não existe, arquivo com regras sem exatamente uma funcionalidade, índice desatualizado, funcionalidade sem spec em `e2e/`, regra sem teste ou regra sem `Cenário`; `node scripts/check-requisitos.ts --matriz` gera a matriz de rastreabilidade.
 - Issue e PR citam os IDs afetados nos campos **Requisitos** e **Requisitos afetados**.
 
@@ -119,6 +119,7 @@ Status e códigos de erro ([ADR 0035](docs/adr/0035-normalizacao-da-api-publica.
 
 ## Documentação
 
+- Cada documento cita só os que vêm antes dele: visão de produto, glossário, modelos, requisitos e, por último, Design System e protótipo ([ADR 0040](docs/adr/0040-precedencia-entre-os-documentos.md)). Ficam fora dessa ordem os ADRs e a **Origem** de um requisito, que pode ser qualquer documento.
 - Todo export em `src/` tem comentário TSDoc (`/** ... */`) logo acima, verificado por `pnpm lint` ([ADR 0010](docs/adr/0010-tsdoc-obrigatorio-nos-exports.md)).
 - Rota pública nova ou alterada atualiza `gateway/openapi.yaml` no mesmo PR ([ADR 0009](docs/adr/0009-openapi-da-api-publica.md)). Esse documento é público: descreve só o contrato, sem conhecimento, detalhes ou decisões internas (ADRs, serviços, infraestrutura, claims).
 

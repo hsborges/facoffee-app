@@ -97,7 +97,7 @@ Cada técnica ajuda a responder a uma pergunta do desenvolvimento.
 
 **Objetivo.** Adotar, dentro de cada contexto, um único termo para cada conceito, usado em toda parte (daí *ubíqua*): nas conversas, nas telas, nos testes e no código. A prática faz parte do *Domain-Driven Design* (DDD), abordagem que organiza o software em torno do conhecimento do negócio.
 
-**No FACOFFEE.** O [glossário](docs/dominio/GLOSSARIO.md) define cada termo, registra os sinônimos do gestor e aponta as regras relacionadas. O valor extra pedido aos participantes, por exemplo, chama-se *complemento* na tela, nos testes e no código.
+**No FACOFFEE.** O [glossário](docs/dominio/GLOSSARIO.md) define cada termo e registra os sinônimos do gestor. O valor extra pedido aos participantes, por exemplo, chama-se *complemento* na tela, nos testes e no código.
 
 **Consequências.** Pelo nome, é possível ir de uma regra ao código que a implementa. Em troca, o glossário exige manutenção: todo termo novo entra primeiro nele, e os eventos, nomeados em inglês, dependem de uma [tabela de tradução](docs/dominio/GLOSSARIO.md#nomes-nos-contratos-de-eventos).
 

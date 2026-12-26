@@ -3,6 +3,7 @@
 - Contexto: Participação · Para quem: Participante e gestor
 - Necessidade: Saber quem participa e com qual tipo de cota ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Participante](../../dominio/GLOSSARIO.md#participante), [Gestor](../../dominio/GLOSSARIO.md#gestor)
+- Origem: [Modelos §2.1](../../dominio/MODELOS.md#21-participação), agregado Participante (Participação)
 
 ```gherkin
 # language: pt

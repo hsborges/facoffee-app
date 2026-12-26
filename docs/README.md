@@ -1,6 +1,6 @@
 # Documentação
 
-Ordem de leitura sugerida: do porquê (produto) ao como (domínio, arquitetura, design).
+Ordem de leitura sugerida: do porquê (produto) ao como (domínio, requisitos, arquitetura, design). Cada documento cita só os que vêm antes dele ([ADR 0040](adr/0040-precedencia-entre-os-documentos.md)).
 
 | Pasta | Documento | Conteúdo |
 |---|---|---|
