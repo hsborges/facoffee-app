@@ -2,7 +2,7 @@
 
 Protótipo navegável das telas do FACOFFEE, feito no Claude Design a partir da [visão de produto](../produto/VISAO.md), do [glossário](../dominio/GLOSSARIO.md), dos [requisitos](../requisitos/README.md) e do [Design System](DESIGN_SYSTEM.md).
 
-- **Protótipo:** [FACOFFEE Design](https://claude.ai/artifact/7ypfHujXYVCwRNjhknVJXb), um canvas do Claude Design, fonte única das telas. É público: qualquer pessoa com o link vê, e só quem recebeu permissão edita.
+- **Protótipo:** [FACOFFEE Design](https://claude.ai/artifact/7ypfHujXYVCwRNjhknVJXb), um canvas do Claude Design, fonte única das telas. Só abre para o time do FACOFFEE no Claude; para os demais, a referência das telas é o `web/`, que o implementa.
 - **Status:** implementado no `web/`, menos [o que ficou de fora](#o-que-ficou-de-fora). O canvas acompanha o `web/`: mudança de tela atualiza o canvas no mesmo PR ([AGENTS.md](../../AGENTS.md#protótipo)).
 
 ## O que tem
