@@ -9,7 +9,7 @@ O [ADR 0003](0003-ambiente-local-docker-compose.md) põe as credenciais do ambie
 
 ## Decisão
 
-Substitui, no ADR 0003, só a regra das credenciais em `.env`. O restante do ambiente local continua valendo.
+Substitui, no ADR 0003, só a regra das credenciais em `.env` e o nome do arquivo do compose. O restante do ambiente local continua valendo.
 
 - O compose passa a se chamar `infra/docker-compose.dev.yml` e é só para desenvolvimento. Sobe com `docker compose -f docker-compose.dev.yml up -d --wait --build`.
 - As credenciais ficam fixas no próprio arquivo, sem `.env` nem `.env.example`. Só as portas do gateway no host são configuráveis (`GATEWAY_HTTP_PORT` e `GATEWAY_HTTPS_PORT`, padrão 80 e 443), para onde essas portas estão ocupadas ou não são permitidas; o Keycloak recebe as mesmas variáveis e aceita o login nessas portas.

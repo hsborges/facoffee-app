@@ -37,7 +37,7 @@ Ganhos:
 
 - Um evento repetido não duplica e-mail; um e-mail que falhou fica no banco até ser aceito pelo servidor SMTP ou recusado de vez.
 - Uma queda do Gmail não trava a fila de eventos: o consumo segue, e só o envio espera.
-- Nome e e-mail ficam só em Usuário, sem cópia em Notificação e sem contrato de evento novo.
+- Nome e e-mail são mantidos só em Usuário, sem contrato de evento novo; Notificação só guarda o endereço e o texto de cada e-mail.
 - Trocar Gmail por outro provedor é só mudar `SMTP_URL`.
 
 Custos:
@@ -53,3 +53,4 @@ Riscos:
 - O envio é pelo menos uma vez: se o processo cair entre o servidor SMTP aceitar o e-mail e o commit, ele é enviado de novo.
 - Uma configuração errada do SMTP (senha, remetente) é tentada de hora em hora até ser corrigida; só aparece nos logs. O e-mail recusado pelo destinatário só aparece no log e na tabela, sem reenvio automático.
 - O Gmail limita os envios por dia e exige senha de app na conta.
+- A tabela `emails` guarda, sem limpeza, o endereço e o texto de cada e-mail, com o nome: é uma cópia de dado pessoal fora de Usuário, que não acompanha as mudanças feitas lá.

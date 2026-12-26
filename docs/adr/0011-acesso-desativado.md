@@ -1,6 +1,6 @@
 # 0011. Acesso desativado
 
-- Status: Aceito
+- Status: Aceito; nome da rota substituído por 0016
 - Data: 2026-10-25
 
 ## Contexto
@@ -17,7 +17,7 @@ Forças em jogo:
 
 Complementa os ADRs 0007 e 0008, sem substituí-los.
 
-**Comando**: `POST /api/usuario/<id>/desativacao`. Aceito se quem pede é gestor ou é a própria pessoa (`<id>` igual a `X-User-Id`); senão, 403. Desativar quem já está desativado não publica de novo.
+**Comando**: `POST /api/usuario/<id>/desativacao` (substituído pelo [ADR 0016](0016-nomenclatura-das-rotas-http.md): `/desativar`). Aceito se quem pede é gestor ou é a própria pessoa (`<id>` igual a `X-User-Id`); senão, 403. Desativar quem já está desativado não publica de novo.
 
 **Persistência**: o serviço Usuário ganha banco, outbox e relay do [template](0005-template-de-servico.md). A tabela `usuarios_desativados` guarda o id e o instante da desativação; o evento entra no outbox na mesma transação. Sem consumidor: o contexto não consome eventos.
 
@@ -39,4 +39,4 @@ Custos:
 Riscos:
 
 - Se o serviço Usuário cair, nenhuma requisição passa (falha fechada).
-- Ainda não há reativação: quem foi desativado só volta por intervenção no banco.
+- Ainda não há reativação: quem foi desativado só volta por intervenção no banco (resolvido pelo [ADR 0013](0013-reativacao-do-acesso.md)).

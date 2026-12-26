@@ -1,11 +1,11 @@
 # 0001. Arquitetura baseada em serviços
 
-- Status: Aceito
+- Status: Aceito; chamadas síncronas ampliadas por 0020 e 0027; eventos ampliados por 0031
 - Data: 2026-10-24
 
 ## Contexto
 
-O FACOFFEE divide os custos da copa da Faculdade de Computação (FACOM). O domínio já foi separado em contextos delimitados em [MODELOS.md §3](../dominio/MODELOS.md#3-contextos-delimitados), e a arquitetura foi desenhada em [arquitetura/visao-geral.png](../arquitetura/visao-geral.png). Falta registrar as decisões que esses documentos assumem.
+O FACOFFEE divide os custos da copa da Faculdade de Computação (FACOM). O domínio já foi separado em contextos delimitados em [MODELOS.md §3](../dominio/MODELOS.md#3-contextos-delimitados), e a arquitetura foi desenhada em [arquitetura/visao-geral.png](../arquitetura/visao-geral.png) (desenho inicial; o atual é [visao-geral-v2.png](../arquitetura/visao-geral-v2.png)). Falta registrar as decisões que esses documentos assumem.
 
 Forças em jogo:
 
@@ -25,8 +25,8 @@ Adotar uma arquitetura baseada em serviços, com um serviço por contexto.
 | **Usuário** | Domínio | Acesso das pessoas, autenticadas pelo login da universidade (Keycloak, OIDC). |
 | **Participação** | Domínio | Participante, Tipo de cota, Valor da cota e Cota. |
 | **Financeiro** | Domínio | Pagamento, Comprovante, Crédito, Complemento, Caixinha, Gasto, Nota e Reembolso. Guarda comprovantes e notas em armazenamento de arquivos. |
-| **Notificação** | Suporte | Avisos aos participantes por e-mail (Gmail) e WhatsApp. |
-| **Agendador** | Infraestrutura | Processo agendado na rede interna. Chama Participação no início do mês e no início do ano para disparar os gatilhos de tempo. |
+| **Notificação** | Suporte | Avisos aos participantes por e-mail (Gmail; WhatsApp previsto). |
+| **Agendador** | Infraestrutura | Processo agendado na rede interna. Chama Participação no início do mês e no início do ano para disparar os gatilhos de tempo; pelo [ADR 0027](0027-lembrete-aos-pendentes.md), chama também Notificação. |
 
 **Dados**
 
@@ -35,9 +35,9 @@ Adotar uma arquitetura baseada em serviços, com um serviço por contexto.
 
 **Comunicação**
 
-- Chamadas síncronas (REST) só partem do API Gateway para os serviços e do Agendador para Participação.
-- Entre serviços de domínio e de suporte, a comunicação é só por eventos de domínio, via RabbitMQ. Os contratos ficam em `contracts/events/`.
-- Eventos publicados e consumidos por cada serviço:
+- Chamadas síncronas (REST) só partem do API Gateway para os serviços e do Agendador para Participação (regra ampliada pelo [ADR 0020](0020-envio-de-e-mails-da-notificacao.md): Notificação lê os contatos em Usuário; e pelo [ADR 0027](0027-lembrete-aos-pendentes.md): Notificação lê os pendentes em Financeiro, e o Agendador chama Notificação).
+- Entre serviços de domínio e de suporte, a comunicação é só por eventos de domínio, via RabbitMQ, fora as exceções acima. Os contratos ficam em `contracts/events/`.
+- Eventos publicados e consumidos por cada serviço (ampliados pelo [ADR 0031](0031-avisos-do-comprovante-enviado.md): Financeiro publica, e Notificação consome, também *Comprovante enviado* e *Comprovante recusado*; a lista atual está em [contracts/events/README.md](../../contracts/events/README.md)):
 
 | Serviço | Publica | Consome |
 |---|---|---|
@@ -76,4 +76,4 @@ Custos:
 Riscos:
 
 - Perda ou duplicação de mensagens: os consumidores devem ser idempotentes e o broker deve ter entrega confiável.
-- Consultas que cruzam contextos não podem ser feitas por banco nem por chamada entre serviços; precisam de leituras próprias em cada serviço ou de composição no gateway.
+- Consultas que cruzam contextos não podem ser feitas por banco nem por chamada entre serviços; precisam de leituras próprias em cada serviço ou de composição no gateway (descartada pelo [ADR 0002](0002-stack.md)).

@@ -1,6 +1,6 @@
 # 0008. Dados do usuário logado
 
-- Status: Aceito
+- Status: Aceito; perfis substituídos por 0035
 - Data: 2026-10-25
 
 ## Contexto
@@ -18,7 +18,7 @@ Forças em jogo:
 Complementa o ADR 0007, sem substituí-lo.
 
 - O verificador do gateway repassa também `X-User-Name` (claim `name`) e `X-User-Email` (claim `email`), codificados com `encodeURIComponent`. Claim ausente → header vazio. Os dois entram em `authResponseHeaders` do ForwardAuth, que sobrescreve qualquer valor enviado pelo cliente.
-- O serviço Usuário expõe `GET /api/usuario/eu`, que responde `{ id, nome, email, perfis }` a partir desses headers, sem banco. `perfis` mantém só `gestor` e `participante`.
+- O serviço Usuário expõe `GET /api/usuario/eu`, que responde `{ id, nome, email, perfis }` a partir desses headers, sem banco. `perfis` mantém só `gestor` e `participante` (substituído pelo [ADR 0035](0035-normalizacao-da-api-publica.md): só `gestor`).
 - Os perfis vêm de papéis do realm no Keycloak.
 - O serviço começa só com as camadas `domain/` e `api/` do [template](0005-template-de-servico.md); banco, outbox e consumidor entram quando ele publicar *Usuário desativado*.
 
@@ -26,7 +26,7 @@ Complementa o ADR 0007, sem substituí-lo.
 
 Ganhos:
 
-- Nenhum serviço consulta o Keycloak nem guarda dados pessoais para saber quem está logado.
+- Nenhum serviço consulta o Keycloak nem guarda dados pessoais para saber quem está logado (desde o [ADR 0012](0012-registro-do-usuario-no-primeiro-acesso.md), Usuário guarda nome e e-mail).
 - Qualquer serviço pode usar nome e e-mail do usuário logado sem mudança no gateway.
 
 Custos:
@@ -36,4 +36,4 @@ Custos:
 
 Riscos:
 
-- No login da universidade, papéis do realm são compartilhados com outros sistemas; se `gestor` e `participante` precisarem ser papéis do client `facoffee-web`, o verificador terá de ler `resource_access`.
+- No login da universidade, papéis do realm são compartilhados com outros sistemas; se `gestor` e `participante` (o papel `participante` foi extinto pelo [ADR 0035](0035-normalizacao-da-api-publica.md)) precisarem ser papéis do client `facoffee-web`, o verificador terá de ler `resource_access`.

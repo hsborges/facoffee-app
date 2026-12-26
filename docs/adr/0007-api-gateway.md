@@ -1,6 +1,6 @@
 # 0007. API Gateway
 
-- Status: Aceito
+- Status: Aceito; entradas do gateway ampliadas por 0022
 - Data: 2026-10-25
 
 ## Contexto
@@ -16,7 +16,7 @@ Forças em jogo:
 
 ## Decisão
 
-**Roteamento**: Traefik com provider de arquivo (sem acesso ao socket do Docker), configurado em `gateway/traefik/`.
+**Roteamento**: Traefik com provider de arquivo (sem acesso ao socket do Docker), configurado em `gateway/traefik/`. Substitui, no ADR 0002, só a configuração do gateway pelo docker compose; o resto continua valendo.
 
 | Rota pública | Serviço |
 |---|---|
@@ -26,7 +26,7 @@ Forças em jogo:
 
 O prefixo `/api/<contexto>` é removido antes de encaminhar. O gateway não compõe respostas.
 
-**HTTPS**: só a entrada `:443`, com TLS. No ambiente local, o certificado autoassinado padrão do Traefik.
+**HTTPS**: só a entrada `:443`, com TLS (ampliado pelo [ADR 0022](0022-http-no-ambiente-local.md): no ambiente local, também a `:80`, em HTTP). No ambiente local, o certificado autoassinado padrão do Traefik.
 
 **Validação do token**: um verificador próprio, `gateway/` (Hono e [`jose`](https://github.com/panva/jose)), chamado pelo middleware ForwardAuth do Traefik antes de cada requisição. Ele exige `Authorization: Bearer <token>` e confere:
 

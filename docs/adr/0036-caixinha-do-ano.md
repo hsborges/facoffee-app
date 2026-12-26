@@ -11,6 +11,8 @@ A leitura *Caixinha do mês* (`GET /api/financeiro/caixinha/{mes}`) só responde
 
 ## Decisão
 
+Substitui, no ADR 0035, só a rota da caixinha do mês; o resto continua valendo.
+
 - A leitura *Caixinha do ano* substitui a *Caixinha do mês*: `GET /api/financeiro/caixinha/{ano}`, com `ano` em `AAAA`. Ela devolve o saldo no início do ano, o que entrou no ano, o que saiu no ano por tipo de gasto e o saldo no fim do ano. O ano vira à meia-noite de Campo Grande ([ADR 0015](0015-fuso-horario-do-dominio.md)).
 - RN-FIN-31 e RN-FIN-32 passam a falar do ano: a caixinha acumula de um ano para o outro, e a caixinha do ano mostra a todos o que entrou, o que saiu por tipo de gasto e o que sobrou.
 - O gasto pago do próprio bolso conta no ano do reembolso, como antes contava no mês.

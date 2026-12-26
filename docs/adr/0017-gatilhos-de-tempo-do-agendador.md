@@ -1,6 +1,6 @@
 # 0017. Gatilhos de tempo do agendador
 
-- Status: Aceito
+- Status: Aceito; chamadas do agendador ampliadas por 0027
 - Data: 2026-10-25
 
 ## Contexto
@@ -23,7 +23,7 @@ Forças em jogo:
 
 **Idempotência**: a tabela `cotas_devidas` tem chave primária (participante, mês); a cota e o evento entram no outbox na mesma transação, só se a cota ainda não existia. Repetir o gatilho só alcança quem entrou no mês depois do disparo anterior: quem entra durante o mês também deve a cota daquele mês. O participante cujo tipo de cota não tem valor no ano fica para o próximo disparo.
 
-**Agendador**: processo Node sem dependências, sem banco e sem servidor HTTP. Ao subir e depois a cada hora, chama `iniciar-ano` e, se der certo, `iniciar-mes`; o ano vem antes para janeiro achar o valor do ano. Configuração: `PARTICIPACAO_URL`.
+**Agendador**: processo Node sem dependências, sem banco e sem servidor HTTP. Ao subir e depois a cada hora, chama `iniciar-ano` e, se der certo, `iniciar-mes`; o ano vem antes para janeiro achar o valor do ano. Configuração: `PARTICIPACAO_URL`. Ampliado pelo [ADR 0027](0027-lembrete-aos-pendentes.md): depois chama `lembrar-pendentes` em Notificação (`NOTIFICACAO_URL`).
 
 **Gateway**: a rota de Participação no Traefik exclui `/api/participacao/iniciar-ano` e `/api/participacao/iniciar-mes`, que respondem 404 de fora.
 

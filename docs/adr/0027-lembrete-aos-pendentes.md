@@ -1,6 +1,6 @@
 # 0027. Lembrete aos pendentes
 
-- Status: Aceito
+- Status: Aceito; `pendenteEmCentavos` substituído por 0035
 - Data: 2026-10-26
 
 ## Contexto
@@ -21,7 +21,7 @@ Decidido na issue: o aviso da cota devida vai só a quem não tem a cota abatida
 
 Complementa o ADR 0001, o ADR 0017 e o ADR 0020, sem substituí-los. Nenhum evento novo: Notificação não consome *Cota devida*.
 
-**Leitura em Financeiro**: rota interna `GET /pendente`, sem identidade, que responde os participantes ativos pendentes, cada um com o que tem pendente e a sua cota mais recente: `[{ id, pendenteEmCentavos, cota: { mes, tipoDeCota, valorEmCentavos } | null }]`. Quem tem crédito ou está em dia não aparece. Como `GET /contato` no ADR 0020, fica fora do gateway (`/api/financeiro/pendente` e o que vier abaixo respondem 404 de fora) e responde 404 a requisições com `X-User-Id`.
+**Leitura em Financeiro**: rota interna `GET /pendente`, sem identidade, que responde os participantes ativos pendentes, cada um com o que tem pendente e a sua cota mais recente: `[{ id, pendenciaEmCentavos, cota: { mes, tipoDeCota, valorEmCentavos } | null }]` (`pendenteEmCentavos` até o [ADR 0035](0035-normalizacao-da-api-publica.md)). Quem tem crédito ou está em dia não aparece. Como `GET /contato` no ADR 0020, fica fora do gateway (`/api/financeiro/pendente` e o que vier abaixo respondem 404 de fora) e responde 404 a requisições com `X-User-Id`.
 
 **Gatilho em Notificação**: rota interna `POST /lembrar-pendentes`, sem identidade, que o gateway não roteia. Usa o relógio de Notificação no fuso de Campo Grande ([ADR 0015](0015-fuso-horario-do-dominio.md)), consulta `GET /pendente` (`FINANCEIRO_URL`) e, para cada pendente:
 

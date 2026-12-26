@@ -31,7 +31,7 @@ Ganhos:
 Custos:
 
 - Mais um container e uma imagem, com build do front-end a cada `--build`.
-- Num ambiente que já existia, o Keycloak precisa ser recriado para reimportar o realm com o novo redirect (`docker compose up -d --force-recreate keycloak`).
+- Num ambiente que já existia, o Keycloak precisa ser recriado para reimportar o realm com o novo redirect (`docker compose -f docker-compose.dev.yml up -d --force-recreate keycloak`).
 
 Riscos:
 

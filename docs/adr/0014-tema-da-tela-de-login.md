@@ -30,7 +30,7 @@ Ganhos:
 
 Custos:
 
-- Em produção, a tela continua a do login da universidade, a menos que ela instale o tema.
+- Em produção, a tela continua a do login da universidade, a menos que a universidade instale o tema.
 - Cerca de 90 KB de fontes versionados; o logo do tema é uma cópia de `docs/design/facoffee-logo.svg` e precisa acompanhar mudanças nele.
 
 Riscos:

@@ -1,6 +1,6 @@
 # 0002. Stack TypeScript/Node.js
 
-- Status: Aceito
+- Status: Aceito; configuração do gateway substituída por 0007
 - Data: 2026-10-24
 
 ## Contexto
@@ -46,7 +46,7 @@ Forças em jogo:
 
 **Gateway**
 
-- Traefik faz TLS e roteamento para Usuário, Participação e Financeiro, configurado pelo docker compose.
+- Traefik faz TLS e roteamento para Usuário, Participação e Financeiro, configurado pelo docker compose (substituído pelo [ADR 0007](0007-api-gateway.md): por arquivo, em `gateway/traefik/`).
 - O token OIDC é validado no gateway por middleware (ex.: ForwardAuth); o detalhe fica na issue do API Gateway.
 - O gateway não compõe respostas.
 
@@ -54,7 +54,7 @@ Forças em jogo:
 
 - Em `contracts/events/`, um JSON Schema por evento e versão major.
 - Um documento AsyncAPI descreve exchanges, filas, quem publica e quem consome.
-- Os tipos TypeScript dos eventos são gerados ou validados a partir dos schemas, não escritos à mão em cada serviço.
+- Os tipos TypeScript dos eventos são escritos em cada serviço e conferidos em teste contra os schemas, não gerados a partir deles.
 
 ## Consequências
 
@@ -69,7 +69,7 @@ Custos:
 
 - Hono e Drizzle são menos opinativos que NestJS e Prisma: estrutura de pastas, injeção de dependências e tratamento de erros ficam a cargo do template.
 - Biome tem menos regras e plugins que o ESLint.
-- Manter JSON Schema e AsyncAPI exige gerar ou validar os tipos TypeScript a partir deles.
+- Manter JSON Schema e AsyncAPI exige validar os tipos TypeScript a partir deles.
 
 Riscos:
 

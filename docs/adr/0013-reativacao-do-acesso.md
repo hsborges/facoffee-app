@@ -1,6 +1,6 @@
 # 0013. Reativação do acesso
 
-- Status: Aceito
+- Status: Aceito; nome da rota substituído por 0016
 - Data: 2026-10-25
 
 ## Contexto
@@ -16,7 +16,7 @@ Forças em jogo:
 
 Complementa o ADR 0011, sem substituí-lo.
 
-**Comando**: `POST /api/usuario/<id>/reativacao`. Aceito só se quem pede é gestor; senão, 403, inclusive para a própria pessoa. Remove o id de `usuarios_desativados`, e o ForwardAuth volta a deixar a pessoa passar na requisição seguinte. Reativar um acesso ativo não tem efeito.
+**Comando**: `POST /api/usuario/<id>/reativacao` (substituído pelo [ADR 0016](0016-nomenclatura-das-rotas-http.md): `/reativar`). Aceito só se quem pede é gestor; senão, 403, inclusive para a própria pessoa. Remove o id de `usuarios_desativados`, e o ForwardAuth volta a deixar a pessoa passar na requisição seguinte. Reativar um acesso ativo não tem efeito.
 
 **Sem evento**: a reativação não publica evento. Participação não precisa dela, pois a participação só volta quando a pessoa pede a entrada (*Participante entrou*), e nenhum outro contexto guarda quem está desativado. Por isso glossário, modelos de domínio e `contracts/events/` não mudam.
 
