@@ -32,6 +32,13 @@ Regra: RN-PAR-05 A troca de tipo só vale a partir do mês seguinte
     Dado que Ana pediu em março a troca de só café para completa
     Quando Ana pede só café ainda em março
     Então a cota de abril de Ana é de só café
+
+  Cenário: quem sai antes de a troca valer
+    Dado que Ana participa com o tipo de cota só café
+    E que Ana pediu em março a troca para completa
+    Quando Ana sai da copa ainda em março
+    Então a troca é descartada
+    E o último tipo de cota de Ana é só café
 ```
 
 ### RN-PAR-06 Só quem participa troca de tipo

@@ -68,7 +68,7 @@ const eventos = (type: string, id: string) =>
 const joined = (id: string) => eventos('participation.participant-joined', id);
 const left = (id: string) => eventos('participation.participant-left', id);
 
-it('publishes Participante entrou once and refuses entering while participando', async () => {
+it('RN-PAR-01, RN-PAR-02: publishes Participante entrou once and refuses entering while participando', async () => {
   const id = randomUUID();
 
   expect((await entrar(id, 'so-cafe')).status).toBe(204);
@@ -79,7 +79,7 @@ it('publishes Participante entrou once and refuses entering while participando',
   expect(joined(id)).toMatchObject([{ type: 'participation.participant-joined', version: 1 }]);
 });
 
-it('publishes Participante saiu once, and Participante entrou again when the participante returns', async () => {
+it('RN-PAR-03, RN-PAR-07, RN-PAR-17: publishes Participante saiu once, and Participante entrou again when the participante returns', async () => {
   const id = randomUUID();
 
   expect((await entrar(id, 'so-cafe')).status).toBe(204);
@@ -101,7 +101,7 @@ it('publishes Participante saiu once, and Participante entrou again when the par
   });
 });
 
-it('saves a troca de tipo de cota for the next month and publishes nothing', async () => {
+it('RN-PAR-05: saves a troca de tipo de cota for the next month and publishes nothing', async () => {
   const id = randomUUID();
   await entrar(id, 'so-cafe');
 
@@ -124,7 +124,26 @@ it('saves a troca de tipo de cota for the next month and publishes nothing', asy
   });
 });
 
-it('turns Usuário desativado into Participante saiu once, even after a saída or a redelivery', async () => {
+it('RN-PAR-05: a saída drops the troca that did not take effect and keeps the tipo de cota', async () => {
+  const id = randomUUID();
+  await entrar(id, 'so-cafe');
+  await post('/trocar-tipo-de-cota', { 'x-user-id': id }, { tipoDeCota: 'completa' });
+
+  expect((await sair(id)).status).toBe(204);
+
+  const { rows } = await db.query('select * from participantes where id = $1', [id]);
+  expect(rows).toEqual([
+    {
+      id,
+      tipo_de_cota: 'so-cafe',
+      participando: false,
+      troca_tipo_de_cota: null,
+      troca_a_partir_de: null,
+    },
+  ]);
+});
+
+it('RN-PAR-08: turns Usuário desativado into Participante saiu once, even after a saída or a redelivery', async () => {
   const [ativo, saiu, nunca] = [randomUUID(), randomUUID(), randomUUID()];
   await entrar(ativo, 'completa');
   await entrar(saiu, 'completa');
@@ -147,11 +166,11 @@ it('turns Usuário desativado into Participante saiu once, even after a saída o
   expect([left(ativo).length, left(saiu).length, left(nunca).length]).toEqual([1, 1, 0]);
 });
 
-it('publishes Valor da cota definido once and only for the gestor', async () => {
+it('RN-PAR-13, RN-PAR-14: publishes Valor da cota definido once and only for the gestor', async () => {
   // A random future year keeps reruns from colliding with valores already defined.
   const valor = { tipoDeCota: 'so-cafe', ano: 3000 + randomInt(1_000_000), valorEmCentavos: 2500 };
-  const gestor = { 'x-user-id': randomUUID(), 'x-user-roles': 'participante,gestor' };
-  const participante = { 'x-user-id': randomUUID(), 'x-user-roles': 'participante' };
+  const gestor = { 'x-user-id': randomUUID(), 'x-user-roles': 'default-roles-facoffee,gestor' };
+  const participante = { 'x-user-id': randomUUID(), 'x-user-roles': 'default-roles-facoffee' };
 
   expect((await post('/definir-valor-da-cota', participante, valor)).status).toBe(403);
   expect((await post('/definir-valor-da-cota', gestor, valor)).status).toBe(204);
@@ -170,7 +189,7 @@ it('publishes Valor da cota definido once and only for the gestor', async () => 
   ]);
 });
 
-it('the agendador triggers make the cota of the month devida once for each participante ativo', async () => {
+it('RN-PAR-09, RN-PAR-10, RN-PAR-12, RNF-05: the agendador triggers make the cota of the month devida once for each participante ativo', async () => {
   const agora = new Date();
   await db.query(
     `insert into valores_da_cota values ('so-cafe', $1, 2500), ('completa', $1, 3000)
@@ -207,7 +226,7 @@ it('the agendador triggers make the cota of the month devida once for each parti
   ]);
 });
 
-it('gives anyone logged in the valor of each tipo de cota in the current year', async () => {
+it('RN-PAR-16: gives anyone logged in the valor of each tipo de cota in the current year', async () => {
   const ano = anoDe(new Date());
   await db.query(
     `insert into valores_da_cota values ('so-cafe', $1, 2500), ('completa', $1, 3000)
@@ -225,7 +244,7 @@ it('gives anyone logged in the valor of each tipo de cota in the current year', 
   expect(new Set(await response.json())).toEqual(new Set(rows));
 });
 
-it('concurrent requests publish Participante saiu and Valor da cota definido once', async () => {
+it('RN-PAR-07, RN-PAR-14: concurrent requests publish Participante saiu and Valor da cota definido once', async () => {
   const id = randomUUID();
   await entrar(id, 'completa');
   const saidas = await Promise.all([sair(id), sair(id), sair(id)]);

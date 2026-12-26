@@ -126,6 +126,31 @@ describe('sair', () => {
     });
   });
 
+  it('RN-PAR-05: who leaves before the troca takes effect keeps the tipo, in the next month too', () => {
+    // `agora` is still 2026-10-31 in Campo Grande.
+    const trocado: Participante = {
+      ...participando,
+      troca: { tipoDeCota: 'completa', aPartirDe: '2026-11' },
+    };
+    const resultado = sair(trocado, contexto);
+    if (!resultado.ok) throw new Error(resultado.error);
+    const { participante } = resultado.value;
+
+    expect(participante).toEqual({ ...participando, participando: false });
+    expect(participanteNoMes(participante, '2026-11').tipoDeCota).toBe('so-cafe');
+  });
+
+  it('RN-PAR-05: who leaves after the troca took effect keeps the new tipo', () => {
+    const trocado: Participante = {
+      ...participando,
+      troca: { tipoDeCota: 'completa', aPartirDe: '2026-10' },
+    };
+    expect(sair(trocado, contexto)).toMatchObject({
+      ok: true,
+      value: { participante: { tipoDeCota: 'completa', participando: false, troca: null } },
+    });
+  });
+
   it('RN-PAR-07: who is not participando cannot leave', () => {
     for (const atual of [undefined, { ...participando, participando: false }]) {
       expect(sair(atual, contexto)).toEqual({ ok: false, error: 'nao-participando' });
