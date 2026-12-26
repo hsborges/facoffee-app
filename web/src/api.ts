@@ -1,4 +1,4 @@
-/** Access profile in the FACOFFEE (ADR 0008). */
+/** Access profile in the FACOFFEE (ADR 0008, ADR 0035). */
 export type Perfil = 'gestor';
 
 /** The logged-in usuário, as answered by `GET /api/usuario/eu`. */

@@ -6,18 +6,23 @@ import {
   conferirComprovantes,
   confirmarAcao,
   confirmarComprovante,
+  cotas,
   entrarNoFacoffee,
   enviadoDe,
   enviados,
   enviarComprovante,
   expect,
   feito,
+  garantirValorDaCota,
+  iniciarOMes,
   lerApi,
   naTelaDoGestor,
   novoUsuario,
   pedirEntrada,
   png,
   reais,
+  recarregarAte,
+  receberEmDinheiro,
   recusarComprovante,
   saldoDaCaixinha,
   saldoDe,
@@ -228,6 +233,29 @@ test.describe('RF-FIN-02 Enviar comprovante', () => {
         await expect(enviados(participante)).toHaveCount(quantos);
         await expect(enviadoDe(participante, valor)).toHaveAttribute('data-situacao', situacao);
       }
+    });
+  });
+
+  test('RN-FIN-34: no envio, o valor pago começa na pendência, com atalhos de cota', async ({
+    browser,
+  }) => {
+    const { pessoa, participante, gestor } = await participanteEGestor(browser);
+    await garantirValorDaCota(gestor);
+    // R$ 5,00 of the cota of R$ 20,00 already paid: the pendência is not the valor of an atalho.
+    await receberEmDinheiro(gestor, pessoa.nome, '5,00');
+    await iniciarOMes();
+    await recarregarAte(participante, cotas(participante));
+
+    await participante.getByTestId('ir-enviar-comprovante').click();
+    const envio = participante.getByTestId('envio-de-comprovante');
+    await test.step('O valor pago começa na pendência: R$ 15,00', () =>
+      expect(envio.getByTestId('valor')).toHaveValue(reais('15,00')));
+    await test.step('O atalho troca o valor pago pelo de um semestre de cota: R$ 120,00', async () => {
+      await envio
+        .getByTestId('atalho')
+        .filter({ hasText: reais('120,00') })
+        .click();
+      await expect(envio.getByTestId('valor')).toHaveValue(reais('120,00'));
     });
   });
 

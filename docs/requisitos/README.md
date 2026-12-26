@@ -26,5 +26,6 @@ Fonte única dos requisitos e das regras de negócio do FACOFFEE, especificados 
 | [RF-USU-01](usuario/acesso-ao-facoffee.md) | Acesso ao FACOFFEE | Usuário | RN-USU-01, RN-USU-02, RN-USU-03, RN-USU-04, RN-USU-05, RN-USU-06 |
 | [RF-NOT-01](notificacao/avisar-os-participantes.md) | Avisar os participantes | Notificação | RN-NOT-01, RN-NOT-02, RN-NOT-03, RN-NOT-04, RN-NOT-05, RN-NOT-06 |
 | [RF-NOT-02](notificacao/lembrar-os-pendentes.md) | Lembrar os pendentes | Notificação | RN-NOT-07, RN-NOT-08, RN-NOT-09, RN-NOT-10 |
+| [RF-WEB-01](web/escolher-a-visao.md) | Escolher a visão | Web | RN-WEB-01, RN-WEB-02, RN-WEB-03, RN-WEB-04 |
 
 Não funcionais: [RNF-01 a RNF-12](nao-funcionais.md).

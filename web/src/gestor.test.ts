@@ -141,7 +141,7 @@ describe('creditoOuPendencia', () => {
     pendenciaEmCentavos: 0,
   };
 
-  it('RN-FIN-20: shows the pendência, the crédito or that the participante is em dia', () => {
+  it('RN-FIN-19: shows the pendência, the crédito or that the participante is em dia', () => {
     expect(creditoOuPendencia({ ...situacao, pendenciaEmCentavos: 3250 })).toBe(
       'Pendente: R$\u00a032,50',
     );

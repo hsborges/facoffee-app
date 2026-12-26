@@ -588,7 +588,7 @@ const Conferencia = ({
             O PIX pode ter saído da conta de outra pessoa: o pagamento é de {nome}.
           </p>
         </fieldset>
-        <form onSubmit={confirmar}>
+        <form onSubmit={confirmar} className="pilha">
           <CampoValor
             rotulo="Valor a confirmar"
             valor={valor}
@@ -642,7 +642,11 @@ const Conferencia = ({
                 required
                 value={motivo}
                 onChange={(evento) => setMotivo(evento.target.value)}
+                aria-describedby="quem-ve-o-motivo"
               />
+              <small id="quem-ve-o-motivo" className="ajuda">
+                {nome} vê o motivo e recebe um e-mail. Escreva como falaria com um colega.
+              </small>
             </label>
             <button
               type="submit"
@@ -774,7 +778,7 @@ export const ConferirComprovante = ({ token }: { token: string }) => {
 
 /**
  * *Receber pagamento*, under *Participantes*: from a participante, por PIX with the comprovante or
- * em dinheiro; the valor starts at the pendente, and the page tells how the situação stands after
+ * em dinheiro; the valor starts at the pendência, and the page tells how the situação stands after
  * (RN-FIN-35).
  */
 export const ReceberPagamento = ({ token }: { token: string }) => {
@@ -831,7 +835,7 @@ export const ReceberPagamento = ({ token }: { token: string }) => {
   });
 
   return (
-    <form onSubmit={receber} data-testid="recebimento">
+    <form onSubmit={receber} data-testid="recebimento" className="pilha">
       {avisos}
       <div className="colunas">
         <div className="cartao pilha">
@@ -888,12 +892,17 @@ export const ReceberPagamento = ({ token }: { token: string }) => {
               </label>
             </div>
           </fieldset>
-          {pix && (
+          {pix ? (
             <CampoArquivo
               rotulo="Comprovante do PIX"
               ajuda="Obrigatório no PIX. Foto ou PDF, até 5 MB."
               nome="comprovante"
             />
+          ) : (
+            <p className="nota">
+              Dinheiro em mãos não tem comprovante. O registro aqui é a prova:{' '}
+              {usuario ? nomeDe(usuario) : 'o participante'} recebe um e-mail com o valor.
+            </p>
           )}
           <CampoValor rotulo="Valor recebido" valor={campo} aoMudar={setValor} />
         </div>
@@ -914,7 +923,12 @@ export const ReceberPagamento = ({ token }: { token: string }) => {
                   <dd>{emReais(centavos)}</dd>
                 </div>
               </dl>
-              <p className="previa-da-situacao" data-situacao={depois.situacao} aria-live="polite">
+              <p
+                className="previa-da-situacao"
+                data-testid="previa-da-situacao"
+                data-situacao={depois.situacao}
+                aria-live="polite"
+              >
                 {depois.texto}
               </p>
             </>

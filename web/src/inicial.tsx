@@ -1,5 +1,6 @@
 import { ITENS_DO_TIPO_DE_COTA, NOME_DO_TIPO_DE_COTA } from './formato';
 import { Icone, Marca } from './icones';
+import { Selo } from './participante';
 
 const PASSOS = [
   {
@@ -61,16 +62,13 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
           <div className="cartao">
             <p className="titulo-com-valor">
               <small>Minha situação</small>
-              <span className="selo" data-selo="em-dia">
-                <Icone nome="check" />
-                Em dia
-              </span>
+              <Selo situacao="credito" />
             </p>
             <p className="valor-medio">R$ 60,00</p>
             <small>de crédito: cobre novembro e dezembro</small>
           </div>
           <div className="cartao espuma">
-            <small>Caixinha de outubro</small>
+            <small>Caixinha do ano</small>
             <p className="valor-medio">R$ 646,50</p>
           </div>
         </div>
@@ -95,7 +93,7 @@ export const PaginaInicial = ({ entrar }: { entrar: () => void }) => (
           ))}
         </div>
         <p className="nota">
-          O gestor define o valor de cada tipo no início do ano, com base nos gastos do ano
+          O gestor define o valor de cada tipo antes de o ano começar, com base nos gastos do ano
           anterior, que ficam à vista de todos.
         </p>
       </section>

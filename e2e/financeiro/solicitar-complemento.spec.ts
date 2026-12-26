@@ -9,6 +9,7 @@ import {
   novoUsuario,
   pedirEntrada,
   reais,
+  receberEmDinheiro,
   type Situacao,
   test,
 } from '../apoio.ts';
@@ -21,17 +22,20 @@ const creditoEPendentes = async (gestor: Page) =>
 const saldo = (s?: Situacao) => (s ? s.creditoEmCentavos - s.pendenciaEmCentavos : Number.NaN);
 
 test.describe('RF-FIN-05 Solicitar complemento', () => {
-  test('RN-FIN-28: o complemento é dividido em partes iguais entre os participantes ativos', async ({
+  test('RN-FIN-28, RN-FIN-16, RN-FIN-17: o complemento é dividido em partes iguais entre os participantes ativos, e cada parte é abatida do crédito ou fica pendente', async ({
     browser,
   }) => {
     const gestor = await entrarNoFacoffee(browser, 'gestor', 'gestor');
-    const participantes: Page[] = [];
-    for (const pessoa of [await novoUsuario(), await novoUsuario()]) {
+    const novoParticipante = async () => {
+      const pessoa = await novoUsuario();
       const participante = await entrarNoFacoffee(browser, pessoa.usuario);
       await pedirEntrada(participante, pessoa.usuario);
       await naTelaDoGestor(gestor, pessoa.nome);
-      participantes.push(participante);
-    }
+      return { pessoa, participante };
+    };
+    const ana = await novoParticipante();
+    const bia = await novoParticipante();
+    await receberEmDinheiro(gestor, ana.pessoa.nome, '30,00');
 
     const antes = await creditoEPendentes(gestor);
     const ativos = [...antes.values()].filter((s) => s.participando).length;
@@ -54,10 +58,14 @@ test.describe('RF-FIN-05 Solicitar complemento', () => {
         );
       }
     });
-    await test.step('Os novos participantes veem a parte de R$ 1,50', async () => {
-      for (const participante of participantes) {
+    await test.step('Quem tinha crédito continua com crédito; quem não tinha fica pendente', async () => {
+      for (const { participante, situacao } of [
+        { ...ana, situacao: 'credito' },
+        { ...bia, situacao: 'pendente' },
+      ]) {
         await participante.reload();
         await expect(participante.getByTestId('complemento')).toContainText(reais('1,50'));
+        await expect(participante.getByTestId(situacao)).toBeVisible();
       }
     });
   });

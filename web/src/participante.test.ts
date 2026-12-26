@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Analise } from './api';
+import type { Analise, Participacao, ValorDaCota } from './api';
 import {
   atalhosDoValorPago,
   depoisDoPagamento,
@@ -8,6 +8,7 @@ import {
   enviarComprovante,
   rotulosDaCaixinhaDoAno,
   saldoAntes,
+  textosDeEmDia,
 } from './participante';
 
 const participanteId = '11111111-1111-4111-8111-111111111111';
@@ -180,6 +181,49 @@ describe('depoisDoPagamento', () => {
     expect(
       depoisDoPagamento('Ana', { creditoEmCentavos: 500, pendenciaEmCentavos: 0 }, 1000),
     ).toEqual({ situacao: 'credito', texto: 'Ana fica com R$\u00a015,00 de crédito.' });
+  });
+});
+
+describe('textosDeEmDia', () => {
+  const participacao: Participacao = { tipoDeCota: 'completa', participando: true, troca: null };
+  const valores: readonly ValorDaCota[] = [
+    { tipoDeCota: 'so-cafe', ano: 2026, valorEmCentavos: 2000 },
+    { tipoDeCota: 'completa', ano: 2026, valorEmCentavos: 3000 },
+  ];
+  const cotaDe = (mes: string) => [{ mes, tipoDeCota: 'completa', valorEmCentavos: 3000 }] as const;
+  const semProxima = { destaque: 'Tudo certo', apoio: 'Nenhum crédito nem pendência.' };
+
+  it('RN-PAR-09: tells until when it is em dia, and the next cota, devida on the day 1', () => {
+    expect(textosDeEmDia('2026-10', cotaDe('2026-10'), participacao, valores)).toEqual({
+      destaque: 'Tudo certo até outubro',
+      apoio: 'A próxima cota, de R$\u00a030,00, fica devida em 1º de novembro.',
+    });
+  });
+
+  it('RN-PAR-05: with a troca waiting, the next cota is of the new tipo', () => {
+    const troca = { tipoDeCota: 'so-cafe', aPartirDe: '2026-11' } as const;
+    expect(
+      textosDeEmDia('2026-10', cotaDe('2026-10'), { ...participacao, troca }, valores).apoio,
+    ).toBe('A próxima cota, de R$\u00a020,00, fica devida em 1º de novembro.');
+  });
+
+  it('RN-PAR-11: the valor is the one of the year of the next cota, left out while not defined', () => {
+    expect(textosDeEmDia('2026-10', cotaDe('2026-10'), participacao, []).apoio).toBe(
+      'A próxima cota fica devida em 1º de novembro.',
+    );
+    expect(textosDeEmDia('2026-12', cotaDe('2026-12'), participacao, valores)).toEqual({
+      destaque: 'Tudo certo até dezembro',
+      apoio: 'A próxima cota fica devida em 1º de janeiro.',
+    });
+  });
+
+  it('RN-PAR-09: whoever does not participate has no next cota', () => {
+    const saiu = { ...participacao, participando: false };
+    expect(textosDeEmDia('2026-10', cotaDe('2026-10'), saiu, valores)).toEqual(semProxima);
+  });
+
+  it('RN-PAR-10: whoever just entered still owes the cota of this month, not only the next', () => {
+    expect(textosDeEmDia('2026-10', [], participacao, valores)).toEqual(semProxima);
   });
 });
 

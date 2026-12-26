@@ -10,7 +10,6 @@ import {
   naTelaDoGestor,
   novoUsuario,
   pagina,
-  paginasDoMenu,
   pedirEntrada,
   recarregarAte,
   semRolagemHorizontal,
@@ -94,19 +93,25 @@ test.describe('RF-USU-01 Acesso ao FACOFFEE', () => {
     const { id } = await lerApi<{ id: string }>(participante, '/api/usuario/eu');
     await mudarAcesso(gestor, pessoa.nome, 'desativado');
 
-    await test.step('A própria pessoa tenta reativar: o pedido é recusado', async () => {
-      const reativado = await chamarApi(participante, `POST /api/usuario/${id}/reativar`);
-      expect(reativado.status).toBe(403);
-    });
+    // The gateway stops a deactivated access before the rule: only an active one gets to it.
+    const outra = await entrarNoFacoffee(browser, (await novoUsuario()).usuario);
+    for (const [quem, page, error] of [
+      ['A própria pessoa', participante, 'acesso-desativado'],
+      ['Outra pessoa, com o acesso ativo,', outra, 'sem-permissao'],
+    ] as const)
+      await test.step(`${quem} tenta reativar: o pedido é recusado`, async () => {
+        const reativado = await chamarApi(page, `POST /api/usuario/${id}/reativar`);
+        expect(reativado).toMatchObject({ status: 403, corpo: { error } });
+      });
 
     await mudarAcesso(gestor, pessoa.nome, 'ativo');
     await test.step(`${pessoa.usuario} volta a acessar, mas ainda não participa`, () =>
       recarregarAte(participante, participante.getByTestId('nao-participa')));
   });
 
-  test('RN-USU-05: o usuário é registrado no primeiro acesso, com nome, e-mail e perfis', {
-    tag: '@celular',
-  }, async ({ browser }) => {
+  test('RN-USU-05: o usuário é registrado no primeiro acesso, com nome, e-mail e perfis', async ({
+    browser,
+  }) => {
     const pessoa = await novoUsuario();
     const participante = await entrarNoFacoffee(browser, pessoa.usuario);
 
@@ -123,47 +128,9 @@ test.describe('RF-USU-01 Acesso ao FACOFFEE', () => {
       );
     });
 
-    await test.step('Sem o perfil de gestor, vê só as páginas do participante', async () => {
-      expect(await paginasDoMenu(participante)).toEqual(['minha-situacao', 'caixinha']);
-      const conta = await abrirConta(participante);
-      await expect(conta).toContainText(pessoa.nome);
-      await expect(conta.getByTestId('trocar-visao')).toHaveCount(0);
-      await expect(conta.getByTestId('sair')).toBeVisible();
-      await expect(conta.getByTestId('ir-desativar-meu-acesso')).toBeVisible();
-      await participante.keyboard.press('Escape');
-      await expect(conta).toBeHidden();
-      await participante.goto('/gastos');
-      await expect(pagina(participante, 'nao-encontrada')).toBeVisible();
-      await participante.getByTestId('ir-ao-inicio').click();
-      await expect(pagina(participante, 'minha-situacao')).toBeVisible();
-    });
-
     const comPerfil = await novoUsuario({ gestor: true });
     const gestor = await entrarNoFacoffee(browser, comPerfil.usuario, 'participante');
-    await test.step('Com o perfil de gestor, troca de visão pelo menu: cada uma só com as suas páginas', async () => {
-      expect(await lerApi(gestor, '/api/usuario/eu')).toMatchObject({ perfis: ['gestor'] });
-      expect(await paginasDoMenu(gestor)).toEqual(['minha-situacao', 'caixinha']);
-      const conta = await abrirConta(gestor);
-      await semRolagemHorizontal(gestor);
-      // The gestor desativa the own access only in the visão do participante.
-      await expect(conta.getByTestId('ir-desativar-meu-acesso')).toBeVisible();
-      await conta.getByTestId('trocar-visao').click();
-      await expect(conta).toBeHidden();
-      await expect(pagina(gestor, 'participantes')).toBeVisible();
-      expect(await paginasDoMenu(gestor)).toEqual([
-        'participantes',
-        'gastos',
-        'caixinha',
-        'valor-da-cota',
-      ]);
-      const doGestor = await abrirConta(gestor);
-      await expect(doGestor.getByTestId('trocar-visao')).toBeVisible();
-      await expect(doGestor.getByTestId('ir-desativar-meu-acesso')).toHaveCount(0);
-      await gestor.keyboard.press('Escape');
-      await gestor.getByTestId('menu-gastos').click();
-      await expect(pagina(gestor, 'gastos')).toBeVisible();
-      await gestor.getByTestId('ir-ao-inicio').click();
-      await expect(pagina(gestor, 'participantes')).toBeVisible();
-    });
+    await test.step('Quem tem o perfil de gestor fica registrado com ele', async () =>
+      expect(await lerApi(gestor, '/api/usuario/eu')).toMatchObject({ perfis: ['gestor'] }));
   });
 });

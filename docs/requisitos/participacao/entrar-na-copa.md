@@ -62,14 +62,15 @@ Regra: RN-PAR-03 Retornar é entrar de novo
     E Participante entrou é publicado de novo
 ```
 
-### RN-PAR-04 O gestor é um papel de participante
+### RN-PAR-04 O gestor também pode participar da copa
 
 - Termo: [Gestor](../../dominio/GLOSSARIO.md#gestor) · Origem: [Modelos §1](../../dominio/MODELOS.md#decisões-de-modelagem)
-- Verificação: revisão. O papel vem do perfil `gestor` do login da universidade ([ADR 0008](../../adr/0008-dados-do-usuario-logado.md)); hoje é uma pessoa só, mas nada impede mais de uma ([ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)).
+
+Gestor é um perfil do login da universidade ([ADR 0008](../../adr/0008-dados-do-usuario-logado.md)), que mais de uma pessoa pode ter ([ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)). O gestor só participa se pedir a entrada, como qualquer pessoa. Para registrar um gasto, precisa já ter entrado na copa (RN-FIN-26).
 
 ```gherkin
 # language: pt
-Regra: RN-PAR-04 O gestor é um papel de participante
+Regra: RN-PAR-04 O gestor também pode participar da copa
 
   Cenário: o gestor também entra na copa
     Dado que Andrew é o gestor

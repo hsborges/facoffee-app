@@ -3,7 +3,7 @@
 - Contexto: Financeiro · Para quem: Participante e gestor
 - Necessidade: Enviar o comprovante do PIX sem depender do WhatsApp, e o gestor só conferir ([Visão](../../produto/VISAO.md#o-que-o-produto-precisa-garantir))
 - Termos: [Comprovante](../../dominio/GLOSSARIO.md#comprovante), [Pagamento](../../dominio/GLOSSARIO.md#pagamento), [Gestor](../../dominio/GLOSSARIO.md#gestor)
-- Origem: #87, [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md), agregado Comprovante enviado (Financeiro)
+- Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md), agregado Comprovante enviado (Financeiro)
 
 ```gherkin
 # language: pt
@@ -20,17 +20,17 @@ Os avisos do comprovante enviado e recusado estão em RN-NOT-05 e RN-NOT-06. A c
 
 ### RN-FIN-07 Comprovante a confirmar não é pagamento
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: #87, [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md), [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
 ```gherkin
 # language: pt
 Regra: RN-FIN-07 Comprovante a confirmar não é pagamento
 
   Cenário: comprovante enviado e ainda não analisado
-    Dado que Ana deve a cota de março de R$ 60,00
-    Quando Ana envia um comprovante de R$ 60,00
+    Dado que Ana deve a cota de março de R$ 30,00
+    Quando Ana envia um comprovante de R$ 30,00
     Então o comprovante fica a confirmar
-    E Ana continua pendente em R$ 60,00
+    E Ana continua pendente em R$ 30,00
     E o saldo da caixinha não muda
     E Comprovante enviado é publicado
 ```
@@ -77,7 +77,7 @@ Regra: RN-FIN-09 Ao confirmar, o gestor recebe o pagamento e vale o valor confir
 
 ### RN-FIN-10 A recusa tem motivo, que o participante vê
 
-- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md)
+- Termo: [Comprovante](../../dominio/GLOSSARIO.md#comprovante) · Origem: [ADR 0030](../../adr/0030-pagamento-iniciado-pelo-participante.md), [ADR 0031](../../adr/0031-avisos-do-comprovante-enviado.md)
 
 ```gherkin
 # language: pt
@@ -176,7 +176,7 @@ Regra: RN-FIN-14 O gestor vê os comprovantes a confirmar; o participante, só o
     E Bia vê só o seu, com o valor confirmado
 ```
 
-### RN-FIN-34 No envio, o valor pago começa no pendente, com atalhos de um mês, até dezembro e um semestre de cota
+### RN-FIN-34 No envio, o valor pago começa na pendência, com atalhos de um mês, até dezembro e um semestre de cota
 
 - Termo: [Cota](../../dominio/GLOSSARIO.md#cota), [Pendente](../../dominio/GLOSSARIO.md#pendente) · Origem: [protótipo](../../design/PROTOTYPE.md)
 
@@ -184,7 +184,7 @@ Os atalhos usam o valor da cota do tipo de cota do participante no ano atual (RN
 
 ```gherkin
 # language: pt
-Regra: RN-FIN-34 No envio, o valor pago começa no pendente, com atalhos de um mês, até dezembro e um semestre de cota
+Regra: RN-FIN-34 No envio, o valor pago começa na pendência, com atalhos de um mês, até dezembro e um semestre de cota
 
   Cenário: atalhos em outubro
     Dado que Ana participa com a cota completa, de R$ 30,00 por mês

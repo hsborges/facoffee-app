@@ -1,4 +1,4 @@
-/* Tokens de docs/design/DESIGN_SYSTEM.md. Fontes e logo são os do tema de login (ADR 0014, ADR 0019). */
+/* Tokens de docs/design/DESIGN_SYSTEM.md. As fontes são as do tema de login (ADR 0014, ADR 0019). */
 @font-face {
   font-family: "Inter";
   font-weight: 100 900;
@@ -105,6 +105,11 @@ a {
 :focus-visible {
   outline: 2px solid var(--espresso-dark);
   outline-offset: 2px;
+}
+
+/* Sobre Espresso, o contorno Espresso não aparece. */
+:is(.heroi, .chamada-final) :focus-visible {
+  outline-color: var(--warm-latte);
 }
 
 .visualmente-oculto {
@@ -329,6 +334,12 @@ textarea {
   font: inherit;
 }
 
+::placeholder {
+  color: var(--mocha-texto);
+  /* O Firefox clareia o placeholder. */
+  opacity: 1;
+}
+
 .campo {
   display: grid;
   gap: 0.375rem;
@@ -489,13 +500,20 @@ fieldset.cartao legend {
   cursor: pointer;
 }
 
+/*
+ * A borda, e não só o fundo: branco sobre Espuma dá 1,2:1, e WCAG 1.4.11 pede 3:1. Em `outline`,
+ * para o controle não mudar de tamanho.
+ */
 .segmentado label:has(:checked) {
+  outline: 1.5px solid var(--espresso-dark);
+  outline-offset: -1.5px;
   background: var(--pure-white);
   box-shadow: var(--sombra);
 }
 
 .segmentado label:has(:focus-visible) {
   outline: 2px solid var(--espresso-dark);
+  outline-offset: 2px;
 }
 
 .segmentado input {
@@ -871,11 +889,6 @@ main [role="alert"] {
   margin-top: 0.5rem;
 }
 
-.cartao.destaque .nota {
-  justify-self: stretch;
-  text-align: center;
-}
-
 .resumo {
   display: grid;
   align-content: start;
@@ -1114,6 +1127,10 @@ main [role="alert"] {
 
 .colunas {
   align-items: start;
+}
+
+.desativacao > .pilha:empty {
+  display: none;
 }
 
 .numeros {
@@ -1723,6 +1740,7 @@ main:has(> .entrar) > h1 {
 
 button.visao {
   display: grid;
+  place-content: start;
   justify-items: start;
   gap: 0.5rem;
   padding: 1.5rem;
@@ -1890,6 +1908,19 @@ button.visao.escura:hover {
 
   .conferencia {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  /* Os botões, últimos na leitura, ficam sob o primeiro cartão, ao lado da segunda coluna. */
+  .desativacao {
+    grid-template-rows: auto 1fr;
+  }
+
+  .desativacao > .pilha {
+    grid-row: span 2;
+  }
+
+  .desativacao > .acoes {
+    grid-column: 1;
   }
 
   .painel {
@@ -2092,7 +2123,7 @@ button.visao.escura:hover {
 .com-icone {
   display: grid;
   gap: 0.875rem;
-  margin: 0;
+  margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
 }

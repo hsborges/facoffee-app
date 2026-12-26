@@ -6,6 +6,7 @@ import {
   expect,
   garantirValorDaCota,
   iniciarOMes,
+  irParaReceberPagamento,
   naTelaDoGestor,
   novoUsuario,
   pedirEntrada,
@@ -74,5 +75,35 @@ test.describe('RF-FIN-03 Crédito e pendentes', () => {
       const todos = await chamarApi(participante, 'GET /api/financeiro/participante');
       expect(todos).toMatchObject({ status: 403, corpo: { error: 'sem-permissao' } });
     });
+  });
+
+  test('RN-FIN-35: antes de pagar, a pessoa vê como a situação fica depois', async ({
+    browser,
+  }) => {
+    const { pessoa, participante, gestor } = await participanteEGestor(browser);
+    await deverACota(participante);
+
+    await test.step(`Gestor vai receber R$ 20,00: ${pessoa.usuario} fica em dia`, async () => {
+      const recebimento = await irParaReceberPagamento(gestor);
+      await recebimento.getByTestId('escolha-do-participante').selectOption({ label: pessoa.nome });
+      await recebimento.getByTestId('valor').fill('20,00');
+      await expect(recebimento.getByTestId('previa-da-situacao')).toHaveAttribute(
+        'data-situacao',
+        'em-dia',
+      );
+    });
+
+    await participante.getByTestId('ir-enviar-comprovante').click();
+    const envio = participante.getByTestId('envio-de-comprovante');
+    for (const [valor, situacao, resto] of [
+      ['90,00', 'credito', '70,00'],
+      ['10,00', 'pendente', '10,00'],
+    ] as const)
+      await test.step(`${pessoa.usuario} vai enviar R$ ${valor}: ${situacao} de R$ ${resto}`, async () => {
+        await envio.getByTestId('valor').fill(valor);
+        const previa = envio.getByTestId('previa-da-situacao');
+        await expect(previa).toHaveAttribute('data-situacao', situacao);
+        await expect(previa).toContainText(reais(resto));
+      });
   });
 });

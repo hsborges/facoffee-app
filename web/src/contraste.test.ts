@@ -44,6 +44,7 @@ const pares = [
   ['contorno', 'pure-white', 3],
   ['contorno', 'cream-off-white', 3],
   ['espresso-dark', 'espuma', 3],
+  ['warm-latte', 'espresso-dark', 3],
 ] as const;
 
 describe('design tokens', () => {

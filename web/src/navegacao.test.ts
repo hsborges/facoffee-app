@@ -32,11 +32,11 @@ describe('destinoDoLogin', () => {
 const caminhos = (visao: Visao) => navegacao(visao).map(({ caminho }) => caminho);
 
 describe('navegacao', () => {
-  it('the visão do participante has only the participante pages', () => {
+  it('RN-WEB-01: the visão do participante has only the participante pages', () => {
     expect(caminhos('participante')).toEqual(['/', '/caixinha']);
   });
 
-  it('the visão do gestor has the gestor pages and the Caixinha', () => {
+  it('RN-WEB-01: the visão do gestor has the gestor pages and the Caixinha', () => {
     expect(caminhos('gestor')).toEqual([
       '/participantes',
       '/gastos',
@@ -47,7 +47,7 @@ describe('navegacao', () => {
 });
 
 describe('paginas', () => {
-  it('each subpágina comes after the page it leaves from, which the menu marks', () => {
+  it('RN-WEB-01: each subpágina comes after the page it leaves from, which the menu marks', () => {
     expect(paginas('participante').map(({ caminho, menu }) => [caminho, menu])).toEqual([
       ['/', '/'],
       ['/enviar-comprovante', '/'],
@@ -72,58 +72,58 @@ describe('paginas', () => {
 describe('visaoAtual', () => {
   const GESTOR = ['gestor'] as const;
 
-  it('whoever is not gestor always sees the visão do participante, on any page', () => {
+  it('RN-WEB-03: whoever is not gestor always sees the visão do participante, on any page', () => {
     for (const perfis of [[]] as const)
       for (const caminho of ['/', '/gastos', '/nada'])
         expect(visaoAtual(perfis, undefined, caminho)).toBe('participante');
   });
 
-  it('the gestor chooses the visão first, on any page', () => {
+  it('RN-WEB-02: the gestor chooses the visão first, on any page', () => {
     for (const caminho of ['/', '/gastos', '/nada'])
       expect(visaoAtual(GESTOR, undefined, caminho)).toBeUndefined();
   });
 
-  it('a page of the other visão leads the gestor to it', () => {
+  it('RN-WEB-04: a page of the other visão leads the gestor to it', () => {
     expect(visaoAtual(GESTOR, 'participante', '/gastos')).toBe('gestor');
     expect(visaoAtual(GESTOR, 'gestor', '/')).toBe('participante');
   });
 
-  it('a page of both visões keeps the one chosen', () => {
+  it('RN-WEB-04: a page of both visões keeps the one chosen', () => {
     for (const caminho of ['/caixinha', '/caixinha/registrar-gasto']) {
       expect(visaoAtual(GESTOR, 'gestor', caminho)).toBe('gestor');
       expect(visaoAtual(GESTOR, 'participante', caminho)).toBe('participante');
     }
   });
 
-  it('matches the page as the router does: trailing slash and any case', () => {
+  it('RN-WEB-04: matches the page as the router does, trailing slash and any case', () => {
     expect(visaoAtual(GESTOR, 'participante', '/gastos/')).toBe('gestor');
     expect(visaoAtual(GESTOR, 'participante', '/Valor-da-Cota')).toBe('gestor');
     expect(visaoAtual(GESTOR, 'gestor', '/Enviar-Comprovante/')).toBe('participante');
   });
 
-  it('a subpágina belongs to the visão of its page', () => {
+  it('RN-WEB-04: a subpágina belongs to the visão of its page', () => {
     expect(visaoAtual(GESTOR, 'participante', '/participantes/receber-pagamento')).toBe('gestor');
     expect(visaoAtual(GESTOR, 'gestor', '/enviar-comprovante')).toBe('participante');
     expect(visaoAtual(GESTOR, 'participante', '/gastos/registrar-gasto')).toBe('gestor');
   });
 
-  it('a page of no visão keeps the one chosen', () => {
+  it('RN-WEB-04: a page of no visão keeps the one chosen', () => {
     expect(visaoAtual(GESTOR, 'gestor', '/nada')).toBe('gestor');
     expect(visaoAtual(GESTOR, 'participante', '/nada')).toBe('participante');
   });
 });
 
 describe('visaoGuardada', () => {
-  it('keeps the visão chosen in the tab', () => {
+  it('RN-WEB-02: keeps the visão chosen in the tab', () => {
     expect(visaoGuardada(false, 'gestor')).toBe('gestor');
     expect(visaoGuardada(false, 'participante')).toBe('participante');
   });
 
-  it('a new login chooses again', () => {
+  it('RN-WEB-02: a new login chooses again', () => {
     expect(visaoGuardada(true, 'gestor')).toBeUndefined();
   });
 
-  it('nothing or anything else is no visão', () => {
+  it('RN-WEB-02: nothing or anything else is no visão', () => {
     expect(visaoGuardada(false, null)).toBeUndefined();
     expect(visaoGuardada(false, 'admin')).toBeUndefined();
   });
