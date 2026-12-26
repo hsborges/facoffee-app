@@ -1,6 +1,6 @@
 # Contribuindo
 
-Como desenvolver no FACOFFEE. O que o produto faz está no [README](README.md); as práticas completas (TDD, DDD, ADRs, estilo) em [AGENTS.md](AGENTS.md). Antes de mexer no domínio, leia a [visão de produto](docs/produto/VISAO.md), o [glossário](docs/dominio/GLOSSARIO.md), os [modelos de domínio](docs/dominio/MODELOS.md) e os [requisitos](docs/requisitos/README.md) da funcionalidade.
+Como desenvolver no FACOFFEE. O [README](README.md) apresenta o problema e as técnicas; as práticas completas (TDD, DDD, ADRs, estilo) estão em [AGENTS.md](AGENTS.md). Antes de mexer no domínio, leia a [visão de produto](docs/produto/VISAO.md), o [glossário](docs/dominio/GLOSSARIO.md), os [modelos de domínio](docs/dominio/MODELOS.md) e os [requisitos](docs/requisitos/README.md) da funcionalidade.
 
 ## Arquitetura
 
